@@ -4,359 +4,381 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohamed Hassan — Senior Graphic Designer, Riyadh</title>
-<meta name="description" content="Mohamed Hassan, Senior Graphic Designer in Riyadh. Branding, visual identity, logo design, social media and editorial design.">
+<meta name="description" content="Mohamed Hassan, Senior Graphic Designer in Riyadh. Branding, visual identity, logo design, social media and editorial design — presented like a film.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Amiri:ital,wght@0,400;0,700;1,400&family=Archivo:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
---purple:#6C00C8;--deep:#5500AF;--lilac:#CD9AEF;--bg:#F9F2FD;--ink:#353535;
---plum:#2A0A4A;--paper:#FFFFFF;--line:rgba(85,0,175,.18);--line-soft:rgba(85,0,175,.10);
---serif:'Cormorant Garamond','Amiri',serif;--amiri:'Amiri',serif;
---body:'Archivo','IBM Plex Sans Arabic',sans-serif;--mono:'IBM Plex Mono',monospace;
+--black:#07030D;--panel:#120722;--panel2:#1A0B33;--purple:#6C00C8;--deep:#5500AF;--lilac:#CD9AEF;
+--text:#F4EEFC;--muted:#BCA9DA;--faint:#8E7BB5;--line:rgba(205,154,239,.18);--line2:rgba(205,154,239,.34);
+--display:'Bebas Neue','Archivo',sans-serif;--body:'Archivo',sans-serif;--mono:'IBM Plex Mono',monospace;
 --ease:cubic-bezier(.22,1,.36,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip}
-body{font-family:var(--body);background:var(--bg);color:var(--ink);overflow-x:clip;line-height:1.6;
--webkit-font-smoothing:antialiased}
+body{font-family:var(--body);background:var(--black);color:var(--text);overflow-x:clip;line-height:1.6;
+-webkit-font-smoothing:antialiased;padding-bottom:calc(38px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 html[dir=rtl] body{font-family:'IBM Plex Sans Arabic','Archivo',sans-serif}
 ::selection{background:var(--purple);color:#fff}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit}
-.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(20px,4.5vw,64px)}
-h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--plum);line-height:1.04}
-html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{font-family:var(--amiri);line-height:1.3;font-weight:700}
-h1 em,h2 em{font-style:italic;color:var(--purple);font-weight:500}
-.eyebrow{font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--deep)}
-html[dir=rtl] .eyebrow{letter-spacing:.05em;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600}
-.eyebrow::before{content:'';display:inline-block;width:34px;height:1px;background:var(--purple);vertical-align:middle;margin-inline-end:14px}
+.wrap{max-width:1400px;margin:0 auto;padding:0 clamp(20px,4.5vw,64px)}
+h1,h2,h3,.disp{font-family:var(--display);font-weight:400;letter-spacing:.015em;line-height:.95;text-transform:uppercase}
+html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3,html[dir=rtl] .disp{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;letter-spacing:0;text-transform:none;line-height:1.25}
+.mono{font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--lilac)}
+html[dir=rtl] .mono{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600;letter-spacing:.04em}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--purple);color:#fff;font-weight:600;font-size:.92rem;
-padding:15px 30px;border-radius:999px;transition:transform .35s var(--ease),background .35s,box-shadow .35s;box-shadow:0 12px 30px rgba(108,0,200,.28)}
-.btn:hover{background:var(--deep);transform:translateY(-2px);box-shadow:0 18px 38px rgba(108,0,200,.34)}
-.btn.ghost{background:transparent;color:var(--plum);box-shadow:inset 0 0 0 1px rgba(85,0,175,.45)}
-.btn.ghost:hover{background:rgba(205,154,239,.22);box-shadow:inset 0 0 0 1px var(--purple)}
-.btn.white{background:#fff;color:var(--deep);box-shadow:0 12px 30px rgba(0,0,0,.25)}
-.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
-.btn.line:hover{background:rgba(255,255,255,.12)}
-.reveal{transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.reveal.pre{opacity:.14;transform:translateY(26px)}
-@media(prefers-reduced-motion:reduce){.reveal{transition:none}.reveal.pre{opacity:1;transform:none}
-*{animation-duration:.001s!important;transition-duration:.001s!important}html{scroll-behavior:auto}}
-/* grain + veil */
-body::after{content:'';position:fixed;inset:0;z-index:120;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
-#veil{position:fixed;inset:0;z-index:200;background:linear-gradient(160deg,var(--purple),var(--deep));color:#fff;
-display:flex;align-items:center;justify-content:center;transform:translateY(102%);visibility:hidden;pointer-events:none}
-#veil span{font-family:var(--serif);font-style:italic;font-size:clamp(2.4rem,7vw,5rem);font-weight:500}
-html[dir=rtl] #veil span{font-family:var(--amiri);font-style:normal}
-#veil.go{visibility:visible;animation:veil 1s var(--ease) forwards}
-@keyframes veil{0%{transform:translateY(102%)}38%,62%{transform:translateY(0)}100%{transform:translateY(-102%)}}
-/* header */
-header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;gap:26px;
-padding:16px clamp(20px,4.5vw,64px);background:rgba(249,242,253,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-border-bottom:1px solid var(--line-soft)}
-.logo{font-family:var(--serif);font-size:1.45rem;font-weight:600;color:var(--plum);white-space:nowrap;line-height:1}
-.logo i{font-style:italic;color:var(--purple)}
-.logo .ar{font-family:var(--amiri);font-size:1.15rem;color:var(--deep);margin-inline-start:10px;font-weight:400}
-nav.main{display:flex;gap:4px;margin-inline-start:auto}
-nav.main a{font-size:.84rem;font-weight:500;padding:8px 12px;border-radius:999px;color:var(--ink);transition:.25s;position:relative}
-nav.main a:hover{color:var(--purple)}
-nav.main a.active{color:var(--purple)}
-nav.main a.active::after{content:'';position:absolute;left:50%;bottom:2px;width:4px;height:4px;border-radius:50%;background:var(--purple);transform:translateX(-50%)}
-.lang-btn{font-weight:600;font-size:.85rem;color:var(--deep);padding:9px 18px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(85,0,175,.4);transition:.25s;white-space:nowrap}
-.lang-btn:hover{background:var(--purple);color:#fff;box-shadow:none}
-.cv-btn{background:var(--plum);color:#fff;font-weight:600;font-size:.85rem;padding:10px 20px;border-radius:999px;transition:.25s;white-space:nowrap}
-.cv-btn:hover{background:var(--purple)}
-.burger{display:none;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(85,0,175,.4);flex-direction:column;align-items:center;justify-content:center;gap:7px;margin-inline-start:auto}
-.burger span{display:block;width:18px;height:1.5px;background:var(--plum)}
-@media(max-width:1080px){nav.main,.cv-btn{display:none}.burger{display:flex}.logo .ar{display:none}}
+padding:15px 30px;border-radius:999px;transition:transform .35s var(--ease),background .35s,box-shadow .35s;box-shadow:0 14px 36px rgba(108,0,200,.4)}
+.btn:hover{background:#7E14DE;transform:translateY(-2px)}
+.btn.ghost{background:rgba(7,3,13,.35);color:var(--text);box-shadow:inset 0 0 0 1px var(--line2);backdrop-filter:blur(8px)}
+.btn.ghost:hover{background:rgba(108,0,200,.25);box-shadow:inset 0 0 0 1px var(--lilac)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}html{scroll-behavior:auto}}
+/* film grain */
+body::after{content:'';position:fixed;inset:-40px;z-index:130;pointer-events:none;opacity:.07;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+animation:grain 1.1s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-14px,9px)}50%{transform:translate(11px,-13px)}75%{transform:translate(-8px,-6px)}100%{transform:translate(0,0)}}
+/* fade-to-black slate */
+#slate{position:fixed;inset:0;z-index:220;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+opacity:0;visibility:hidden;pointer-events:none;transition:opacity .38s ease,visibility .38s}
+#slate.on{opacity:1;visibility:visible}
+#slate .s-scene{font-family:var(--mono);font-size:.7rem;letter-spacing:.42em;color:var(--lilac);text-transform:uppercase}
+html[dir=rtl] #slate .s-scene{font-family:'IBM Plex Sans Arabic',sans-serif;letter-spacing:.05em;font-weight:600}
+#slate .s-title{font-family:var(--display);font-size:clamp(2.6rem,8vw,5.5rem);line-height:1;text-transform:uppercase;color:#fff;text-align:center;padding:0 20px}
+html[dir=rtl] #slate .s-title{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;text-transform:none}
+/* header = top letterbox */
+header{position:fixed;top:0;left:0;right:0;z-index:110;height:66px;display:flex;align-items:center;gap:28px;
+padding:0 clamp(20px,4.5vw,64px);background:rgba(5,2,10,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+border-bottom:1px solid var(--line)}
+.logo{font-family:var(--display);font-size:1.9rem;letter-spacing:.06em;line-height:1;color:#fff}
+.logo b{color:var(--lilac);font-weight:400}
+nav.main{display:flex;gap:2px;margin-inline-start:auto}
+nav.main a{font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+padding:9px 11px;color:var(--muted);transition:color .25s;position:relative}
+html[dir=rtl] nav.main a{font-family:'IBM Plex Sans Arabic',sans-serif;letter-spacing:.02em;font-size:.85rem;font-weight:600;text-transform:none}
+nav.main a:hover{color:#fff}
+nav.main a.active{color:#fff}
+nav.main a.active::after{content:'';position:absolute;left:11px;right:11px;bottom:2px;height:2px;background:var(--purple)}
+.lang-btn{font-weight:600;font-size:.88rem;color:var(--text);padding:9px 18px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line2);transition:.25s;white-space:nowrap}
+.lang-btn:hover{background:var(--purple);box-shadow:none;color:#fff}
+.cv-btn{background:var(--purple);color:#fff;font-weight:600;font-size:.85rem;padding:10px 20px;border-radius:999px;transition:.25s;white-space:nowrap}
+.cv-btn:hover{background:#7E14DE}
+.burger{display:none;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line2);flex-direction:column;align-items:center;justify-content:center;gap:7px;margin-inline-start:auto}
+.burger span{display:block;width:18px;height:1.5px;background:#fff}
+@media(max-width:1120px){nav.main,.cv-btn{display:none}.burger{display:flex}}
+/* bottom letterbox bar */
+#bottombar{position:fixed;left:0;right:0;bottom:0;z-index:110;background:#000;border-top:1px solid var(--line);
+padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+#bottombar .bb-in{height:38px;display:flex;align-items:center;gap:22px;padding:0 clamp(20px,4.5vw,64px);
+font-family:var(--mono);font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--faint)}
+html[dir=rtl] #bottombar .bb-in{font-family:'IBM Plex Sans Arabic',sans-serif;letter-spacing:.03em;font-weight:600}
+#bb-scene{color:var(--lilac);white-space:nowrap}
+#bb-track{flex:1;height:2px;background:rgba(205,154,239,.18);position:relative;overflow:hidden}
+#bb-fill{position:absolute;inset:0;background:var(--purple);transform-origin:left;transform:scaleX(0)}
+html[dir=rtl] #bb-fill{transform-origin:right}
+#bb-right{white-space:nowrap}
+@media(max-width:640px){#bb-right{display:none}}
 /* mobile menu */
-#menu{position:fixed;inset:0;z-index:150;background:linear-gradient(165deg,var(--deep),var(--plum));color:#fff;
-padding:26px clamp(24px,6vw,64px) calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-display:none;flex-direction:column}
+#menu{position:fixed;inset:0;z-index:160;background:radial-gradient(900px 500px at 80% -10%,rgba(108,0,200,.45),transparent 60%),#05020A;color:#fff;
+padding:22px clamp(24px,6vw,64px) calc(60px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:none;flex-direction:column}
 #menu.open{display:flex;animation:menuIn .45s var(--ease)}
-@keyframes menuIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes menuIn{from{opacity:0}to{opacity:1}}
 #menu .m-top{display:flex;align-items:center;justify-content:space-between}
-#menu .m-logo{font-family:var(--serif);font-size:1.4rem;font-style:italic}
-#menu .m-close{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);color:#fff;font-size:1.05rem}
+#menu .m-close{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line2);color:#fff;font-size:1.05rem}
 #menu nav{margin:auto 0;display:flex;flex-direction:column}
-#menu nav a{display:flex;align-items:baseline;gap:18px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.14);
-font-family:var(--serif);font-size:clamp(2rem,8.5vw,3.2rem);font-weight:500;line-height:1.15;transition:padding .3s var(--ease),color .3s}
-html[dir=rtl] #menu nav a{font-family:var(--amiri);font-weight:700}
-#menu nav a small{font-family:var(--mono);font-size:.7rem;color:var(--lilac);letter-spacing:.2em}
+#menu nav a{display:flex;align-items:baseline;gap:20px;padding:8px 0;border-bottom:1px solid rgba(205,154,239,.14);
+font-family:var(--display);font-size:clamp(2.4rem,9vw,3.6rem);line-height:1.08;text-transform:uppercase;transition:color .3s,padding .3s var(--ease)}
+html[dir=rtl] #menu nav a{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;text-transform:none;font-size:clamp(1.9rem,8vw,2.8rem)}
+#menu nav a small{font-family:var(--mono);font-size:.65rem;color:var(--lilac);letter-spacing:.24em}
 #menu nav a:hover,#menu nav a.active{color:var(--lilac);padding-inline-start:12px}
-#menu .m-foot{font-size:.88rem;color:#E9DCFB;display:flex;flex-wrap:wrap;gap:8px 26px}
+#menu .m-foot{font-size:.9rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 26px}
 #menu .m-foot a{text-decoration:underline;text-underline-offset:4px}
-/* hero */
-.hero{position:relative;padding:clamp(128px,17vh,178px) 0 clamp(56px,8vh,92px);overflow:hidden}
-.hero .glyph{position:absolute;top:-4%;inset-inline-end:-2%;font-family:var(--amiri);font-size:min(44vw,560px);line-height:1;
-color:transparent;-webkit-text-stroke:1px rgba(108,0,200,.16);pointer-events:none;user-select:none}
-.hero-meta{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:clamp(30px,5vh,56px);position:relative;z-index:2}
-.avail{display:inline-flex;align-items:center;gap:9px;font-size:.84rem;font-weight:500;color:var(--deep);
-padding:8px 16px;border-radius:999px;background:#F3E6FD;position:relative;z-index:5}
-.avail i{width:8px;height:8px;border-radius:50%;background:var(--purple);animation:pulse 2.2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(108,0,200,.45)}70%{box-shadow:0 0 0 9px rgba(108,0,200,0)}100%{box-shadow:0 0 0 0 rgba(108,0,200,0)}}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(36px,6vw,90px);align-items:center;position:relative;z-index:2}
-.hero-name{font-size:clamp(4.2rem,11.5vw,10.5rem);line-height:.92;font-weight:500}
-.hero-name .first{display:block;font-style:italic}
-.hero-name .last{display:block;font-family:var(--body);font-weight:600;letter-spacing:.34em;font-size:.34em;color:var(--plum);margin-top:.55em}
-.hero-name .last b{color:var(--purple);font-weight:600}
-.hero-ar{font-family:var(--amiri);font-size:clamp(2.6rem,6vw,4.6rem);color:var(--purple);line-height:1.35;margin-top:6px}
-.hero-role{font-family:var(--serif);font-style:italic;font-size:clamp(1.5rem,2.6vw,2.1rem);color:var(--plum);margin-top:26px;line-height:1.25}
-html[dir=rtl] .hero-role{font-family:var(--amiri);font-style:normal;font-weight:700}
-.hero-lede{max-width:520px;margin-top:16px;font-size:1.02rem;color:#4A4A4A}
-.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
-.hero-stats{display:flex;gap:clamp(28px,4vw,54px);margin-top:52px;padding-top:28px;border-top:1px solid var(--line)}
-.hero-stats div b{display:block;font-family:var(--serif);font-size:2.5rem;font-weight:600;color:var(--plum);line-height:1}
-.hero-stats div b i{font-style:italic;color:var(--purple)}
-.hero-stats div span{font-size:.8rem;color:#6B5B7E}
-.portrait-wrap{position:relative;justify-self:center;width:min(430px,88vw)}
-.eclipse{position:absolute;width:118%;aspect-ratio:1;border-radius:50%;top:-13%;left:50%;transform:translateX(-50%);
-background:radial-gradient(circle at 38% 34%,#EAD9FB 0%,var(--lilac) 52%,rgba(205,154,239,0) 74%);opacity:.85;pointer-events:none}
-.eclipse::after{content:'';position:absolute;inset:9%;border-radius:50%;border:1px solid rgba(108,0,200,.35)}
-.arch{position:relative;border-radius:999px 999px 26px 26px;overflow:hidden;box-shadow:0 44px 90px rgba(85,0,175,.30)}
-.arch img{width:100%;height:min(600px,68vh);object-fit:cover;object-position:top center}
-.portrait-cap{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--deep)}
-html[dir=rtl] .portrait-cap{letter-spacing:0;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600}
-.spin-badge{position:absolute;inset-inline-start:-58px;bottom:64px;width:122px;height:122px;z-index:3}
-.spin-badge svg{width:100%;height:100%;animation:spin 18s linear infinite}
-.spin-badge text{font-family:var(--mono);font-size:10.5px;letter-spacing:2.6px;fill:var(--deep)}
-.spin-badge .core{position:absolute;inset:0;display:grid;place-items:center;font-size:1.5rem;color:var(--purple)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.scroll-hint{display:flex;align-items:center;gap:14px;margin-top:clamp(44px,7vh,72px);font-family:var(--mono);font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--deep);position:relative;z-index:2}
-html[dir=rtl] .scroll-hint{letter-spacing:.02em;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600}
-.scroll-hint::after{content:'';flex:1;height:1px;background:var(--line)}
-.scroll-hint .arr{animation:bob 2s ease-in-out infinite;font-size:.95rem}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.portrait-wrap{order:-1;width:min(330px,80vw);margin-top:52px}
-.eclipse{top:-7%}.arch img{height:min(430px,50vh)}.spin-badge{inset-inline-start:-14px;width:96px;height:96px;bottom:52px}
-.hero{padding-top:112px}.hero-stats{flex-wrap:wrap}}
-/* marquee */
-.marquee{border-block:1px solid var(--line);padding:20px 0;overflow:hidden;white-space:nowrap;background:rgba(255,255,255,.35)}
-.marquee-track{display:inline-flex;animation:marq 34s linear infinite}
-.marquee-track span{font-family:var(--serif);font-style:italic;font-size:1.65rem;color:var(--plum);padding:0 26px}
-html[dir=rtl] .marquee-track span{font-family:var(--amiri);font-style:normal}
-.marquee-track i{font-style:normal;color:var(--purple);font-size:1rem;vertical-align:middle}
-@keyframes marq{to{transform:translateX(-50%)}}
-html[dir=rtl] .marquee-track{animation-direction:reverse}
-/* sections */
-section.block{padding:clamp(76px,11vh,128px) 0}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:clamp(40px,6vh,64px)}
-.sec-head h2{font-size:clamp(2.7rem,6vw,4.8rem);margin-top:18px}
-.sec-head p{max-width:400px;color:#4A4A4A}
-.sec-head .more{font-weight:600;color:var(--purple);border-bottom:1px solid var(--lilac);padding-bottom:3px;transition:.25s}
-.sec-head .more:hover{color:var(--deep);border-color:var(--purple)}
-/* featured */
-.feat{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(22px,3.5vw,48px);align-items:center;margin-bottom:clamp(64px,10vh,110px)}
-.feat:last-child{margin-bottom:0}
-.feat .f-img{grid-column:1/9;border-radius:24px;overflow:hidden;box-shadow:0 34px 70px rgba(85,0,175,.18)}
-.feat.flip .f-img{grid-column:5/13}
-.feat .f-img img{width:100%;height:100%;aspect-ratio:16/10.5;object-fit:cover;transition:transform 1.2s var(--ease)}
-.feat:hover .f-img img{transform:scale(1.045)}
-.feat .f-txt{grid-column:9/13}
-.feat.flip .f-txt{grid-column:1/5;grid-row:1}
-.feat .no{font-family:var(--amiri);font-size:2rem;color:var(--purple);line-height:1}
-.feat h3{font-size:clamp(2rem,3.6vw,3.1rem);margin:12px 0 10px;transition:transform .5s var(--ease)}
-.feat:hover h3{transform:translateX(6px)}
-html[dir=rtl] .feat:hover h3{transform:translateX(-6px)}
-.feat .meta{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--deep)}
-html[dir=rtl] .feat .meta{letter-spacing:0;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600}
-.feat p{margin-top:14px;color:#4A4A4A;font-size:.97rem}
-.feat .go{display:inline-block;margin-top:20px;font-weight:600;color:var(--purple)}
-@media(max-width:900px){.feat .f-img,.feat.flip .f-img{grid-column:1/13}.feat .f-txt,.feat.flip .f-txt{grid-column:1/13;grid-row:auto}}
-/* index rows */
-.index-sec{background:linear-gradient(180deg,rgba(205,154,239,.16),rgba(205,154,239,.05));border-block:1px solid var(--line-soft)}
-.idx-row{display:flex;align-items:center;gap:clamp(18px,4vw,54px);padding:clamp(22px,3.6vh,36px) 6px;border-top:1px solid var(--line);position:relative;transition:background .35s}
+/* ===== HERO — trailer ===== */
+.hero{position:relative;min-height:100svh;overflow:hidden;display:flex;align-items:flex-end;background:#000}
+.hero .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.hero .slide.on{opacity:1}
+.hero .slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+.hero .slide.on img{animation:kenburns 7.5s ease-out forwards}
+@keyframes kenburns{from{transform:scale(1.14) translateY(1.5%)}to{transform:scale(1.02) translateY(0)}}
+.hero .grade{position:absolute;inset:0;pointer-events:none;
+background:linear-gradient(180deg,rgba(5,2,10,.62) 0%,rgba(85,0,175,.16) 34%,rgba(7,3,13,.42) 62%,rgba(5,2,10,.96) 100%),
+linear-gradient(90deg,rgba(5,2,10,.78) 0%,rgba(5,2,10,.18) 55%,rgba(108,0,200,.22) 100%)}
+html[dir=rtl] .hero .grade{background:linear-gradient(180deg,rgba(5,2,10,.62) 0%,rgba(85,0,175,.16) 34%,rgba(7,3,13,.42) 62%,rgba(5,2,10,.96) 100%),
+linear-gradient(-90deg,rgba(5,2,10,.78) 0%,rgba(5,2,10,.18) 55%,rgba(108,0,200,.22) 100%)}
+.hero .vig{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 220px 60px rgba(0,0,0,.75)}
+.hero-in{position:relative;z-index:3;width:100%;padding-top:118px;padding-bottom:clamp(88px,11vh,112px)}
+.hero .presents{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.hero .presents::before{content:'';width:52px;height:1px;background:var(--lilac)}
+.hero h1{font-size:clamp(4.4rem,11vw,10.2rem);color:#fff;text-shadow:0 18px 60px rgba(0,0,0,.65);white-space:nowrap}
+.hero h1 .dot{color:var(--lilac)}
+.hero .role-line{margin-top:20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.hero .role-line .mono{color:#fff;font-size:.78rem}
+.hero .avail{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;color:#EAD9FB;
+padding:6px 14px;border-radius:999px;background:rgba(108,0,200,.35);box-shadow:inset 0 0 0 1px rgba(205,154,239,.5)}
+.hero .avail i{width:7px;height:7px;border-radius:50%;background:var(--lilac);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(205,154,239,.55)}70%{box-shadow:0 0 0 9px rgba(205,154,239,0)}100%{box-shadow:0 0 0 0 rgba(205,154,239,0)}}
+.hero .tagline{margin-top:18px;max-width:560px;font-size:1.06rem;color:#E7DCF7}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.hero-credits{margin-top:clamp(30px,4.5vh,44px);padding-top:20px;border-top:1px solid rgba(205,154,239,.3);
+display:flex;gap:clamp(24px,5vw,72px);flex-wrap:wrap}
+.hero-credits div b{display:block;font-family:var(--display);font-size:2.1rem;line-height:1;color:#fff;font-weight:400}
+html[dir=rtl] .hero-credits div b{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700}
+.hero-credits div span{font-family:var(--mono);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+html[dir=rtl] .hero-credits div span{font-family:'IBM Plex Sans Arabic',sans-serif;letter-spacing:.03em;font-weight:600}
+.hero-side{position:absolute;z-index:3;top:50%;inset-inline-end:26px;transform:translateY(-50%) rotate(90deg);transform-origin:center;
+font-family:var(--mono);font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(234,217,251,.75);white-space:nowrap}
+html[dir=rtl] .hero-side{display:none}
+.slide-ui{position:absolute;z-index:4;bottom:calc(38px + 26px);inset-inline-end:clamp(20px,4.5vw,64px);text-align:end}
+.slide-ui .cap{font-family:var(--mono);font-size:.64rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(234,217,251,.85);margin-bottom:12px}
+html[dir=rtl] .slide-ui .cap{font-family:'IBM Plex Sans Arabic',sans-serif;letter-spacing:.03em;font-weight:600}
+.slide-segs{display:flex;gap:8px;justify-content:flex-end}
+.slide-segs button{width:44px;height:3px;background:rgba(255,255,255,.28);padding:0;position:relative;overflow:hidden}
+.slide-segs button i{position:absolute;inset:0;background:var(--lilac);transform:scaleX(0);transform-origin:left}
+html[dir=rtl] .slide-segs button i{transform-origin:right}
+.slide-segs button.on i{animation:segfill 6s linear forwards}
+@keyframes segfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:760px){.hero-side{display:none}.hero-in{padding-top:104px;padding-bottom:132px}.slide-ui{bottom:calc(38px + 22px)}
+.hero h1{font-size:clamp(3.2rem,15.2vw,5.4rem)}.hero-credits{display:none}.hero .tagline{font-size:.98rem}}
+/* ===== scenes ===== */
+section.scene{padding:clamp(84px,12vh,140px) 0}
+.scene-head{margin-bottom:clamp(42px,6vh,66px)}
+.scene-head .sh-top{display:flex;align-items:center;gap:20px;margin-bottom:20px}
+.scene-head .sh-top::after{content:'';flex:1;height:1px;background:var(--line)}
+.scene-head h2{font-size:clamp(3rem,7.5vw,6.2rem);color:#fff}
+.scene-head h2 em{font-style:normal;color:var(--lilac)}
+.scene-head .sh-row{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap}
+.scene-head p{max-width:430px;color:var(--muted)}
+.scene-head .more{font-weight:600;color:var(--lilac);border-bottom:1px solid var(--line2);padding-bottom:3px;white-space:nowrap}
+.scene-head .more:hover{color:#fff;border-color:#fff}
+/* cinematic frames */
+.frame{position:relative;display:block;overflow:hidden;border-radius:6px;background:var(--panel);
+box-shadow:0 40px 90px rgba(0,0,0,.55);margin-bottom:clamp(30px,5vh,54px)}
+.frame:last-child{margin-bottom:0}
+.frame .f-media{aspect-ratio:21/9;overflow:hidden}
+.frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.13);transition:transform 1.4s var(--ease);will-change:transform}
+.frame:hover img{transform:scale(1.18)}
+.frame .f-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,2,10,.28),transparent 38%,transparent 52%,rgba(5,2,10,.9));pointer-events:none}
+.frame .f-no{position:absolute;top:22px;inset-inline-end:26px;font-family:var(--mono);font-size:.66rem;letter-spacing:.3em;color:rgba(255,255,255,.85)}
+.frame .f-cap{position:absolute;left:0;right:0;bottom:0;padding:clamp(20px,3.4vw,40px);display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.frame h3{font-size:clamp(2.2rem,5vw,4rem);color:#fff}
+.frame .f-meta{font-family:var(--mono);font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--lilac);margin-top:8px}
+html[dir=rtl] .frame .f-meta{font-family:'IBM Plex Sans Arabic',sans-serif;letter-spacing:.03em;font-weight:600}
+.frame .f-go{font-family:var(--mono);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:#fff;white-space:nowrap;
+padding:12px 20px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);background:rgba(5,2,10,.35);backdrop-filter:blur(6px);transition:.3s}
+html[dir=rtl] .frame .f-go{font-family:'IBM Plex Sans Arabic',sans-serif;letter-spacing:.03em;font-weight:600}
+.frame:hover .f-go{background:var(--purple);box-shadow:none}
+.frame.offset{margin-inline-start:clamp(0px,9vw,150px)}
+.frame.offset-r{margin-inline-end:clamp(0px,9vw,150px)}
+@media(max-width:760px){.frame .f-media{aspect-ratio:16/10}.frame.offset,.frame.offset-r{margin-inline:0}.frame .f-go{display:none}}
+/* scene index */
+.index-sec{background:radial-gradient(1000px 520px at 15% 0%,rgba(108,0,200,.22),transparent 60%),var(--panel);border-block:1px solid var(--line)}
+.idx-row{display:flex;align-items:center;gap:clamp(18px,4vw,54px);padding:clamp(20px,3.4vh,32px) 6px;border-top:1px solid var(--line);transition:background .35s}
 .idx-row:last-child{border-bottom:1px solid var(--line)}
-.idx-row .no{font-family:var(--mono);font-size:.75rem;color:var(--deep);letter-spacing:.15em;min-width:34px}
-.idx-row .ttl{font-family:var(--serif);font-size:clamp(2.3rem,6vw,4.6rem);font-weight:500;color:var(--plum);line-height:1.05;transition:transform .5s var(--ease),color .35s}
-html[dir=rtl] .idx-row .ttl{font-family:var(--amiri);font-weight:700;line-height:1.35}
-.idx-row:hover .ttl{transform:translateX(14px);color:var(--purple);font-style:italic}
-html[dir=rtl] .idx-row:hover .ttl{transform:translateX(-14px);font-style:normal}
-.idx-row .cnt{margin-inline-start:auto;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#6B5B7E;text-align:end}
-html[dir=rtl] .idx-row .cnt{letter-spacing:0;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600}
-.idx-row .arr{font-size:1.6rem;color:var(--purple);transition:transform .45s var(--ease)}
+.idx-row .no{font-family:var(--mono);font-size:.7rem;color:var(--lilac);letter-spacing:.2em;min-width:56px}
+.idx-row .ttl{min-width:0;overflow-wrap:break-word;font-family:var(--display);font-size:clamp(2.6rem,6.5vw,5rem);line-height:1;text-transform:uppercase;color:var(--text);transition:transform .5s var(--ease),color .35s}
+html[dir=rtl] .idx-row .ttl{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;text-transform:none;line-height:1.3}
+.idx-row:hover .ttl{transform:translateX(14px);color:var(--lilac)}
+html[dir=rtl] .idx-row:hover .ttl{transform:translateX(-14px)}
+.idx-row .cnt{margin-inline-start:auto;font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:end}
+html[dir=rtl] .idx-row .cnt{font-family:'IBM Plex Sans Arabic',sans-serif;letter-spacing:.03em;font-weight:600}
+.idx-row .arr{font-size:1.5rem;color:var(--lilac);transition:transform .45s var(--ease)}
 .idx-row:hover .arr{transform:rotate(45deg)}
 .idx-row .thumb{display:none}
-@media(max-width:760px){.idx-row .cnt{display:none}.idx-row .thumb{display:block;width:74px;height:56px;object-fit:cover;border-radius:12px;margin-inline-start:auto}}
-#peek{position:fixed;z-index:90;width:300px;height:214px;border-radius:18px;overflow:hidden;pointer-events:none;
-opacity:0;transform:translate(-50%,-58%) rotate(-3deg) scale(.92);transition:opacity .35s var(--ease),transform .45s var(--ease);
-box-shadow:0 34px 70px rgba(42,10,74,.38)}
-#peek.on{opacity:1;transform:translate(-50%,-58%) rotate(-3deg) scale(1)}
+@media(max-width:760px){.idx-row .cnt{display:none}.idx-row .no{min-width:40px}
+.idx-row .thumb{display:block;width:78px;height:56px;object-fit:cover;border-radius:5px;margin-inline-start:auto}}
+#peek{position:fixed;z-index:105;width:320px;height:220px;border-radius:6px;overflow:hidden;pointer-events:none;
+opacity:0;transform:translate(-50%,-56%) rotate(-2.5deg) scale(.92);transition:opacity .35s var(--ease),transform .45s var(--ease);
+box-shadow:0 40px 80px rgba(0,0,0,.65)}
+#peek.on{opacity:1;transform:translate(-50%,-56%) rotate(-2.5deg) scale(1)}
 #peek img{width:100%;height:100%;object-fit:cover}
 @media(hover:none){#peek{display:none}}
-/* services */
-.svc{display:grid;grid-template-columns:70px 1fr 1.2fr auto;gap:clamp(16px,3.5vw,48px);align-items:baseline;
-padding:30px 6px;border-top:1px solid var(--line);transition:background .3s}
+/* expertise credits */
+.svc{display:grid;grid-template-columns:80px 1fr 1.15fr auto;gap:clamp(16px,3.5vw,48px);align-items:baseline;
+padding:28px 6px;border-top:1px solid var(--line);transition:background .3s}
 .svc:last-child{border-bottom:1px solid var(--line)}
-.svc:hover{background:rgba(255,255,255,.55)}
-.svc .no{font-family:var(--amiri);font-size:1.5rem;color:var(--purple)}
-.svc h3{font-size:clamp(1.6rem,3vw,2.3rem)}
-.svc p{color:#4A4A4A;font-size:.96rem}
-.svc .arr{color:var(--purple);font-size:1.3rem}
-@media(max-width:820px){.svc{grid-template-columns:44px 1fr auto}.svc p{grid-column:2/3}}
-/* cta */
-.cta{position:relative;background:linear-gradient(155deg,var(--purple) 0%,var(--deep) 58%,var(--plum) 130%);color:#fff;overflow:hidden}
-.cta .bgword{position:absolute;top:50%;inset-inline-end:-1%;transform:translateY(-54%);font-family:var(--amiri);
-font-size:min(38vw,480px);line-height:1;color:rgba(255,255,255,.09);pointer-events:none;user-select:none}
-.cta .inner{padding-top:clamp(84px,13vh,140px);padding-bottom:clamp(84px,13vh,140px);position:relative;z-index:2}
-.cta .eyebrow{color:var(--lilac)}.cta .eyebrow::before{background:var(--lilac)}
-.cta h2{color:#fff;font-size:clamp(3.2rem,9vw,7.5rem);margin-top:22px}
-.cta h2 em{color:var(--lilac)}
-.cta p{max-width:560px;margin-top:24px;color:#F1E6FC;font-size:1.05rem}
-.cta .row{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}
+.svc:hover{background:rgba(108,0,200,.1)}
+.svc .no{font-family:var(--mono);font-size:.7rem;color:var(--lilac);letter-spacing:.2em}
+.svc h3{font-size:clamp(1.7rem,3.2vw,2.5rem);color:#fff}
+.svc p{color:var(--muted);font-size:.96rem}
+.svc .arr{color:var(--lilac);font-size:1.3rem}
+@media(max-width:820px){.svc{grid-template-columns:42px minmax(0,1fr) auto;gap:14px}.svc p{grid-column:2/3}.svc h3{overflow-wrap:break-word}}
+/* end credits CTA */
+.endcredits{position:relative;text-align:center;overflow:hidden;border-top:1px solid var(--line);
+background:radial-gradient(1100px 560px at 50% 115%,rgba(108,0,200,.55),transparent 65%),linear-gradient(180deg,#05020A,var(--panel2) 130%)}
+.endcredits .inner{padding-top:clamp(96px,14vh,150px);padding-bottom:clamp(96px,14vh,150px);position:relative;z-index:2}
+.endcredits h2{font-size:clamp(3.4rem,10vw,8.5rem);color:#fff;margin-top:24px}
+.endcredits h2 em{font-style:normal;color:var(--lilac)}
+.endcredits p{max-width:560px;margin:26px auto 0;color:var(--muted);font-size:1.04rem}
+.endcredits .row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:42px}
+.credits-roll{margin-top:clamp(54px,8vh,80px);display:flex;justify-content:center;gap:clamp(26px,6vw,84px);flex-wrap:wrap}
+.credits-roll div span{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+html[dir=rtl] .credits-roll div span{font-family:'IBM Plex Sans Arabic',sans-serif;letter-spacing:.03em;font-weight:600}
+.credits-roll div b{font-family:var(--display);font-size:1.45rem;font-weight:400;letter-spacing:.05em;color:#fff;text-transform:uppercase}
+html[dir=rtl] .credits-roll div b{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;text-transform:none}
 /* footer */
-footer{padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:1px solid var(--line-soft)}
-footer .wrap{display:flex;justify-content:space-between;gap:16px 40px;flex-wrap:wrap;font-size:.88rem;color:#6B5B7E}
-footer .f-logo{font-family:var(--serif);font-size:1.3rem;font-weight:600;color:var(--plum)}
-footer a:hover{color:var(--purple)}
+footer{padding:36px 0;border-top:1px solid var(--line);background:#05020A}
+footer .wrap{display:flex;justify-content:space-between;gap:14px 40px;flex-wrap:wrap;font-size:.86rem;color:var(--faint)}
+footer a:hover{color:var(--lilac)}
 /* page head */
-.page-head{padding-top:clamp(140px,19vh,190px);padding-bottom:clamp(44px,6vh,68px);position:relative}
-.page-head .chapter{font-family:var(--mono);font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--deep)}
-html[dir=rtl] .page-head .chapter{letter-spacing:.02em;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600}
-.page-head h1{font-size:clamp(3.2rem,9vw,7.6rem);margin-top:20px}
-.page-head .lede{max-width:620px;margin-top:26px;font-size:1.08rem;color:#4A4A4A}
-.back-link{display:inline-flex;gap:8px;font-weight:600;color:var(--purple);margin-bottom:30px}
-.back-link:hover{color:var(--deep)}
+.page-head{padding-top:clamp(150px,20vh,205px);padding-bottom:clamp(46px,6vh,70px)}
+.page-head .sh-top{display:flex;align-items:center;gap:20px;margin-bottom:22px}
+.page-head .sh-top::after{content:'';flex:1;height:1px;background:var(--line)}
+.page-head h1{font-size:clamp(3.6rem,10vw,8.6rem);color:#fff}
+.page-head h1 em{font-style:normal;color:var(--lilac)}
+.page-head .lede{max-width:640px;margin-top:26px;font-size:1.07rem;color:var(--muted)}
+.back-link{display:inline-flex;gap:8px;font-weight:600;color:var(--lilac);margin-bottom:34px}
+.back-link:hover{color:#fff}
 /* brand grid */
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:44px}
-.filter-btn{padding:10px 22px;border-radius:999px;font-weight:600;font-size:.88rem;color:var(--deep);
-box-shadow:inset 0 0 0 1px rgba(85,0,175,.35);transition:.28s;background:rgba(255,255,255,.5)}
-.filter-btn:hover{box-shadow:inset 0 0 0 1px var(--purple);color:var(--purple)}
-.filter-btn.active{background:var(--purple);color:#fff;box-shadow:0 10px 24px rgba(108,0,200,.3)}
-.work-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(34px,4.5vw,58px) clamp(22px,3vw,40px);padding-bottom:clamp(76px,11vh,120px)}
-.work-card{grid-column:span 6}
-.work-card:nth-child(4n+1),.work-card:nth-child(4n){grid-column:span 7}
-.work-card:nth-child(4n+2),.work-card:nth-child(4n+3){grid-column:span 5}
-.work-card .wc-img{border-radius:22px;overflow:hidden;box-shadow:0 26px 54px rgba(85,0,175,.15)}
-.work-card img{width:100%;aspect-ratio:16/10.5;object-fit:cover;transition:transform 1.1s var(--ease)}
-.work-card:hover img{transform:scale(1.05)}
-.work-card .wc-row{display:flex;align-items:baseline;gap:16px;margin-top:20px}
-.work-card .wc-no{font-family:var(--amiri);font-size:1.35rem;color:var(--purple)}
-.work-card h3{font-size:clamp(1.7rem,2.8vw,2.4rem)}
-.work-card .wc-meta{margin-inline-start:auto;text-align:end;font-family:var(--mono);font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:#6B5B7E;white-space:nowrap}
-html[dir=rtl] .work-card .wc-meta{letter-spacing:0;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600}
-@media(max-width:820px){.work-card,.work-card:nth-child(n){grid-column:span 12}}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:46px}
+.filter-btn{padding:10px 22px;border-radius:999px;font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+color:var(--muted);box-shadow:inset 0 0 0 1px var(--line2);transition:.28s}
+html[dir=rtl] .filter-btn{font-family:'IBM Plex Sans Arabic',sans-serif;letter-spacing:.03em;font-size:.88rem;font-weight:600;text-transform:none}
+.filter-btn:hover{color:#fff;box-shadow:inset 0 0 0 1px var(--lilac)}
+.filter-btn.active{background:var(--purple);color:#fff;box-shadow:0 12px 28px rgba(108,0,200,.45)}
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,3.5vw,48px);padding-bottom:clamp(84px,12vh,130px)}
+.work-card{position:relative;display:block;overflow:hidden;border-radius:6px;background:var(--panel);box-shadow:0 34px 74px rgba(0,0,0,.5)}
+.work-card.wide{grid-column:span 2}
+.work-card .wc-media{aspect-ratio:16/10;overflow:hidden}
+.work-card.wide .wc-media{aspect-ratio:21/9}
+.work-card img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.3s var(--ease)}
+.work-card:hover img{transform:scale(1.12)}
+.work-card .wc-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,2,10,.22),transparent 40%,transparent 50%,rgba(5,2,10,.92));pointer-events:none}
+.work-card .wc-no{position:absolute;top:18px;inset-inline-end:22px;font-family:var(--mono);font-size:.64rem;letter-spacing:.28em;color:rgba(255,255,255,.85)}
+.work-card .wc-cap{position:absolute;left:0;right:0;bottom:0;padding:clamp(18px,2.6vw,32px)}
+.work-card h3{font-size:clamp(1.9rem,3.4vw,2.9rem);color:#fff}
+.work-card .wc-meta{font-family:var(--mono);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--lilac);margin-top:7px}
+html[dir=rtl] .work-card .wc-meta{font-family:'IBM Plex Sans Arabic',sans-serif;letter-spacing:.03em;font-weight:600}
+@media(max-width:820px){.work-grid{grid-template-columns:1fr}.work-card.wide{grid-column:span 1}.work-card .wc-media,.work-card.wide .wc-media{aspect-ratio:16/10}}
 /* project */
-.proj-hero{border-radius:28px;overflow:hidden;box-shadow:0 40px 84px rgba(85,0,175,.22);cursor:zoom-in}
-.proj-hero img{width:100%;max-height:78vh;object-fit:cover}
-.proj-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin:52px 0 70px;padding:32px 0;border-block:1px solid var(--line)}
-.fact span{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--deep);margin-bottom:9px}
-html[dir=rtl] .fact span{letter-spacing:.02em;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600}
-.fact b{font-family:var(--serif);font-size:1.45rem;font-weight:600;color:var(--plum);line-height:1.2}
-html[dir=rtl] .fact b{font-family:var(--amiri)}
+.proj-hero{position:relative;height:min(84vh,760px);min-height:440px;overflow:hidden;cursor:zoom-in;background:#000}
+.proj-hero img{width:100%;height:100%;object-fit:cover;transform:scale(1.1)}
+.proj-hero .ph-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,2,10,.55),transparent 34%,transparent 52%,rgba(5,2,10,.94))}
+.proj-hero .ph-cap{position:absolute;left:0;right:0;bottom:0;padding-bottom:clamp(34px,6vh,56px)}
+.proj-hero h1{font-size:clamp(3.4rem,10vw,9rem);color:#fff;margin-top:16px}
+.proj-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin:54px 0 72px;padding:32px 0;border-block:1px solid var(--line)}
+.fact span{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--faint);margin-bottom:9px}
+html[dir=rtl] .fact span{font-family:'IBM Plex Sans Arabic',sans-serif;letter-spacing:.03em;font-weight:600}
+.fact b{font-family:var(--display);font-size:1.6rem;font-weight:400;letter-spacing:.04em;color:#fff;text-transform:uppercase;line-height:1.1}
+html[dir=rtl] .fact b{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;text-transform:none}
 @media(max-width:760px){.proj-facts{grid-template-columns:1fr 1fr}}
-.proj-gallery{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,36px);padding-bottom:clamp(70px,10vh,110px)}
-.proj-gallery figure{border-radius:22px;overflow:hidden;cursor:zoom-in;box-shadow:0 24px 50px rgba(85,0,175,.14)}
+.proj-lede{max-width:760px;font-size:1.14rem;color:#E7DCF7;margin-top:8px}
+.proj-gallery{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,36px);padding-bottom:clamp(80px,11vh,120px)}
+.proj-gallery figure{border-radius:6px;overflow:hidden;cursor:zoom-in;box-shadow:0 28px 60px rgba(0,0,0,.5);background:var(--panel)}
 .proj-gallery figure.wide{grid-column:span 2}
-.proj-gallery img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.proj-gallery img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .proj-gallery figure:hover img{transform:scale(1.04)}
 @media(max-width:680px){.proj-gallery{grid-template-columns:1fr}.proj-gallery figure.wide{grid-column:span 1}}
-.next-proj{display:block;padding:clamp(70px,11vh,120px) 0;background:linear-gradient(155deg,var(--purple),var(--plum));color:#fff;text-align:center;position:relative;overflow:hidden}
-.next-proj .lbl{font-family:var(--mono);font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--lilac)}
-html[dir=rtl] .next-proj .lbl{letter-spacing:.02em;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600}
-.next-proj .nm{font-family:var(--serif);font-style:italic;font-size:clamp(2.8rem,8vw,6.4rem);font-weight:500;line-height:1.1;margin-top:16px;transition:transform .5s var(--ease)}
-.next-proj:hover .nm{transform:scale(1.03)}
-.next-proj .arr{font-size:1.8rem;color:var(--lilac)}
+.next-proj{display:block;padding:clamp(80px,12vh,130px) 0;text-align:center;position:relative;overflow:hidden;border-top:1px solid var(--line);
+background:radial-gradient(1000px 500px at 50% 120%,rgba(108,0,200,.5),transparent 65%),#05020A}
+.next-proj .nm{font-family:var(--display);font-size:clamp(3rem,9vw,7.4rem);line-height:1;text-transform:uppercase;color:#fff;margin-top:18px;transition:transform .5s var(--ease),color .3s}
+html[dir=rtl] .next-proj .nm{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;text-transform:none}
+.next-proj:hover .nm{transform:scale(1.03);color:var(--lilac)}
+.next-proj .arr{font-size:1.7rem;color:var(--lilac)}
 /* logos */
-.logo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.2vw,26px);padding-bottom:clamp(76px,11vh,120px)}
-.logo-tile{background:#fff;border:1px solid var(--line-soft);border-radius:20px;overflow:hidden;cursor:zoom-in;
-transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.logo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.2vw,26px);padding-bottom:clamp(84px,12vh,130px)}
+.logo-tile{border-radius:6px;overflow:hidden;cursor:zoom-in;box-shadow:0 24px 50px rgba(0,0,0,.45);transition:transform .5s var(--ease),box-shadow .5s}
 .logo-tile img{width:100%;aspect-ratio:16/9.4;object-fit:cover}
-.logo-tile:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 26px 48px rgba(85,0,175,.20)}
+.logo-tile:hover{transform:translateY(-6px);box-shadow:0 34px 64px rgba(108,0,200,.4)}
 @media(max-width:900px){.logo-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:560px){.logo-grid{grid-template-columns:repeat(2,1fr)}}
 /* social masonry */
-.masonry{columns:3;column-gap:clamp(16px,2.6vw,30px);padding-bottom:clamp(76px,11vh,120px)}
-.masonry figure{break-inside:avoid;margin-bottom:clamp(16px,2.6vw,30px);border-radius:20px;overflow:hidden;cursor:zoom-in;box-shadow:0 22px 46px rgba(85,0,175,.13)}
-.masonry img{width:100%;transition:transform 1.1s var(--ease)}
+.masonry{columns:3;column-gap:clamp(16px,2.6vw,30px);padding-bottom:clamp(84px,12vh,130px)}
+.masonry figure{break-inside:avoid;margin-bottom:clamp(16px,2.6vw,30px);border-radius:6px;overflow:hidden;cursor:zoom-in;box-shadow:0 26px 54px rgba(0,0,0,.5)}
+.masonry img{width:100%;transition:transform 1.2s var(--ease)}
 .masonry figure:hover img{transform:scale(1.045)}
 @media(max-width:900px){.masonry{columns:2}}
 /* layout spreads */
 .spread{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(30px,5vw,76px);align-items:center;margin-bottom:clamp(60px,9vh,100px)}
 .spread.flip .sp-img{order:2}
-.sp-img{border-radius:22px;overflow:hidden;cursor:zoom-in;box-shadow:0 30px 62px rgba(85,0,175,.17)}
-.sp-img img{width:100%;transition:transform 1.1s var(--ease)}
+.sp-img{border-radius:6px;overflow:hidden;cursor:zoom-in;box-shadow:0 34px 70px rgba(0,0,0,.55)}
+.sp-img img{width:100%;transition:transform 1.2s var(--ease)}
 .sp-img:hover img{transform:scale(1.04)}
-.spread .no{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:var(--deep)}
-.spread .quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.9rem,3.6vw,3rem);color:var(--plum);line-height:1.2;margin-top:16px}
-html[dir=rtl] .spread .quote{font-family:var(--amiri);font-style:normal;font-weight:700;line-height:1.5}
-.spread .quote em{color:var(--purple)}
+.spread .no{font-family:var(--mono);font-size:.68rem;letter-spacing:.24em;color:var(--lilac)}
+.spread .quote{font-family:var(--display);font-size:clamp(2.1rem,4vw,3.4rem);line-height:1.05;text-transform:uppercase;color:#fff;margin-top:16px}
+html[dir=rtl] .spread .quote{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;text-transform:none;line-height:1.45}
+.spread .quote em{font-style:normal;color:var(--lilac)}
 @media(max-width:820px){.spread{grid-template-columns:1fr}.spread.flip .sp-img{order:0}}
 /* posters */
-.cinema{background:radial-gradient(1100px 560px at 50% -6%,rgba(108,0,200,.5),transparent 65%),linear-gradient(180deg,#1E0638,#2A0A4A 55%,#1E0638);color:#fff}
-.cinema h1{color:#fff}.cinema h1 em{color:var(--lilac)}
-.cinema .lede{color:#E4D4F7}.cinema .chapter{color:var(--lilac)}
-.poster-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,40px);padding-bottom:clamp(84px,12vh,130px)}
+.poster-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(22px,3vw,42px);padding-bottom:clamp(90px,12vh,140px)}
 .poster{cursor:zoom-in}
-.poster .p-img{border-radius:16px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5);transition:transform .6s var(--ease),box-shadow .6s}
-.poster:hover .p-img{transform:translateY(-10px) rotate(-1.2deg);box-shadow:0 44px 80px rgba(108,0,200,.45)}
+.poster .p-img{border-radius:5px;overflow:hidden;box-shadow:0 34px 70px rgba(0,0,0,.65);transition:transform .6s var(--ease),box-shadow .6s}
+.poster:hover .p-img{transform:translateY(-10px) rotate(-1deg);box-shadow:0 48px 90px rgba(108,0,200,.5)}
 .poster img{width:100%;aspect-ratio:2/2.83;object-fit:cover}
-.poster h3{color:#fff;font-size:1.55rem;margin-top:18px;font-style:italic}
-.poster span{font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--lilac)}
-html[dir=rtl] .poster span{letter-spacing:.02em;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600}
+.poster h3{color:#fff;font-size:1.65rem;margin-top:18px}
+.poster span{font-family:var(--mono);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--lilac)}
+html[dir=rtl] .poster span{font-family:'IBM Plex Sans Arabic',sans-serif;letter-spacing:.03em;font-weight:600}
 @media(max-width:900px){.poster-grid{grid-template-columns:repeat(2,1fr)}}
 /* about */
-.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(40px,6vw,90px);align-items:start;padding-bottom:clamp(70px,10vh,110px)}
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(40px,6vw,90px);align-items:start;padding-bottom:clamp(76px,11vh,120px)}
 .about-portrait{position:relative}
-.about-portrait .arch img{height:min(620px,72vh)}
-.about-copy p{font-size:1.08rem;color:#444;margin-bottom:22px;max-width:640px}
-.about-copy p:first-child{font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.35;color:var(--plum)}
-html[dir=rtl] .about-copy p:first-child{font-family:var(--amiri);font-weight:700;line-height:1.7}
-.about-copy b{color:var(--deep)}
+.about-portrait .ap-frame{border-radius:6px;overflow:hidden;box-shadow:0 40px 84px rgba(0,0,0,.6);position:relative}
+.about-portrait .ap-frame::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(85,0,175,.45));mix-blend-mode:multiply}
+.about-portrait img{width:100%;height:min(560px,66vh);object-fit:cover;object-position:top center;filter:saturate(.92) contrast(1.05)}
+.portrait-cap{display:flex;justify-content:space-between;gap:16px;margin-top:16px;font-family:var(--mono);font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+html[dir=rtl] .portrait-cap{font-family:'IBM Plex Sans Arabic',sans-serif;letter-spacing:.03em;font-weight:600}
+.about-copy p{font-size:1.07rem;color:var(--muted);margin-bottom:22px;max-width:660px}
+.about-copy p:first-child{font-size:clamp(1.35rem,2.4vw,1.8rem);line-height:1.4;color:#fff;font-weight:500}
+.about-copy b{color:var(--lilac)}
 .skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.skill{padding:9px 18px;border-radius:999px;background:rgba(205,154,239,.22);color:var(--deep);font-weight:600;font-size:.87rem;transition:.25s}
-.skill:hover{background:var(--purple);color:#fff;transform:translateY(-2px)}
-@media(max-width:900px){.about-grid{grid-template-columns:1fr}.about-portrait{width:min(360px,86vw);margin:0 auto}}
-.timeline{padding-bottom:clamp(76px,11vh,120px)}
-.job{display:grid;grid-template-columns:210px 1fr 1.3fr;gap:clamp(18px,4vw,56px);padding:34px 6px;border-top:1px solid var(--line);align-items:baseline}
+.skill{padding:9px 18px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line2);color:var(--text);font-weight:600;font-size:.87rem;transition:.25s}
+.skill:hover{background:var(--purple);box-shadow:none;color:#fff;transform:translateY(-2px)}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr}.about-portrait{width:min(360px,88vw)}}
+.timeline{padding-bottom:clamp(84px,12vh,130px)}
+.job{display:grid;grid-template-columns:220px 1fr 1.3fr;gap:clamp(18px,4vw,56px);padding:32px 6px;border-top:1px solid var(--line);align-items:baseline}
 .job:last-child{border-bottom:1px solid var(--line)}
-.job .when{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;color:var(--deep)}
-html[dir=rtl] .job .when{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600;letter-spacing:0}
-.job h3{font-size:clamp(1.6rem,2.8vw,2.2rem)}
-.job .where{color:var(--purple);font-weight:600;font-size:.92rem;margin-top:5px}
-.job p{color:#4A4A4A;font-size:.96rem}
+.job .when{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;color:var(--lilac)}
+html[dir=rtl] .job .when{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600;letter-spacing:.02em}
+.job h3{font-size:clamp(1.7rem,2.8vw,2.3rem);color:#fff}
+.job .where{color:var(--lilac);font-weight:600;font-size:.92rem;margin-top:6px}
+.job p{color:var(--muted);font-size:.96rem}
 @media(max-width:820px){.job{grid-template-columns:1fr;gap:8px}}
 /* contact */
-.contact-rows{padding-bottom:clamp(84px,12vh,130px)}
-.crow{display:flex;align-items:center;gap:clamp(18px,4vw,50px);padding:clamp(26px,4.5vh,42px) 6px;border-top:1px solid var(--line);transition:background .3s}
+.contact-rows{padding-bottom:clamp(90px,12vh,140px)}
+.crow{display:flex;align-items:center;gap:clamp(18px,4vw,50px);padding:clamp(28px,4.5vh,44px) 6px;border-top:1px solid var(--line);transition:background .3s}
 .crow:last-child{border-bottom:1px solid var(--line)}
-a.crow:hover{background:rgba(255,255,255,.55)}
-.crow .lbl{font-family:var(--mono);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--deep);min-width:150px}
-html[dir=rtl] .crow .lbl{letter-spacing:.02em;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600}
-.crow .val{font-family:var(--serif);font-size:clamp(1.7rem,4.6vw,3.4rem);font-weight:500;color:var(--plum);line-height:1.12;word-break:break-word}
-.crow .go{margin-inline-start:auto;font-weight:600;color:var(--purple);white-space:nowrap}
+a.crow:hover{background:rgba(108,0,200,.1)}
+.crow .lbl{font-family:var(--mono);font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--faint);min-width:160px}
+html[dir=rtl] .crow .lbl{font-family:'IBM Plex Sans Arabic',sans-serif;letter-spacing:.03em;font-weight:600}
+.crow .val{font-family:var(--display);font-size:clamp(1.9rem,5vw,3.9rem);color:#fff;line-height:1.05;word-break:break-word;text-transform:uppercase}
+html[dir=rtl] .crow .val{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;text-transform:none}
+.crow .val.no-up{text-transform:none}
+.crow .go{margin-inline-start:auto;font-weight:600;color:var(--lilac);white-space:nowrap}
 @media(max-width:680px){.crow{flex-wrap:wrap}.crow .lbl{min-width:100%}.crow .go{margin-inline-start:0}}
 /* lightbox */
-#lb{position:fixed;inset:0;z-index:300;background:rgba(30,6,56,.94);backdrop-filter:blur(10px);display:none;
+#lb{position:fixed;inset:0;z-index:300;background:rgba(3,1,7,.96);backdrop-filter:blur(10px);display:none;
 flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:28px}
 #lb.open{display:flex}
-#lb img{max-width:min(1100px,94vw);max-height:80vh;border-radius:18px;box-shadow:0 44px 100px rgba(0,0,0,.55);object-fit:contain}
+#lb img{max-width:min(1100px,94vw);max-height:78vh;border-radius:6px;box-shadow:0 50px 110px rgba(0,0,0,.7);object-fit:contain}
 .lb-bar{display:flex;align-items:center;gap:22px;color:#fff}
-.lb-bar button{width:50px;height:50px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);color:#fff;font-size:1.1rem;transition:.25s}
+.lb-bar button{width:50px;height:50px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);color:#fff;font-size:1.1rem;transition:.25s}
 .lb-bar button:hover{background:var(--purple);box-shadow:none}
 .lb-count{font-family:var(--mono);font-size:.8rem;letter-spacing:.18em;color:var(--lilac)}
 </style>
 </head>
 <body>
-<div id="veil"><span id="veil-word">Mohamed</span></div>
+<div id="slate"><span class="s-scene" id="slate-scene">Scene 01</span><span class="s-title" id="slate-title">Home</span></div>
 <header>
-<a class="logo" href="#/home">Mohamed <i>Hassan</i><span class="ar">محمد حسن</span></a>
+<a class="logo" href="#/home" aria-label="Home">MH<b>.</b></a>
 <nav class="main" id="nav"></nav>
-<button class="lang-btn" id="lang-btn" onclick="toggleLang()">عربي</button>
+<button class="lang-btn" id="lang-btn" onclick="toggleLang()">العربية</button>
 <a class="cv-btn" href="#" download="Mohamed-Hassan-CV.pdf" id="cv-top">CV ↓</a>
 <button class="burger" id="burger" aria-label="Menu" onclick="openMenu()"><span></span><span></span></button>
 </header>
 <div id="menu" role="dialog" aria-label="Menu">
-<div class="m-top"><span class="m-logo">Mohamed Hassan</span><button class="m-close" onclick="closeMenu()" aria-label="Close">✕</button></div>
+<div class="m-top"><span class="logo">MH<b>.</b></span><button class="m-close" onclick="closeMenu()" aria-label="Close">✕</button></div>
 <nav id="menu-nav"></nav>
 <div class="m-foot" id="menu-foot"></div>
 </div>
 <div id="peek"><img id="peek-img" alt=""></div>
 <main id="app"></main>
 <div id="foot"></div>
+<div id="bottombar"><div class="bb-in">
+<span id="bb-scene">Scene 00 — Opening</span>
+<span id="bb-track"><span id="bb-fill"></span></span>
+<span id="bb-right">Riyadh · Est. 2020</span>
+</div></div>
 <div id="lb" role="dialog" aria-label="Image viewer">
 <img id="lb-img" alt="">
 <div class="lb-bar">
@@ -378,231 +400,274 @@ flex-direction:column;align-items:center;justify-content:center;gap:22px;padding
 <script>var c=document.getElementById('cv-top');if(c)c.href=A[0];</script>
 <script>
 var PROJECTS=[
-{id:'almuteb',name:'Almuteb Real Estate',sector:'Real Estate',sectorAr:'عقارات',city:'Riyadh',cityAr:'الرياض',year:'2024',n:5,imgs:[A[1],A[2],A[3],A[4],A[5]],desc:'A complete visual identity for a Riyadh real-estate developer — a confident mark, signage system and brand applications built to stand tall in a competitive market.',descAr:'هوية بصرية متكاملة لشركة تطوير عقاري في الرياض — شعار واثق ونظام لافتات وتطبيقات علامة مصممة للتميز في سوق تنافسي.'},
-{id:'qmm',name:'Qmm — قمم',sector:'Real Estate Marketing',sectorAr:'تسويق عقاري',city:'Riyadh',cityAr:'الرياض',year:'2025',n:6,imgs:[A[6],A[7],A[8],A[9],A[10]],desc:'Brand identity for a real-estate marketing company whose name means peaks — geometry inspired by summits, expressed across print and digital touchpoints.',descAr:'هوية بصرية لشركة تسويق عقاري اسمها قمم — هندسة مستوحاة من القمم عبر المطبوعات والمنصات الرقمية.'},
-{id:'sima',name:'Sima — سمة',sector:'Luxury Abaya Design',sectorAr:'تصميم عبايات فاخرة',city:'Mecca',cityAr:'مكة المكرمة',year:'2025',n:4,imgs:[A[11],A[12],A[13],A[14]],desc:'An elegant identity for a luxury abaya label in Mecca — refined Arabic letterforms paired with a calm, premium palette.',descAr:'هوية أنيقة لعلامة عبايات فاخرة في مكة المكرمة — حروف عربية راقية مع لوحة ألوان هادئة وفخمة.'},
-{id:'lovo',name:'Lovo Residence',sector:'Hotel',sectorAr:'فندق',city:'Riyadh',cityAr:'الرياض',year:'2024',n:5,imgs:[A[15],A[16],A[17],A[18],A[19]],desc:'Identity and guest-facing materials for a Riyadh hotel residence — warm, welcoming and unmistakably modern.',descAr:'هوية ومواد موجهة للنزلاء لفندق إقامة في الرياض — دافئة ومرحّبة وعصرية بوضوح.'},
-{id:'rahi',name:'Rahi — راهي',sector:'Real Estate Marketing',sectorAr:'تسويق عقاري',city:'Riyadh',cityAr:'الرياض',year:'2025',n:5,imgs:[A[20],A[21],A[22],A[23],A[24]],desc:'A fresh identity and campaign look for a real-estate marketing brand, designed to feel open, optimistic and instantly recognisable.',descAr:'هوية جديدة ومظهر حملات لعلامة تسويق عقاري، مصممة لتبدو منفتحة ومتفائلة وسهلة التمييز فورًا.'},
-{id:'malaz-fakher',name:'Malaz Fakher',sector:'Luxury Serviced Apartments',sectorAr:'شقق فندقية فاخرة',city:'Riyadh',cityAr:'الرياض',year:'2024',n:5,imgs:[A[25],A[26],A[27],A[28]],desc:'Luxury serviced apartments deserved a luxury identity — deep tones, fine typography and applications from key cards to signage.',descAr:'شقق فندقية فاخرة تستحق هوية فاخرة — درجات عميقة وخطوط راقية وتطبيقات من بطاقات المفاتيح إلى اللافتات.'},
-{id:'lubainat',name:'Lubainat — لبينات',sector:'Real Estate Development',sectorAr:'تطوير عقاري',city:'Riyadh',cityAr:'الرياض',year:'2024',n:6,imgs:[A[29],A[30],A[31],A[32],A[33]],desc:'Visual identity for a real-estate developer, balancing heritage cues with a clean contemporary system.',descAr:'هوية بصرية لشركة تطوير عقاري توازن بين لمسات التراث ونظام معاصر نظيف.'},
-{id:'holiday-al-najah',name:'Holiday Al-Najah',sector:'Hotels',sectorAr:'فنادق',city:'Riyadh',cityAr:'الرياض',year:'2024',n:5,imgs:[A[34],A[35],A[36],A[37],A[38]],desc:'Hospitality branding for a Riyadh hotel group — friendly, bright and consistent across every guest touchpoint.',descAr:'هوية ضيافة لمجموعة فنادق في الرياض — ودودة ومشرقة ومتسقة عبر كل نقاط تواصل النزلاء.'},
-{id:'karak-cast',name:'Karak Cast',sector:'Café',sectorAr:'مقهى',city:'Abha',cityAr:'أبها',year:'2026',n:4,imgs:[A[39],A[40],A[41],A[42]],desc:'A playful café identity from Abha — bold character, warm colours and packaging that begs to be photographed.',descAr:'هوية مقهى مرحة من أبها — شخصية جريئة وألوان دافئة وتغليف يستحق التصوير.'},
-{id:'lykke',name:'Lykke Residence',sector:'Real Estate Development',sectorAr:'تطوير عقاري',city:'Madinah',cityAr:'المدينة المنورة',year:'2025',n:3,imgs:[A[43],A[44]],desc:'Residential identity in Madinah built around calm geometry and a sense of home.',descAr:'هوية سكنية في المدينة المنورة مبنية على هندسة هادئة وإحساس بالمنزل.'},
-{id:'crown-bites',name:'Crown Bites',sector:'Restaurant',sectorAr:'مطعم',city:'Madinah',cityAr:'المدينة المنورة',year:'2025',n:4,imgs:[A[45],A[46],A[47],A[48]],desc:'Restaurant branding with appetite appeal — a crown motif, energetic colours and a full set of brand applications.',descAr:'هوية مطعم تفتح الشهية — رمز التاج وألوان نابضة ومجموعة كاملة من تطبيقات العلامة.'},
-{id:'ntribue',name:'Ntribue',sector:'AI Business Solutions',sectorAr:'حلول أعمال بالذكاء الاصطناعي',city:'Abu Dhabi, UAE',cityAr:'أبوظبي، الإمارات',year:'2025',n:4,imgs:[A[49],A[50],A[51],A[52]],desc:'Identity for an AI-powered business solutions company in Abu Dhabi — precise, futuristic and trustworthy.',descAr:'هوية لشركة حلول أعمال مدعومة بالذكاء الاصطناعي في أبوظبي — دقيقة ومستقبلية وجديرة بالثقة.'}
+{id:'almuteb',name:'Almuteb Real Estate',nameAr:'Almuteb Real Estate',sector:'Real Estate',sectorAr:'عقارات',city:'Riyadh',cityAr:'الرياض',year:'2024',imgs:[A[1],A[2],A[3],A[4],A[5]],desc:'A complete visual identity for a Riyadh real-estate developer — a confident mark, signage system and brand applications built to stand tall in a competitive market.',descAr:'هوية بصرية متكاملة لشركة تطوير عقاري في الرياض — شعار واثق ونظام لافتات وتطبيقات علامة مصممة للتميز في سوق تنافسي.'},
+{id:'qmm',name:'Qmm',nameAr:'قمم',sector:'Real Estate Marketing',sectorAr:'تسويق عقاري',city:'Riyadh',cityAr:'الرياض',year:'2025',imgs:[A[6],A[7],A[8],A[9],A[10]],desc:'Brand identity for a real-estate marketing company whose name means peaks — geometry inspired by summits, expressed across print and digital touchpoints.',descAr:'هوية بصرية لشركة تسويق عقاري اسمها قمم — هندسة مستوحاة من القمم عبر المطبوعات والمنصات الرقمية.'},
+{id:'sima',name:'Sima',nameAr:'سمة',sector:'Luxury Abaya Design',sectorAr:'تصميم عبايات فاخرة',city:'Mecca',cityAr:'مكة المكرمة',year:'2025',imgs:[A[11],A[12],A[13],A[14]],desc:'An elegant identity for a luxury abaya label in Mecca — refined letterforms paired with a calm, premium palette.',descAr:'هوية أنيقة لعلامة عبايات فاخرة في مكة المكرمة — حروف راقية مع لوحة ألوان هادئة وفخمة.'},
+{id:'lovo',name:'Lovo Residence',nameAr:'Lovo Residence',sector:'Hotel',sectorAr:'فندق',city:'Riyadh',cityAr:'الرياض',year:'2024',imgs:[A[15],A[16],A[17],A[18],A[19]],desc:'Identity and guest-facing materials for a Riyadh hotel residence — warm, welcoming and unmistakably modern.',descAr:'هوية ومواد موجهة للنزلاء لفندق إقامة في الرياض — دافئة ومرحّبة وعصرية بوضوح.'},
+{id:'rahi',name:'Rahi',nameAr:'راهي',sector:'Real Estate Marketing',sectorAr:'تسويق عقاري',city:'Riyadh',cityAr:'الرياض',year:'2025',imgs:[A[20],A[21],A[22],A[23],A[24]],desc:'A fresh identity and campaign look for a real-estate marketing brand, designed to feel open, optimistic and instantly recognisable.',descAr:'هوية جديدة ومظهر حملات لعلامة تسويق عقاري، مصممة لتبدو منفتحة ومتفائلة وسهلة التمييز فورًا.'},
+{id:'malaz-fakher',name:'Malaz Fakher',nameAr:'Malaz Fakher',sector:'Luxury Serviced Apartments',sectorAr:'شقق فندقية فاخرة',city:'Riyadh',cityAr:'الرياض',year:'2024',imgs:[A[25],A[26],A[27],A[28]],desc:'Luxury serviced apartments deserved a luxury identity — deep tones, fine typography and applications from key cards to signage.',descAr:'شقق فندقية فاخرة تستحق هوية فاخرة — درجات عميقة وخطوط راقية وتطبيقات من بطاقات المفاتيح إلى اللافتات.'},
+{id:'lubainat',name:'Lubainat',nameAr:'لبينات',sector:'Real Estate Development',sectorAr:'تطوير عقاري',city:'Riyadh',cityAr:'الرياض',year:'2024',imgs:[A[29],A[30],A[31],A[32],A[33]],desc:'Visual identity for a real-estate developer, balancing heritage cues with a clean contemporary system.',descAr:'هوية بصرية لشركة تطوير عقاري توازن بين لمسات التراث ونظام معاصر نظيف.'},
+{id:'holiday-al-najah',name:'Holiday Al-Najah',nameAr:'Holiday Al-Najah',sector:'Hotels',sectorAr:'فنادق',city:'Riyadh',cityAr:'الرياض',year:'2024',imgs:[A[34],A[35],A[36],A[37],A[38]],desc:'Hospitality branding for a Riyadh hotel group — friendly, bright and consistent across every guest touchpoint.',descAr:'هوية ضيافة لمجموعة فنادق في الرياض — ودودة ومشرقة ومتسقة عبر كل نقاط تواصل النزلاء.'},
+{id:'karak-cast',name:'Karak Cast',nameAr:'Karak Cast',sector:'Café',sectorAr:'مقهى',city:'Abha',cityAr:'أبها',year:'2026',imgs:[A[39],A[40],A[41],A[42]],desc:'A playful café identity from Abha — bold character, warm colours and packaging that begs to be photographed.',descAr:'هوية مقهى مرحة من أبها — شخصية جريئة وألوان دافئة وتغليف يستحق التصوير.'},
+{id:'lykke',name:'Lykke Residence',nameAr:'Lykke Residence',sector:'Real Estate Development',sectorAr:'تطوير عقاري',city:'Madinah',cityAr:'المدينة المنورة',year:'2025',imgs:[A[43],A[44]],desc:'Residential identity in Madinah built around calm geometry and a sense of home.',descAr:'هوية سكنية في المدينة المنورة مبنية على هندسة هادئة وإحساس بالمنزل.'},
+{id:'crown-bites',name:'Crown Bites',nameAr:'Crown Bites',sector:'Restaurant',sectorAr:'مطعم',city:'Madinah',cityAr:'المدينة المنورة',year:'2025',imgs:[A[45],A[46],A[47],A[48]],desc:'Restaurant branding with appetite appeal — a crown motif, energetic colours and a full set of brand applications.',descAr:'هوية مطعم تفتح الشهية — رمز التاج وألوان نابضة ومجموعة كاملة من تطبيقات العلامة.'},
+{id:'ntribue',name:'Ntribue',nameAr:'Ntribue',sector:'AI Business Solutions',sectorAr:'حلول أعمال بالذكاء الاصطناعي',city:'Abu Dhabi, UAE',cityAr:'أبوظبي، الإمارات',year:'2025',imgs:[A[49],A[50],A[51],A[52]],desc:'Identity for an AI-powered business solutions company in Abu Dhabi — precise, futuristic and trustworthy.',descAr:'هوية لشركة حلول أعمال مدعومة بالذكاء الاصطناعي في أبوظبي — دقيقة ومستقبلية وجديرة بالثقة.'}
 ];
 var POSTERS=[[A[53],'The Last Echo','Sci-Fi / Thriller','خيال علمي / إثارة'],[A[54],'Guardian of Legends','Fantasy / Adventure','فانتازيا / مغامرة'],[A[55],'The Silent Melody','Horror','رعب'],[A[56],'My Next Job: Ghost','Comedy','كوميديا'],[A[57],'Shifting Sands','Drama / Historical','دراما / تاريخي'],[A[58],'The Red Cargo','Action','أكشن'],[A[59],'City of Mirrors','Mystery','غموض'],[A[60],'Cairo Timing','Romance','رومانسي']];
-var SOCIAL=[A[61],A[62],A[63],A[64],A[65],A[66],A[67],A[68],A[69],A[70],A[71],A[72],A[73],A[74],A[75],A[76],A[77],A[78],A[79],A[80],A[81],A[82],A[83],A[84],A[85],A[86],A[87],A[88],A[89],A[90]];
-var LAYOUT=[A[91],A[92],A[93],A[94],A[95],A[96],A[97],A[98],A[99],A[100],A[101],A[102],A[103],A[104]];
-var PORTRAIT=A[105];
-var LOGO7=A[106];
-var CV=document.getElementById('cv-top').getAttribute('href');
-var T={
-en:{home:'Home',brand:'Branding',logos:'Logos',social:'Social',layout:'Profiles',posters:'Posters',about:'About',contact:'Contact',available:'Available for new projects',based:'Riyadh, Saudi Arabia',heroEyebrow:'Senior Graphic Designer — Riyadh',role:'I build brands people remember.',lede:'Six years turning ideas into identities, campaigns and visuals that help businesses communicate, stand out and grow — across real estate, hospitality, F&B and tech.',viewWork:'View my work',downloadCV:'Download CV',years:'Years of experience',brandProjects:'Brand identities',logosMade:'Logos designed',marquee:['BRANDING','VISUAL IDENTITY','LOGO DESIGN','SOCIAL MEDIA','EDITORIAL DESIGN','ADVERTISING'],selectedEyebrow:'Selected work',selectedTitle:'Brands with a<br>point of view',selectedText:'A few favourite identities. Open any project to see the full story, or browse all twelve.',viewProject:'View project',allProjects:'All brand projects',servicesEyebrow:'What I do',servicesTitle:'Expertise',services:[['Branding & Visual Identity','Complete identity systems — strategy-led marks, colour, typography and guidelines that keep a brand consistent everywhere.','brand'],['Logo Design','Distinctive marks drawn from the name itself, in Arabic and Latin, built to work at any size.','logos'],['Social Media & Campaigns','Scroll-stopping posts and campaign visuals for real estate, hotels, medical and F&B brands.','social'],['Editorial & Company Profiles','Company profiles and layouts that turn property and business stories into page-turners.','layout'],['Advertising & Marketing Collateral','Print and digital advertising, brochures and marketing materials with a consistent brand voice.','posters']],exploreEyebrow:'Explore more',exploreTitle:'More of the craft',exploreCards:[['Logo Gallery','51 marks across real estate, hospitality, F&B and tech.','logos',LOGO7],['Social Media','Campaign visuals designed to stop the scroll.','social',SOCIAL[4]],['Company Profiles','Editorial layouts where every property has a story.','layout',LAYOUT[0]],['Passion Posters','Self-initiated movie posters exploring cinematic storytelling.','posters',POSTERS[0][0]],['About Me','The designer behind the work — experience, tools and approach.','about',PORTRAIT],['Start a Project','Tell me about your brand, or your open role.','contact',PROJECTS[1].imgs[0]]],ctaEyebrow:'Have a project in mind?',ctaTitle:'Let’s build a brand<br>worth <em>remembering</em>',ctaText:'Whether you are launching something new, refreshing an identity, or hiring a senior designer — I would love to hear about it.',startProject:'Start a project',whatsapp:'WhatsApp me',footerTag:'Senior Graphic Designer crafting brands, identities and visuals that help businesses grow.',explore:'Explore',getInTouch:'Get in touch',basedIn:'Based in Riyadh, Saudi Arabia',brandEyebrow:'Brand identity',brandTitle:'Twelve brands,<br>twelve stories',brandText:'Complete visual identities for developers, hotels, restaurants and tech — each one built from the name outward.',all:'All',realEstate:'Real Estate',hospitality:'Hospitality',food:'F&B',other:'Other',backToBrand:'All brand projects',sector:'Sector',location:'Location',year:'Year',deliverables:'Deliverables',identitySystem:'Identity system',theWork:'The work',nextProject:'Next project',logosEyebrow:'Logo design',logosTitle:'51 marks,<br>one obsession',logosText:'Every logo starts with the name — its letters, its meaning, its rhythm. A selection across real estate, hospitality, F&B and technology.',socialEyebrow:'Social media',socialTitle:'Made to stop<br>the scroll',socialText:'Campaign visuals and social content for real-estate, hotel, medical and F&B brands — designed for the feed, built for the brand.',layoutEyebrow:'Editorial design',layoutTitle:'Profiles that<br>tell the story',layoutText:'Company profile design for real-estate brands. Where real estate meets smart marketing — every property has a story, every brand needs the right profile.',postersEyebrow:'Passion projects',postersTitle:'Posters from<br>imagined films',postersText:'A self-initiated collection exploring visual storytelling, composition and cinematic aesthetics — eight films that do not exist, posters that do.',aboutEyebrow:'About me',aboutTitle:'Designer first.<br>Brand partner, always.',aboutP1:'I am <b>Mohamed Hassan</b>, a Senior Graphic Designer based in Riyadh with six years of experience across branding, visual identity, social media and marketing materials.',aboutP2:'Detail-oriented, with strong expertise in Adobe Creative Suite, I create digital advertising, social content and branding materials that help businesses communicate effectively and grow their brand presence.',aboutP3:'My focus is quality, consistency and innovation — and I integrate AI-powered design tools into my workflow to enhance quality, streamline process and push concepts further. Currently Senior Graphic Designer at <b>Lavenir Almuteb Co.</b> in Riyadh, leading branding and campaigns across multiple industries.',experience:'Experience',education:'Education',jobs:[['Jan 2024 — Present','Senior Graphic Designer','Lavenir Almuteb Co. · Riyadh','Leading branding, visual identity, company profiles and marketing campaigns across multiple industries, producing high-quality digital and print materials with AI-assisted workflows.'],['Jan 2022 — Nov 2023','Graphic Designer','Ashour for Import & Export · Mansoura, Egypt','Marketing materials, product catalogs and social media designs.'],['Jan 2022 — Nov 2023','Graphic Designer (Part-time)','Pioneers Events · Mansoura, Egypt','Event branding, promotional materials and social media content.'],['Jan 2021 — Jan 2022','Junior Graphic Designer','Dolls Pharma Egy · Mansoura, Egypt','Marketing materials, social media graphics and promotional visuals.'],['2016 — 2020','Bachelor’s in Computer Science','Elslab Academy','A technical foundation that shapes how I approach systems, structure and digital design.']],contactEyebrow:'Contact',contactTitle:'Let’s talk about<br>your next move',contactText:'A new brand, a rebrand, a campaign — or a senior designer for your team. Reach me directly:',email:'Email',emailGo:'Write to me →',wa:'WhatsApp',waGo:'Chat now →',cv:'Curriculum Vitae',cvText:'Full experience, skills and education in one PDF.',cvGo:'Download PDF →'},
-ar:{home:'الرئيسية',brand:'الهويات',logos:'الشعارات',social:'سوشيال ميديا',layout:'البروفايلات',posters:'البوسترات',about:'عني',contact:'تواصل',available:'متاح لمشاريع جديدة',based:'الرياض، السعودية',heroEyebrow:'مصمم جرافيك أول — الرياض',role:'أبني علامات لا تُنسى.',lede:'ست سنوات أحوّل فيها الأفكار إلى هويات وحملات وتصاميم تساعد الشركات على التواصل والتميز والنمو — في العقارات والضيافة والمطاعم والتقنية.',viewWork:'شاهد أعمالي',downloadCV:'تحميل السيرة الذاتية',years:'سنوات خبرة',brandProjects:'هوية بصرية',logosMade:'شعار مصمم',marquee:['هوية بصرية','علامات تجارية','تصميم شعارات','سوشيال ميديا','تصميم تحريري','إعلانات'],selectedEyebrow:'أعمال مختارة',selectedTitle:'علامات لها<br>وجهة نظر',selectedText:'بعض الهويات المفضلة. افتح أي مشروع لترى القصة كاملة، أو تصفح الاثني عشر كلها.',viewProject:'عرض المشروع',allProjects:'كل مشاريع الهوية',servicesEyebrow:'ماذا أقدم',servicesTitle:'الخبرات',services:[['الهوية البصرية والعلامات','أنظمة هوية متكاملة — شعارات وألوان وخطوط وإرشادات تحافظ على اتساق العلامة في كل مكان.','brand'],['تصميم الشعارات','علامات مميزة مرسومة من الاسم نفسه، بالعربية واللاتينية، تعمل بأي حجم.','logos'],['سوشيال ميديا وحملات','منشورات وتصاميم حملات توقف التمرير لعلامات العقارات والفنادق والطبية والمطاعم.','social'],['التصميم التحريري وبروفايلات الشركات','بروفايلات وتصاميم تحوّل قصص العقارات والأعمال إلى صفحات تُقرأ بشغف.','layout'],['الإعلانات والمواد التسويقية','إعلانات مطبوعة ورقمية وبروشورات ومواد تسويقية بصوت علامة متسق.','posters']],exploreEyebrow:'استكشف المزيد',exploreTitle:'المزيد من الحرفة',exploreCards:[['معرض الشعارات','51 علامة في العقارات والضيافة والمطاعم والتقنية.','logos',LOGO7],['سوشيال ميديا','تصاميم حملات مصممة لإيقاف التمرير.','social',SOCIAL[4]],['بروفايلات الشركات','تصاميم تحريرية حيث لكل عقار قصة.','layout',LAYOUT[0]],['بوسترات شغف','بوسترات أفلام ذاتية تستكشف السرد البصري السينمائي.','posters',POSTERS[0][0]],['عني','المصمم خلف العمل — الخبرة والأدوات والمنهج.','about',PORTRAIT],['ابدأ مشروعًا','حدثني عن علامتك، أو عن وظيفتك الشاغرة.','contact',PROJECTS[1].imgs[0]]],ctaEyebrow:'عندك مشروع في بالك؟',ctaTitle:'لنبنِ علامة<br>تستحق أن <em>تُتذكّر</em>',ctaText:'سواء كنت تطلق شيئًا جديدًا، أو تجدد هوية، أو توظف مصممًا أول — يسعدني أن أسمع منك.',startProject:'ابدأ مشروعًا',whatsapp:'راسلني واتساب',footerTag:'مصمم جرافيك أول يصنع علامات وهويات وتصاميم تساعد الشركات على النمو.',explore:'استكشف',getInTouch:'تواصل معي',basedIn:'مقيم في الرياض، السعودية',brandEyebrow:'الهوية البصرية',brandTitle:'اثنتا عشرة علامة،<br>اثنتا عشرة قصة',brandText:'هويات بصرية متكاملة لمطورين وفنادق ومطاعم وشركات تقنية — كل واحدة مبنية من الاسم إلى الخارج.',all:'الكل',realEstate:'عقارات',hospitality:'ضيافة',food:'مطاعم ومقاهي',other:'أخرى',backToBrand:'كل مشاريع الهوية',sector:'القطاع',location:'الموقع',year:'السنة',deliverables:'المخرجات',identitySystem:'نظام هوية',theWork:'العمل',nextProject:'المشروع التالي',logosEyebrow:'تصميم الشعارات',logosTitle:'51 علامة،<br>هوس واحد',logosText:'كل شعار يبدأ من الاسم — حروفه ومعناه وإيقاعه. مختارات من العقارات والضيافة والمطاعم والتقنية.',socialEyebrow:'سوشيال ميديا',socialTitle:'مصممة لإيقاف<br>التمرير',socialText:'تصاميم حملات ومحتوى سوشيال لعلامات العقارات والفنادق والطبية والمطاعم — مصممة للخلاصة، مبنية للعلامة.',layoutEyebrow:'التصميم التحريري',layoutTitle:'بروفايلات<br>تحكي القصة',layoutText:'تصميم بروفايلات شركات لعلامات عقارية. حيث تلتقي العقارات بالتسويق الذكي — لكل عقار قصة، ولكل علامة البروفايل المناسب.',postersEyebrow:'مشاريع شغف',postersTitle:'بوسترات من<br>أفلام متخيلة',postersText:'مجموعة ذاتية تستكشف السرد البصري والتكوين والجماليات السينمائية — ثمانية أفلام غير موجودة، وبوسترات موجودة.',aboutEyebrow:'عني',aboutTitle:'مصمم أولًا.<br>شريك علامة دائمًا.',aboutP1:'أنا <b>محمد حسن</b>، مصمم جرافيك أول مقيم في الرياض بخبرة ست سنوات في الهوية البصرية والسوشيال ميديا والمواد التسويقية.',aboutP2:'أهتم بالتفاصيل، وبخبرة قوية في Adobe Creative Suite أصمم إعلانات رقمية ومحتوى سوشيال ومواد هوية تساعد الشركات على التواصل بفعالية وتنمية حضور علامتها.',aboutP3:'تركيزي على الجودة والاتساق والابتكار — وأدمج أدوات التصميم بالذكاء الاصطناعي في عملي لرفع الجودة وتسريع العملية ودفع الأفكار أبعد. حاليًا مصمم جرافيك أول في <b>Lavenir Almuteb Co.</b> بالرياض، أقود الهوية والحملات عبر قطاعات متعددة.',experience:'الخبرة العملية',education:'التعليم',jobs:[['يناير 2024 — حتى الآن','مصمم جرافيك أول','Lavenir Almuteb Co. · الرياض','قيادة الهوية البصرية وبروفايلات الشركات والحملات التسويقية عبر قطاعات متعددة، وإنتاج مواد رقمية ومطبوعة عالية الجودة بمساعدة أدوات الذكاء الاصطناعي.'],['يناير 2022 — نوفمبر 2023','مصمم جرافيك','Ashour for Import & Export · المنصورة، مصر','مواد تسويقية وكتالوجات منتجات وتصاميم سوشيال ميديا.'],['يناير 2022 — نوفمبر 2023','مصمم جرافيك (جزئي)','Pioneers Events · المنصورة، مصر','هوية فعاليات ومواد ترويجية ومحتوى سوشيال ميديا.'],['يناير 2021 — يناير 2022','مصمم جرافيك مبتدئ','Dolls Pharma Egy · المنصورة، مصر','مواد تسويقية وجرافيك سوشيال ميديا وتصاميم ترويجية.'],['2016 — 2020','بكالوريوس علوم الحاسب','Elslab Academy','أساس تقني يشكّل منهجي في الأنظمة والبنية والتصميم الرقمي.']],contactEyebrow:'تواصل',contactTitle:'لنتحدث عن<br>خطوتك التالية',contactText:'علامة جديدة، تجديد هوية، حملة — أو مصمم أول لفريقك. تواصل معي مباشرة:',email:'البريد الإلكتروني',emailGo:'اكتب لي ←',wa:'واتساب',waGo:'ابدأ المحادثة ←',cv:'السيرة الذاتية',cvText:'الخبرة والمهارات والتعليم كاملة في ملف PDF واحد.',cvGo:'تحميل PDF ←'}
-};
-var lang='en';
-function t(k){return T[lang][k]}
-var X={
-en:{dragMe:'drag me!',thisIsMe:'this is me ↑',pickDoor:'Pick a door',pickNote:'every door is a different room — no two alike, promise',
-dragStrip:'← drag the strip →',featured:'Fresh off the artboard',shake:'Shake the wall ↺',shakeNote:'51 marks. Hover to straighten one, click to zoom. Or shake the whole wall.',
-cinemaNote:'Lights off. Eight films that never existed — posters for movies I invented to play with type and mood.',
-scrollSide:'scroll sideways →',sayHello:'Say hello',orHire:'…or hire me',tool:{home:'pen tool',brand:'selection tool',project:'zoom tool',logos:'shape tool',social:'hand tool',layout:'type tool',posters:'crop tool',about:'eyedropper',contact:'direct selection'},
-yearsLbl:'years of this',dragHint:'psst — the pictures move. drag them.',workCount:'projects',marksCount:'marks',postsCount:'posts',filmsCount:'fake films',
-helloP:'A new brand, a rebrand, a campaign — or a senior designer for your team in Riyadh. My inbox is open and I reply fast.',
-basedLbl:'based in Riyadh, working everywhere',eduLbl:'Education',expLbl:'The path so far',skillsLbl:'Weapons of choice',
-socialNote:'Campaign visuals for real estate, hotels, medical and F&B brands — made to stop thumbs mid-scroll.',
-layoutNote:'Company profiles that read like stories, not brochures. Every spread earns its page.',
-brandNote:'Twelve identities, twelve different personalities. Open one — each room is built differently.',
-aboutNote:'',contactNote:'',posterGenre:'genre',openRoom:'open the room',allWork:'all 12 projects'},
-ar:{dragMe:'اسحبني!',thisIsMe:'ده أنا ↑',pickDoor:'اختار باب',pickNote:'كل باب وراه أوضة مختلفة — مفيش اتنين شبه بعض، وعد',
-dragStrip:'← اسحب الشريط →',featured:'لسه طازة من الأرت بورد',shake:'رجّ الحيطة ↺',shakeNote:'51 علامة. مرّر عشان تعدّل واحدة، ودوس عشان تكبّر. أو رجّ الحيطة كلها.',
-cinemaNote:'اطفي النور. تمانية أفلام مش موجودة أصلًا — بوسترات لأفلام اخترعتها عشان ألعب بالتايب والمود.',
-scrollSide:'اسحب على جنب ←',sayHello:'قول هلا',orHire:'…أو وظّفني',tool:{home:'أداة القلم',brand:'أداة التحديد',project:'أداة التكبير',logos:'أداة الأشكال',social:'أداة اليد',layout:'أداة النص',posters:'أداة القص',about:'القطارة',contact:'التحديد المباشر'},
-yearsLbl:'سنين من ده',dragHint:'بسست — الصور بتتحرك. اسحبها.',workCount:'مشروع',marksCount:'علامة',postsCount:'بوست',filmsCount:'فيلم وهمي',
-helloP:'علامة جديدة، إعادة هوية، حملة — أو مصمم أول لفريقك في الرياض. الإيميل مفتوح وبرد بسرعة.',
-basedLbl:'مقيم في الرياض، وبشتغل لأي مكان',eduLbl:'التعليم',expLbl:'الطريق لحد دلوقتي',skillsLbl:'أسلحتي المفضلة',
-socialNote:'فيجوالز حملات لعقارات وفنادق وطبي ومطاعم — معمولة عشان توقّف الصباع وهو بيقلّب.',
-layoutNote:'بروفايلات شركات بتتقرأ كحكاية، مش كتيّب. كل صفحة مستاهلة مكانها.',
-brandNote:'اتناشر هوية، اتناشر شخصية مختلفة. افتح واحدة — كل أوضة مبنية بشكل مختلف.',
-aboutNote:'',contactNote:'',posterGenre:'النوع',openRoom:'افتح الأوضة',allWork:'كل الـ12 مشروع'}
-};
-function x(k){return X[lang][k]}
-var NAV=['home','brand','logos','social','layout','posters','about','contact'];
-function projImgs(p){return p.imgs}
-function heroImg(p){return projImgs(p)[0]}
-var LOGO_IMGS=[A[107],A[108],A[109],A[110],A[111],A[112],LOGO7,A[113],A[114],A[115],A[116],A[117],A[118],A[119],A[120],A[121],A[122],A[123],A[124],A[125],A[126],A[127],A[128],A[129],A[130],A[131],A[132],A[133],A[134],A[135],A[136],A[137],A[138],A[139],A[140],A[141],A[142],A[143],A[144],A[145],A[146],A[147],A[148],A[149],A[150],A[151],A[152],A[153],A[154],A[155],A[156]];
-var SOCIAL_IMGS=SOCIAL;
-var LAYOUT_IMGS=LAYOUT;
+var SOCIAL_IMGS=[A[61],A[62],A[63],A[64],A[65],A[66],A[67],A[68],A[69],A[70],A[71],A[72],A[73],A[74],A[75],A[76],A[77],A[78],A[79],A[80],A[81],A[82],A[83],A[84],A[85],A[86],A[87],A[88],A[89],A[90]];
+var LAYOUT_IMGS=[A[91],A[92],A[93],A[94],A[95],A[96],A[97],A[98],A[99],A[100],A[101],A[102],A[103],A[104]];
+var LOGO_IMGS=[A[105],A[106],A[107],A[108],A[109],A[110],A[111],A[112],A[113],A[114],A[115],A[116],A[117],A[118],A[119],A[120],A[121],A[122],A[123],A[124],A[125],A[126],A[127],A[128],A[129],A[130],A[131],A[132],A[133],A[134],A[135],A[136],A[137],A[138],A[139],A[140],A[141],A[142],A[143],A[144],A[145],A[146],A[147],A[148],A[149],A[150],A[151],A[152],A[153],A[154],A[155]];
+var PORTRAIT=A[156];
 var POSTER_IMGS=POSTERS.map(function(p){return p[0]});
+var CV=document.getElementById('cv-top').getAttribute('href');
 var CUR_IMGS=[];
-function esc(s){return s}
-function selHandles(){return '<span class="h-tr"></span><span class="h-bl"></span>'}
+var lang='en';
+function pname(p){return lang==='ar'?p.nameAr:p.name}
+function psector(p){return lang==='ar'?p.sectorAr:p.sector}
+function pcity(p){return lang==='ar'?p.cityAr:p.city}
+function pdesc(p){return lang==='ar'?p.descAr:p.desc}
+function pad(n){return (n<10?'0':'')+n}
+var NAV=['home','brand','logos','social','layout','posters','about','contact'];
+var SCENE_NO={home:0,brand:1,logos:2,social:3,layout:4,posters:5,about:6,contact:7,project:1};
 function sectorCat(p){var s=p.sector;if(s.indexOf('Real Estate')>-1)return'realEstate';if(s==='Hotel'||s==='Hotels'||s.indexOf('Serviced')>-1)return'hospitality';if(s==='Café'||s==='Restaurant')return'food';return'other'}
 var brandFilter='all';
 function setFilter(c){brandFilter=c;render(false)}
-
-
-var Y={
-en:{scroll:'Scroll — the good stuff is below',chapter:'Chapter',indexEyebrow:'The index',indexTitle:'Everything,<br><em>in order</em>',indexNote:'Six chapters, no filler. Hover a title — the work peeks out to say hello.',featNote:'Three identities I keep coming back to. The other nine are one click away.',servicesNote:'Five crafts, one standard: work that looks inevitable, never accidental.',logosNote:'Every mark starts with the name — its letters, its meaning, its rhythm. Click any logo to see it up close.',basedShort:'Riyadh — working everywhere',portraitCap:'Mohamed Hassan',est:'Est. 2020 — Riyadh'},
-ar:{scroll:'انزل — الحلو كله تحت',chapter:'الفصل',indexEyebrow:'الفهرس',indexTitle:'كل حاجة،<br><em>بالترتيب</em>',indexNote:'ستة فصول، من غير حشو. مرّر على العنوان — الشغل هيطلّ يقولك هلا.',featNote:'ثلاث هويات برجع لها دايمًا. التسعة الباقيين على بُعد ضغطة واحدة.',servicesNote:'خمس حرف، ومعيار واحد: شغل يبان كأنه كان لازم يبقى كده بالظبط.',logosNote:'كل علامة بتبدأ من الاسم — حروفه ومعناه وإيقاعه. دوس على أي شعار عشان تشوفه عن قرب.',basedShort:'الرياض — وبشتغل لأي مكان',portraitCap:'محمد حسن',est:'من 2020 — الرياض'}
+var T={
+en:{home:'Opening',brand:'Branding',logos:'Logos',social:'Social',layout:'Profiles',posters:'Posters',about:'About',contact:'Contact',
+scene:'Scene',presents:'A portfolio film by',role:'Senior Graphic Designer — Riyadh',available:'Available for new projects',
+tagline:'I build brands people remember — identities, campaigns and visuals shot with intent, across real estate, hospitality, F&B and tech.',
+watchWork:'Watch the work',downloadCV:'Download CV',years:'Years of experience',identities:'Brand identities',logosMade:'Logos designed',
+est:'Est. 2020 — Riyadh, Saudi Arabia',nowShowing:'Now showing',
+selScene:'Selected work',selTitle:'Three frames<br>that <em>stay with you</em>',selNote:'Three identities I keep coming back to. The other nine are one cut away.',allWork:'All 12 projects',viewProject:'View project',
+idxScene:'The index',idxTitle:'Every scene,<br><em>in order</em>',idxNote:'Six scenes, no filler. Hover a title — the work steps into the light.',
+expScene:'Expertise',expTitle:'The craft<br>behind the <em>credits</em>',expNote:'Five crafts, one standard: work that looks inevitable, never accidental.',
+services:[['Branding & Visual Identity','Complete identity systems — strategy-led marks, colour, typography and guidelines that keep a brand consistent everywhere.','brand'],
+['Logo Design','Distinctive marks drawn from the name itself, built to work at any size, in any light.','logos'],
+['Social Media & Campaigns','Scroll-stopping posts and campaign visuals for real estate, hotels, medical and F&B brands.','social'],
+['Editorial & Company Profiles','Company profiles and layouts that turn property and business stories into page-turners.','layout'],
+['Advertising & Marketing Collateral','Print and digital advertising, brochures and marketing materials with a consistent brand voice.','posters']],
+endCredits:'End credits',ctaTitle:'Your brand<br>could be <em>next</em>',
+ctaText:'A new brand, a rebrand, a campaign — or a senior designer for your team in Riyadh. My inbox is open and I reply fast.',
+whatsapp:'WhatsApp me',creditRole:'Role',creditRoleV:'Senior Graphic Designer',creditBase:'Based in',creditBaseV:'Riyadh, Saudi Arabia',creditStatus:'Status',creditStatusV:'Open for projects',
+footerTag:'Senior Graphic Designer — branding, identity and visuals that help businesses grow.',based:'Riyadh, Saudi Arabia',
+brandTitle:'Twelve brands.<br>Twelve <em>stories.</em>',brandText:'Complete visual identities for developers, hotels, restaurants and tech — each one built from the name outward.',
+all:'All',realEstate:'Real Estate',hospitality:'Hospitality',food:'F&B',other:'Other',backToBrand:'All brand projects',
+sector:'Sector',location:'Location',year:'Year',deliverables:'Deliverables',identitySystem:'Identity system',theWork:'The work',nextProject:'Next project',
+logosTitle:'51 marks.<br>One <em>obsession.</em>',logosText:'Every mark starts with the name — its letters, its meaning, its rhythm. Click any logo to see it up close.',
+socialTitle:'Made to stop<br>the <em>scroll</em>',socialText:'Campaign visuals and social content for real-estate, hotel, medical and F&B brands — designed for the feed, built for the brand.',
+layoutTitle:'Profiles that<br>tell the <em>story</em>',layoutText:'Company profile design for real-estate brands. Where real estate meets smart marketing — every property has a story, every brand needs the right profile.',
+postersTitle:'Posters from<br><em>imagined</em> films',postersText:'Lights off. A self-initiated collection exploring visual storytelling, composition and cinematic aesthetics — eight films that do not exist, posters that do.',
+aboutTitle:'Designer first.<br>Brand partner, <em>always.</em>',
+aboutP1:'I am <b>Mohamed Hassan</b>, a Senior Graphic Designer based in Riyadh with six years of experience across branding, visual identity, social media and marketing materials.',
+aboutP2:'Detail-oriented, with strong expertise in Adobe Creative Suite, I create digital advertising, social content and branding materials that help businesses communicate effectively and grow their brand presence.',
+aboutP3:'My focus is quality, consistency and innovation — and I integrate AI-powered design tools into my workflow to enhance quality, streamline process and push concepts further. Currently Senior Graphic Designer at <b>Lavenir Almuteb Co.</b> in Riyadh, leading branding and campaigns across multiple industries.',
+skillsLbl:'Weapons of choice',expLbl:'The path so far',portraitCap:'The designer',startProject:'Start a project',
+skills:['Branding','Visual Identity','Logo Design','Social Media','Editorial Design','Adobe Photoshop','Adobe Illustrator','After Effects','AI Design Tools'],
+jobs:[['Jan 2024 — Present','Senior Graphic Designer','Lavenir Almuteb Co. · Riyadh','Leading branding, visual identity, company profiles and marketing campaigns across multiple industries, producing high-quality digital and print materials with AI-assisted workflows.'],
+['Jan 2022 — Nov 2023','Graphic Designer','Ashour for Import & Export · Mansoura, Egypt','Marketing materials, product catalogs and social media designs.'],
+['Jan 2022 — Nov 2023','Graphic Designer (Part-time)','Pioneers Events · Mansoura, Egypt','Event branding, promotional materials and social media content.'],
+['Jan 2021 — Jan 2022','Junior Graphic Designer','Dolls Pharma Egy · Mansoura, Egypt','Marketing materials, social media graphics and promotional visuals.'],
+['2016 — 2020','Bachelor’s in Computer Science','Elslab Academy','A technical foundation that shapes how I approach systems, structure and digital design.']],
+contactTitle:'Say hello.<br>Or <em>hire me.</em>',contactText:'A new brand, a rebrand, a campaign — or a senior designer for your team. Reach me directly:',
+email:'Email',emailGo:'Write to me →',wa:'WhatsApp',waGo:'Chat now →',cv:'Curriculum Vitae',cvGo:'Download PDF →',basedLbl:'Based in',basedVal:'Riyadh, Saudi Arabia',basedNote:'Working everywhere',
+counts:{brand:'12 projects',logos:'51 marks',social:'30 posts',layout:'14 profiles',posters:'8 imagined films',about:'Riyadh — working everywhere'}},
+ar:{home:'الافتتاحية',brand:'الهويات',logos:'الشعارات',social:'سوشيال ميديا',layout:'البروفايلات',posters:'البوسترات',about:'عني',contact:'تواصل',
+scene:'المشهد',presents:'فيلم أعمال من تقديم',role:'مصمم جرافيك أول — الرياض',available:'متاح لمشاريع جديدة',
+tagline:'أبني علامات لا تُنسى — هويات وحملات وتصاميم مقصودة بعناية، في العقارات والضيافة والمطاعم والتقنية.',
+watchWork:'شاهد الأعمال',downloadCV:'تحميل السيرة الذاتية',years:'سنوات خبرة',identities:'هوية بصرية',logosMade:'شعار مصمم',
+est:'من 2020 — الرياض، السعودية',nowShowing:'يُعرض الآن',
+selScene:'أعمال مختارة',selTitle:'ثلاثة مشاهد<br><em>تبقى معك</em>',selNote:'ثلاث هويات أرجع لها دائمًا. التسعة الباقية على بُعد مشهد واحد.',allWork:'كل المشاريع الـ12',viewProject:'عرض المشروع',
+idxScene:'الفهرس',idxTitle:'كل المشاهد،<br><em>بالترتيب</em>',idxNote:'ستة مشاهد، من غير حشو. مرّر على العنوان — العمل سيطلّ في النور.',
+expScene:'الخبرات',expTitle:'الحرفة خلف<br><em>التترات</em>',expNote:'خمس حرف، ومعيار واحد: شغل يبدو حتميًا، لا صدفة أبدًا.',
+services:[['الهوية البصرية والعلامات','أنظمة هوية متكاملة — شعارات وألوان وخطوط وإرشادات تحافظ على اتساق العلامة في كل مكان.','brand'],
+['تصميم الشعارات','علامات مميزة مرسومة من الاسم نفسه، تعمل بأي حجم وفي أي إضاءة.','logos'],
+['سوشيال ميديا وحملات','منشورات وتصاميم حملات توقف التمرير لعلامات العقارات والفنادق والطبية والمطاعم.','social'],
+['التصميم التحريري وبروفايلات الشركات','بروفايلات وتصاميم تحوّل قصص العقارات والأعمال إلى صفحات تُقرأ بشغف.','layout'],
+['الإعلانات والمواد التسويقية','إعلانات مطبوعة ورقمية وبروشورات ومواد تسويقية بصوت علامة متسق.','posters']],
+endCredits:'تترات النهاية',ctaTitle:'علامتك<br>قد تكون <em>التالية</em>',
+ctaText:'علامة جديدة، تجديد هوية، حملة — أو مصمم أول لفريقك في الرياض. بريدي مفتوح وأرد بسرعة.',
+whatsapp:'راسلني واتساب',creditRole:'الدور',creditRoleV:'مصمم جرافيك أول',creditBase:'المقر',creditBaseV:'الرياض، السعودية',creditStatus:'الحالة',creditStatusV:'متاح للمشاريع',
+footerTag:'مصمم جرافيك أول — علامات وهويات وتصاميم تساعد الشركات على النمو.',based:'الرياض، السعودية',
+brandTitle:'اثنتا عشرة علامة.<br>اثنتا عشرة <em>حكاية.</em>',brandText:'هويات بصرية متكاملة لمطورين وفنادق ومطاعم وشركات تقنية — كل واحدة مبنية من الاسم إلى الخارج.',
+all:'الكل',realEstate:'عقارات',hospitality:'ضيافة',food:'مطاعم ومقاهي',other:'أخرى',backToBrand:'كل مشاريع الهوية',
+sector:'القطاع',location:'الموقع',year:'السنة',deliverables:'المخرجات',identitySystem:'نظام هوية',theWork:'العمل',nextProject:'المشروع التالي',
+logosTitle:'51 علامة.<br><em>هوس</em> واحد.',logosText:'كل علامة تبدأ من الاسم — حروفه ومعناه وإيقاعه. اضغط أي شعار لتراه عن قرب.',
+socialTitle:'مصممة لإيقاف<br><em>التمرير</em>',socialText:'تصاميم حملات ومحتوى سوشيال لعلامات العقارات والفنادق والطبية والمطاعم — مصممة للخلاصة، مبنية للعلامة.',
+layoutTitle:'بروفايلات<br>تحكي <em>الحكاية</em>',layoutText:'تصميم بروفايلات شركات لعلامات عقارية. حيث تلتقي العقارات بالتسويق الذكي — لكل عقار حكاية، ولكل علامة البروفايل المناسب.',
+postersTitle:'بوسترات من<br>أفلام <em>متخيلة</em>',postersText:'أطفئ النور. مجموعة ذاتية تستكشف السرد البصري والتكوين والجماليات السينمائية — ثمانية أفلام غير موجودة، وبوسترات موجودة.',
+aboutTitle:'مصمم أولًا.<br>شريك علامة <em>دائمًا.</em>',
+aboutP1:'أنا <b>محمد حسن</b>، مصمم جرافيك أول مقيم في الرياض بخبرة ست سنوات في الهوية البصرية والسوشيال ميديا والمواد التسويقية.',
+aboutP2:'أهتم بالتفاصيل، وبخبرة قوية في Adobe Creative Suite أصمم إعلانات رقمية ومحتوى سوشيال ومواد هوية تساعد الشركات على التواصل بفعالية وتنمية حضور علامتها.',
+aboutP3:'تركيزي على الجودة والاتساق والابتكار — وأدمج أدوات التصميم بالذكاء الاصطناعي في عملي لرفع الجودة وتسريع العملية ودفع الأفكار أبعد. حاليًا مصمم جرافيك أول في <b>Lavenir Almuteb Co.</b> بالرياض، أقود الهوية والحملات عبر قطاعات متعددة.',
+skillsLbl:'أسلحتي المفضلة',expLbl:'الطريق حتى الآن',portraitCap:'المصمم',startProject:'ابدأ مشروعًا',
+skills:['الهوية البصرية','العلامات التجارية','تصميم الشعارات','سوشيال ميديا','التصميم التحريري','Adobe Photoshop','Adobe Illustrator','After Effects','أدوات تصميم بالذكاء الاصطناعي'],
+jobs:[['يناير 2024 — حتى الآن','مصمم جرافيك أول','Lavenir Almuteb Co. · الرياض','قيادة الهوية البصرية وبروفايلات الشركات والحملات التسويقية عبر قطاعات متعددة، وإنتاج مواد رقمية ومطبوعة عالية الجودة بمساعدة أدوات الذكاء الاصطناعي.'],
+['يناير 2022 — نوفمبر 2023','مصمم جرافيك','Ashour for Import & Export · المنصورة، مصر','مواد تسويقية وكتالوجات منتجات وتصاميم سوشيال ميديا.'],
+['يناير 2022 — نوفمبر 2023','مصمم جرافيك (جزئي)','Pioneers Events · المنصورة، مصر','هوية فعاليات ومواد ترويجية ومحتوى سوشيال ميديا.'],
+['يناير 2021 — يناير 2022','مصمم جرافيك مبتدئ','Dolls Pharma Egy · المنصورة، مصر','مواد تسويقية وجرافيك سوشيال ميديا وتصاميم ترويجية.'],
+['2016 — 2020','بكالوريوس علوم الحاسب','Elslab Academy','أساس تقني يشكّل منهجي في الأنظمة والبنية والتصميم الرقمي.']],
+contactTitle:'قل مرحبًا.<br>أو <em>وظّفني.</em>',contactText:'علامة جديدة، تجديد هوية، حملة — أو مصمم أول لفريقك. تواصل معي مباشرة:',
+email:'البريد الإلكتروني',emailGo:'اكتب لي ←',wa:'واتساب',waGo:'ابدأ المحادثة ←',cv:'السيرة الذاتية',cvGo:'تحميل PDF ←',basedLbl:'المقر',basedVal:'الرياض، السعودية',basedNote:'أعمل لأي مكان',
+counts:{brand:'12 مشروعًا',logos:'51 علامة',social:'30 منشورًا',layout:'14 بروفايل',posters:'8 أفلام متخيلة',about:'الرياض — وأعمل لأي مكان'}}
 };
-function y(k){return Y[lang][k]}
-function arNum(n){return lang==='ar'?String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]}):(n<10?'0':'')+n}
-function marquee(){var m='';for(var r=0;r<2;r++)t('marquee').forEach(function(w){m+='<span>'+w+' <i>✦</i></span>'});return '<div class="marquee" aria-hidden="true"><div class="marquee-track">'+m+'</div></div>'}
-function cta(){
-return '<section class="cta"><div class="bgword" aria-hidden="true">هلا</div><div class="wrap inner">'
-+'<span class="eyebrow">'+t('available')+'</span>'
-+'<h2>'+x('sayHello')+'<br><em>'+x('orHire')+'</em></h2>'
-+'<p>'+x('helloP')+'</p>'
-+'<div class="row"><a class="btn white" href="mailto:mhmdhssn762@gmail.com">mhmdhssn762@gmail.com ↗</a>'
-+'<a class="btn line" href="https://wa.me/966543877108" target="_blank" rel="noopener">WhatsApp <span dir="ltr">+966 54 387 7108</span></a>'
-+'<a class="btn line" href="'+CV+'" download="Mohamed-Hassan-CV.pdf">'+t('downloadCV')+' ↓</a></div>'
-+'</div></section>';
+function t(k){return T[lang][k]}
+var QUOTES={
+en:['Where real estate meets <em>smart marketing</em>','Every property has a story. <em>Every brand needs the right profile.</em>','Where your <em>next chapter</em> begins','Company profiles, <em>shot like magazines</em>'],
+ar:['حيث تلتقي العقارات بـ<em>التسويق الذكي</em>','كل عقار له حكاية. <em>وكل علامة تحتاج البروفايل الصح.</em>','من هنا يبدأ <em>فصلك التالي</em>','بروفايلات شركات، <em>مصممة كالمجلات</em>']};
+function sceneHead(no,label,title,note,more){
+return '<div class="scene-head"><div class="sh-top"><span class="mono">'+t('scene')+' '+pad(no)+' — '+label+'</span></div>'
++'<div class="sh-row"><h2>'+title+'</h2><div>'+(note?'<p>'+note+'</p>':'')
++(more?'<p style="margin-top:16px"><a class="more" href="'+more[0]+'">'+more[1]+' ↗</a></p>':'')+'</div></div></div>';
 }
+function pageHead(no,label,title,lede){
+return '<div class="wrap page-head"><div class="sh-top"><span class="mono">'+t('scene')+' '+pad(no)+' — '+label+'</span></div>'
++'<h1>'+title+'</h1>'+(lede?'<p class="lede">'+lede+'</p>':'')+'</div>';
+}
+function cta(){
+return '<section class="endcredits"><div class="wrap inner">'
++'<span class="mono">'+t('endCredits')+'</span>'
++'<h2>'+t('ctaTitle')+'</h2><p>'+t('ctaText')+'</p>'
++'<div class="row"><a class="btn" href="mailto:mhmdhssn762@gmail.com">mhmdhssn762@gmail.com ↗</a>'
++'<a class="btn ghost" href="https://wa.me/966543877108" target="_blank" rel="noopener">'+t('whatsapp')+' <span dir="ltr">+966 54 387 7108</span></a>'
++'<a class="btn ghost" href="'+CV+'" download="Mohamed-Hassan-CV.pdf">'+t('downloadCV')+' ↓</a></div>'
++'<div class="credits-roll">'
++'<div><span>'+t('creditRole')+'</span><b>'+t('creditRoleV')+'</b></div>'
++'<div><span>'+t('creditBase')+'</span><b>'+t('creditBaseV')+'</b></div>'
++'<div><span>'+t('creditStatus')+'</span><b>'+t('creditStatusV')+'</b></div>'
++'</div></div></section>';
+}
+var HERO_IDX=[3,11,10,8,2];
 function viewHome(){
+var slides=HERO_IDX.map(function(pi,i){var p=PROJECTS[pi];
+return '<div class="slide'+(i===0?' on':'')+'" data-slide="'+i+'"><img src="'+p.imgs[0]+'" alt="'+p.name+' brand identity"'+(i>0?' loading="lazy"':'')+'></div>'}).join('');
+var segs=HERO_IDX.map(function(pi,i){
+return '<button class="'+(i===0?'on':'')+'" data-seg="'+i+'" onclick="heroGo('+i+')" aria-label="Slide '+(i+1)+'"><i></i></button>'}).join('');
 var feat=[PROJECTS[2],PROJECTS[0],PROJECTS[1]];
 var featHtml=feat.map(function(p,i){
-return '<a class="feat'+(i%2?' flip':'')+' reveal" href="#/project/'+p.id+'">'
-+'<span class="f-img"><img src="'+heroImg(p)+'" alt="'+p.name+' brand identity" loading="lazy"></span>'
-+'<span class="f-txt"><span class="no">'+arNum(i+1)+'</span><h3>'+p.name+'</h3>'
-+'<span class="meta">'+(lang==='ar'?p.sectorAr:p.sector)+' · '+(lang==='ar'?p.cityAr:p.city)+' · '+p.year+'</span>'
-+'<p>'+(lang==='ar'?p.descAr:p.desc)+'</p><span class="go">'+t('viewProject')+' ↗</span></span></a>'}).join('');
-var idx=[
-['brand',t('brand'),'12 '+x('workCount'),PROJECTS[0].imgs[0]],
-['logos',t('logos'),'51 '+x('marksCount'),LOGO_IMGS[2]],
-['social',t('social'),'30 '+x('postsCount'),SOCIAL[0]],
-['layout',t('layout'),LAYOUT.length+' '+(lang==='ar'?'بروفايل':'profiles'),LAYOUT[0]],
-['posters',t('posters'),'8 '+x('filmsCount'),POSTERS[0][0]],
-['about',t('about'),y('basedShort'),PORTRAIT]];
+return '<a class="frame'+(i===1?' offset':i===2?' offset-r':'')+'" href="#/project/'+p.id+'">'
++'<span class="f-media" style="display:block"><img data-px src="'+p.imgs[0]+'" alt="'+p.name+' brand identity" loading="lazy"></span>'
++'<span class="f-shade"></span><span class="f-no">'+pad(PROJECTS.indexOf(p)+1)+' / 12</span>'
++'<span class="f-cap"><span><h3>'+pname(p)+'</h3><span class="f-meta" style="display:block">'+psector(p)+' · '+pcity(p)+' · '+p.year+'</span></span>'
++'<span class="f-go">'+t('viewProject')+' ↗</span></span></a>'}).join('');
+var idx=[['brand',PROJECTS[0].imgs[0]],['logos',LOGO_IMGS[2]],['social',SOCIAL_IMGS[0]],['layout',LAYOUT_IMGS[0]],['posters',POSTERS[0][0]],['about',PORTRAIT]];
 var idxHtml=idx.map(function(d,i){
-return '<a class="idx-row reveal" href="#/'+d[0]+'" data-peek="'+d[3]+'"><span class="no">'+arNum(i+1)+'</span>'
-+'<span class="ttl">'+d[1]+'</span><img class="thumb" src="'+d[3]+'" alt="" loading="lazy">'
-+'<span class="cnt">'+d[2]+'</span><span class="arr">↗</span></a>'}).join('');
+return '<a class="idx-row" href="#/'+d[0]+'" data-peek="'+d[1]+'"><span class="no">'+t('scene')+' '+pad(i+1)+'</span>'
++'<span class="ttl">'+t(d[0])+'</span><img class="thumb" src="'+d[1]+'" alt="" loading="lazy">'
++'<span class="cnt">'+t('counts')[d[0]]+'</span><span class="arr">↗</span></a>'}).join('');
 var svc=t('services').map(function(s,i){
-return '<a class="svc reveal" href="#/'+s[2]+'"><span class="no">'+arNum(i+1)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p><span class="arr">↗</span></a>'}).join('');
-return '<section class="hero"><div class="glyph" aria-hidden="true">ح</div><div class="wrap">'
-+'<div class="hero-meta"><span class="eyebrow">'+t('heroEyebrow')+'</span><span class="avail"><i></i>'+t('available')+'</span></div>'
-+'<div class="hero-grid"><div>'
-+'<h1 class="hero-name" dir="ltr"><span class="first">Mohamed</span><span class="last">HASSAN<b>.</b></span></h1>'
-+'<div class="hero-ar" aria-hidden="true">محمد حسن</div>'
-+'<p class="hero-role">'+t('role')+'</p><p class="hero-lede">'+t('lede')+'</p>'
-+'<div class="hero-ctas"><a class="btn" href="#/brand">'+t('viewWork')+' ↗</a><a class="btn ghost" href="'+CV+'" download="Mohamed-Hassan-CV.pdf">'+t('downloadCV')+' ↓</a></div>'
-+'<div class="hero-stats">'
-+'<div><b>6<i>+</i></b><span>'+t('years')+'</span></div>'
-+'<div><b>12</b><span>'+t('brandProjects')+'</span></div>'
+return '<a class="svc" href="#/'+s[2]+'"><span class="no">'+pad(i+1)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p><span class="arr">↗</span></a>'}).join('');
+var nameHtml=lang==='ar'?'محمد<br>حسن<span class="dot">.</span>':'Mohamed<br>Hassan<span class="dot">.</span>';
+return '<section class="hero">'+slides+'<div class="grade"></div><div class="vig"></div>'
++'<div class="hero-side" aria-hidden="true">'+t('est')+'</div>'
++'<div class="wrap hero-in">'
++'<div class="presents"><span class="mono">'+t('presents')+'</span></div>'
++'<h1>'+nameHtml+'</h1>'
++'<div class="role-line"><span class="mono">'+t('role')+'</span><span class="avail"><i></i>'+t('available')+'</span></div>'
++'<p class="tagline">'+t('tagline')+'</p>'
++'<div class="hero-ctas"><a class="btn" href="#/brand">'+t('watchWork')+' ↓</a>'
++'<a class="btn ghost" href="'+CV+'" download="Mohamed-Hassan-CV.pdf">'+t('downloadCV')+' ↓</a></div>'
++'<div class="hero-credits">'
++'<div><b>6+</b><span>'+t('years')+'</span></div>'
++'<div><b>12</b><span>'+t('identities')+'</span></div>'
 +'<div><b>51</b><span>'+t('logosMade')+'</span></div>'
 +'</div></div>'
-+'<div class="portrait-wrap"><div class="eclipse" data-para="14"></div>'
-+'<div class="arch"><img src="'+PORTRAIT+'" alt="Mohamed Hassan, Senior Graphic Designer"></div>'
-+'<div class="spin-badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circ">BRANDING • LOGOS • SOCIAL • EDITORIAL • </textPath></text></svg><span class="core">✦</span></div>'
-+'<div class="portrait-cap"><span>'+y('portraitCap')+'</span><span>'+y('est')+'</span></div>'
-+'</div></div>'
-+'<div class="scroll-hint"><span>'+y('scroll')+'</span><span class="arr">↓</span></div>'
-+'</div></section>'
-+marquee()
-+'<section class="block"><div class="wrap">'
-+'<div class="sec-head reveal"><div><span class="eyebrow">'+t('selectedEyebrow')+'</span><h2>'+t('selectedTitle')+'</h2></div>'
-+'<div><p>'+y('featNote')+'</p><p style="margin-top:16px"><a class="more" href="#/brand">'+x('allWork')+' ↗</a></p></div></div>'
++'<div class="slide-ui"><div class="cap"><span id="slide-cap">'+t('nowShowing')+' — '+pname(PROJECTS[HERO_IDX[0]])+'</span></div>'
++'<div class="slide-segs">'+segs+'</div></div>'
++'</section>'
++'<section class="scene"><div class="wrap">'
++sceneHead(1,t('selScene'),t('selTitle'),t('selNote'),['#/brand',t('allWork')])
 +featHtml+'</div></section>'
-+'<section class="block index-sec"><div class="wrap">'
-+'<div class="sec-head reveal"><div><span class="eyebrow">'+y('indexEyebrow')+'</span><h2>'+y('indexTitle')+'</h2></div><p>'+y('indexNote')+'</p></div>'
++'<section class="scene index-sec"><div class="wrap">'
++sceneHead(2,t('idxScene'),t('idxTitle'),t('idxNote'))
 +idxHtml+'</div></section>'
-+'<section class="block"><div class="wrap">'
-+'<div class="sec-head reveal"><div><span class="eyebrow">'+t('servicesEyebrow')+'</span><h2>'+t('servicesTitle')+'</h2></div><p>'+y('servicesNote')+'</p></div>'
++'<section class="scene"><div class="wrap">'
++sceneHead(3,t('expScene'),t('expTitle'),t('expNote'))
 +svc+'</div></section>'
 +cta();
-}
-function pageHead(num,eyebrow,title,lede,back){
-return '<div class="wrap page-head">'+(back?'<a class="back-link" href="#/brand">← '+t('backToBrand')+'</a><br>':'')
-+'<span class="chapter">'+y('chapter')+' '+arNum(num)+' — '+eyebrow+'</span><h1>'+title+'</h1>'
-+(lede?'<p class="lede">'+lede+'</p>':'')+'</div>';
 }
 function viewBrand(){
 var cats=['all','realEstate','hospitality','food','other'];
 var filters=cats.map(function(c){return '<button class="filter-btn'+(brandFilter===c?' active':'')+'" onclick="setFilter(\''+c+'\')">'+t(c)+'</button>'}).join('');
 var list=PROJECTS.filter(function(p){return brandFilter==='all'||sectorCat(p)===brandFilter});
-var cards=list.map(function(p){
+var cards=list.map(function(p,i){
 var n=PROJECTS.indexOf(p)+1;
-return '<a class="work-card reveal" href="#/project/'+p.id+'"><span class="wc-img" style="display:block"><img src="'+heroImg(p)+'" alt="'+p.name+' brand identity" loading="lazy"></span>'
-+'<span class="wc-row"><span class="wc-no">'+arNum(n)+'</span><h3>'+p.name+'</h3>'
-+'<span class="wc-meta">'+(lang==='ar'?p.sectorAr:p.sector)+'<br>'+(lang==='ar'?p.cityAr:p.city)+' · '+p.year+'</span></span></a>'}).join('');
-return pageHead(1,t('brandEyebrow'),t('brandTitle'),t('brandText'))
+return '<a class="work-card'+(i%5===0?' wide':'')+'" href="#/project/'+p.id+'">'
++'<span class="wc-media" style="display:block"><img src="'+p.imgs[0]+'" alt="'+p.name+' brand identity" loading="lazy"></span>'
++'<span class="wc-shade"></span><span class="wc-no">'+pad(n)+' / 12</span>'
++'<span class="wc-cap"><h3>'+pname(p)+'</h3><span class="wc-meta" style="display:block">'+psector(p)+' · '+pcity(p)+' · '+p.year+'</span></span></a>'}).join('');
+return pageHead(1,t('brand'),t('brandTitle'),t('brandText'))
 +'<div class="wrap"><div class="filters">'+filters+'</div><div class="work-grid">'+cards+'</div></div>'+cta();
 }
 function viewProject(id){
 var idx=PROJECTS.findIndex(function(p){return p.id===id});if(idx<0)idx=0;
 var p=PROJECTS[idx],next=PROJECTS[(idx+1)%PROJECTS.length];
-var imgs=projImgs(p);CUR_IMGS=imgs;
-var gallery=imgs.slice(1).map(function(src,i){
-return '<figure class="'+(i%3===2?'wide':'')+' reveal" onclick="openLB(CUR_IMGS,'+(i+1)+')"><img src="'+src+'" alt="'+p.name+' brand application '+(i+2)+'" loading="lazy"></figure>'}).join('');
-return '<div class="wrap page-head"><a class="back-link" href="#/brand">← '+t('backToBrand')+'</a><br>'
-+'<span class="chapter">'+arNum(idx+1)+' / 12 — '+(lang==='ar'?p.sectorAr:p.sector)+'</span>'
-+'<h1>'+p.name+'</h1><p class="lede">'+(lang==='ar'?p.descAr:p.desc)+'</p></div>'
-+'<div class="wrap"><div class="proj-hero reveal" onclick="openLB(CUR_IMGS,0)"><img src="'+imgs[0]+'" alt="'+p.name+' identity"></div>'
+CUR_IMGS=p.imgs;
+var gallery=p.imgs.slice(1).map(function(src,i){
+return '<figure class="'+(i%3===2?'wide':'')+'" onclick="openLB(CUR_IMGS,'+(i+1)+')"><img src="'+src+'" alt="'+p.name+' brand application '+(i+2)+'" loading="lazy"></figure>'}).join('');
+return '<section class="proj-hero" onclick="openLB(CUR_IMGS,0)"><img data-px src="'+p.imgs[0]+'" alt="'+p.name+' identity">'
++'<div class="ph-shade"></div><div class="wrap ph-cap">'
++'<span class="mono">'+pad(idx+1)+' / 12 — '+psector(p)+' · '+pcity(p)+' · '+p.year+'</span>'
++'<h1>'+pname(p)+'</h1></div></section>'
++'<div class="wrap"><p style="margin-top:36px"><a class="back-link" href="#/brand">← '+t('backToBrand')+'</a></p>'
++'<p class="proj-lede">'+pdesc(p)+'</p>'
 +'<div class="proj-facts">'
-+'<div class="fact"><span>'+t('sector')+'</span><b>'+(lang==='ar'?p.sectorAr:p.sector)+'</b></div>'
-+'<div class="fact"><span>'+t('location')+'</span><b>'+(lang==='ar'?p.cityAr:p.city)+'</b></div>'
++'<div class="fact"><span>'+t('sector')+'</span><b>'+psector(p)+'</b></div>'
++'<div class="fact"><span>'+t('location')+'</span><b>'+pcity(p)+'</b></div>'
 +'<div class="fact"><span>'+t('year')+'</span><b>'+p.year+'</b></div>'
 +'<div class="fact"><span>'+t('deliverables')+'</span><b>'+t('identitySystem')+'</b></div>'
 +'</div>'
-+'<span class="eyebrow">'+t('theWork')+'</span><div class="proj-gallery" style="margin-top:30px">'+gallery+'</div></div>'
-+'<a class="next-proj" href="#/project/'+next.id+'"><span class="lbl">'+t('nextProject')+'</span>'
-+'<div class="nm">'+next.name+'</div><span class="arr">↓</span></a>';
++'<span class="mono">'+t('theWork')+'</span><div class="proj-gallery" style="margin-top:30px">'+gallery+'</div></div>'
++'<a class="next-proj" href="#/project/'+next.id+'"><span class="mono">'+t('nextProject')+'</span>'
++'<div class="nm">'+pname(next)+'</div><span class="arr">↓</span></a>';
 }
 function viewLogos(){
 var tiles=LOGO_IMGS.map(function(src,i){
-return '<div class="logo-tile reveal" onclick="openLB(LOGO_IMGS,'+i+')"><img src="'+src+'" alt="Logo design '+(i+1)+'" loading="lazy"></div>'}).join('');
-return pageHead(2,t('logosEyebrow'),t('logosTitle'),y('logosNote'))
+return '<div class="logo-tile" onclick="openLB(LOGO_IMGS,'+i+')"><img src="'+src+'" alt="Logo design '+(i+1)+'" loading="lazy"></div>'}).join('');
+return pageHead(2,t('logos'),t('logosTitle'),t('logosText'))
 +'<div class="wrap"><div class="logo-grid">'+tiles+'</div></div>'+cta();
 }
 function viewSocial(){
 var figs=SOCIAL_IMGS.map(function(src,i){
-return '<figure class="reveal" onclick="openLB(SOCIAL_IMGS,'+i+')"><img src="'+src+'" alt="Social media design '+(i+1)+'" loading="lazy"></figure>'}).join('');
-return pageHead(3,t('socialEyebrow'),t('socialTitle'),t('socialText'))
+return '<figure onclick="openLB(SOCIAL_IMGS,'+i+')"><img src="'+src+'" alt="Social media design '+(i+1)+'" loading="lazy"></figure>'}).join('');
+return pageHead(3,t('social'),t('socialTitle'),t('socialText'))
 +'<div class="wrap"><div class="masonry">'+figs+'</div></div>'+cta();
 }
-var QUOTES={
-en:['Where real estate meets <em>smart marketing</em>','Every property has a story. <em>Every brand needs the right profile.</em>','Where your <em>next chapter</em> begins','Company profiles, <em>designed like magazines</em>'],
-ar:['حيث تلتقي العقارات بـ<em>التسويق الذكي</em>','كل عقار له حكاية. <em>وكل علامة تحتاج البروفايل الصح.</em>','من هنا يبدأ <em>فصلك التالي</em>','بروفايلات شركات، <em>مصممة كالمجلات</em>']};
 function viewLayout(){
 var spreads=LAYOUT_IMGS.map(function(src,i){
-return '<div class="spread'+(i%2?' flip':'')+' reveal"><div class="sp-img" onclick="openLB(LAYOUT_IMGS,'+i+')"><img src="'+src+'" alt="Company profile design '+(i+1)+'" loading="lazy"></div>'
-+'<div><span class="no">'+arNum(i+1)+' / '+LAYOUT_IMGS.length+'</span><p class="quote">'+QUOTES[lang][i%4]+'</p></div></div>'}).join('');
-return pageHead(4,t('layoutEyebrow'),t('layoutTitle'),t('layoutText'))
+return '<div class="spread'+(i%2?' flip':'')+'"><div class="sp-img" onclick="openLB(LAYOUT_IMGS,'+i+')"><img src="'+src+'" alt="Company profile design '+(i+1)+'" loading="lazy"></div>'
++'<div><span class="no">'+pad(i+1)+' / '+LAYOUT_IMGS.length+'</span><p class="quote">'+QUOTES[lang][i%4]+'</p></div></div>'}).join('');
+return pageHead(4,t('layout'),t('layoutTitle'),t('layoutText'))
 +'<div class="wrap" style="padding-bottom:40px">'+spreads+'</div>'+cta();
 }
 function viewPosters(){
 var posters=POSTERS.map(function(p,i){
-return '<div class="poster reveal" onclick="openLB(POSTER_IMGS,'+i+')"><div class="p-img"><img src="'+p[0]+'" alt="'+p[1]+' movie poster" loading="lazy"></div>'
+return '<div class="poster" onclick="openLB(POSTER_IMGS,'+i+')"><div class="p-img"><img src="'+p[0]+'" alt="'+p[1]+' movie poster" loading="lazy"></div>'
 +'<h3>'+p[1]+'</h3><span>'+(lang==='ar'?p[3]:p[2])+'</span></div>'}).join('');
-return '<div class="cinema">'+pageHead(5,t('postersEyebrow'),t('postersTitle'),t('postersText'))
-+'<div class="wrap"><div class="poster-grid">'+posters+'</div></div></div>'+cta();
+return pageHead(5,t('posters'),t('postersTitle'),t('postersText'))
++'<div class="wrap"><div class="poster-grid">'+posters+'</div></div>'+cta();
 }
 function viewAbout(){
-var skills=['Branding','Visual Identity','Logo Design','Social Media','Editorial Design','Adobe Photoshop','Adobe Illustrator','After Effects','AI Design Tools'];
 var jobs=t('jobs').map(function(j){
-return '<div class="job reveal"><div class="when">'+j[0]+'</div><div><h3>'+j[1]+'</h3><div class="where">'+j[2]+'</div></div><p>'+j[3]+'</p></div>'}).join('');
-return pageHead(6,t('aboutEyebrow'),t('aboutTitle'),'')
+return '<div class="job"><div class="when">'+j[0]+'</div><div><h3>'+j[1]+'</h3><div class="where">'+j[2]+'</div></div><p>'+j[3]+'</p></div>'}).join('');
+return pageHead(6,t('about'),t('aboutTitle'),'')
 +'<div class="wrap"><div class="about-grid">'
-+'<div class="about-portrait reveal"><div class="eclipse"></div><div class="arch"><img src="'+PORTRAIT+'" alt="Mohamed Hassan portrait"></div>'
-+'<div class="portrait-cap"><span>'+y('portraitCap')+'</span><span>'+t('based')+'</span></div></div>'
-+'<div class="about-copy reveal"><p>'+t('aboutP1')+'</p><p>'+t('aboutP2')+'</p><p>'+t('aboutP3')+'</p>'
-+'<span class="eyebrow">'+x('skillsLbl')+'</span><div class="skills">'+skills.map(function(s){return '<span class="skill">'+s+'</span>'}).join('')+'</div>'
-+'<div class="hero-ctas"><a class="btn" href="#/contact">'+t('startProject')+' ↗</a><a class="btn ghost" href="'+CV+'" download="Mohamed-Hassan-CV.pdf">'+t('downloadCV')+' ↓</a></div>'
++'<div class="about-portrait"><div class="ap-frame"><img src="'+PORTRAIT+'" alt="Mohamed Hassan portrait"></div>'
++'<div class="portrait-cap"><span>'+t('portraitCap')+'</span><span>'+t('based')+'</span></div></div>'
++'<div class="about-copy"><p>'+t('aboutP1')+'</p><p>'+t('aboutP2')+'</p><p>'+t('aboutP3')+'</p>'
++'<span class="mono">'+t('skillsLbl')+'</span><div class="skills">'+t('skills').map(function(s){return '<span class="skill">'+s+'</span>'}).join('')+'</div>'
++'<div class="hero-ctas"><a class="btn" href="#/contact">'+t('startProject')+' ↗</a>'
++'<a class="btn ghost" href="'+CV+'" download="Mohamed-Hassan-CV.pdf">'+t('downloadCV')+' ↓</a></div>'
 +'</div></div>'
-+'<span class="eyebrow">'+x('expLbl')+'</span><div class="timeline" style="margin-top:30px">'+jobs+'</div>'
++'<span class="mono">'+t('expLbl')+'</span><div class="timeline" style="margin-top:30px">'+jobs+'</div>'
 +'</div>'+cta();
 }
 function viewContact(){
-return '<div class="wrap page-head"><span class="chapter">'+y('chapter')+' '+arNum(7)+' — '+t('contactEyebrow')+'</span>'
-+'<h1>'+x('sayHello')+'<br><em>'+x('orHire')+'</em></h1>'
-+'<p class="lede">'+t('contactText')+'</p></div>'
+return pageHead(7,t('contact'),t('contactTitle'),t('contactText'))
 +'<div class="wrap"><div class="contact-rows">'
-+'<a class="crow reveal" href="mailto:mhmdhssn762@gmail.com"><span class="lbl">'+t('email')+'</span><span class="val">mhmdhssn762@gmail.com</span><span class="go">'+t('emailGo')+'</span></a>'
-+'<a class="crow reveal" href="https://wa.me/966543877108" target="_blank" rel="noopener"><span class="lbl">'+t('wa')+'</span><span class="val" dir="ltr">+966 54 387 7108</span><span class="go">'+t('waGo')+'</span></a>'
-+'<a class="crow reveal" href="'+CV+'" download="Mohamed-Hassan-CV.pdf"><span class="lbl">'+t('cv')+'</span><span class="val">Mohamed-Hassan-CV.pdf</span><span class="go">'+t('cvGo')+'</span></a>'
-+'<div class="crow reveal"><span class="lbl">'+t('basedIn')+'</span><span class="val">'+t('based')+'</span><span class="go">'+x('basedLbl')+'</span></div>'
++'<a class="crow" href="mailto:mhmdhssn762@gmail.com"><span class="lbl">'+t('email')+'</span><span class="val no-up">mhmdhssn762@gmail.com</span><span class="go">'+t('emailGo')+'</span></a>'
++'<a class="crow" href="https://wa.me/966543877108" target="_blank" rel="noopener"><span class="lbl">'+t('wa')+'</span><span class="val" dir="ltr">+966 54 387 7108</span><span class="go">'+t('waGo')+'</span></a>'
++'<a class="crow" href="'+CV+'" download="Mohamed-Hassan-CV.pdf"><span class="lbl">'+t('cv')+'</span><span class="val no-up">Mohamed-Hassan-CV.pdf</span><span class="go">'+t('cvGo')+'</span></a>'
++'<div class="crow"><span class="lbl">'+t('basedLbl')+'</span><span class="val">'+t('basedVal')+'</span><span class="go">'+t('basedNote')+'</span></div>'
 +'</div></div>';
 }
 /* lightbox */
@@ -615,12 +680,29 @@ document.getElementById('lb').addEventListener('click',function(e){if(e.target.i
 document.addEventListener('keydown',function(e){
 if(e.key==='Escape'){closeLB();closeMenu()}
 if(!document.getElementById('lb').classList.contains('open'))return;
-if(e.key==='ArrowRight')lbStep(1);if(e.key==='ArrowLeft')lbStep(-1);
+if(e.key==='ArrowRight')lbStep(lang==='ar'?-1:1);if(e.key==='ArrowLeft')lbStep(lang==='ar'?1:-1);
 });
 /* menu */
 function openMenu(){document.getElementById('menu').classList.add('open');document.body.style.overflow='hidden'}
 function closeMenu(){var m=document.getElementById('menu');if(m.classList.contains('open')){m.classList.remove('open');document.body.style.overflow=''}}
-/* routing */
+/* hero trailer */
+var heroTimer=null,heroCur=0;
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function heroGo(i){
+heroCur=i;
+document.querySelectorAll('.hero .slide').forEach(function(s,j){s.classList.toggle('on',j===i)});
+document.querySelectorAll('[data-seg]').forEach(function(s,j){
+s.classList.remove('on');if(j===i){void s.offsetWidth;s.classList.add('on')}});
+var cap=document.getElementById('slide-cap');
+if(cap)cap.textContent=t('nowShowing')+' — '+pname(PROJECTS[HERO_IDX[i]]);
+restartHero();
+}
+function restartHero(){
+if(heroTimer)clearInterval(heroTimer);
+if(reduced)return;
+heroTimer=setInterval(function(){heroGo((heroCur+1)%HERO_IDX.length)},6000);
+}
+/* routing with fade-to-black slate */
 function currentRoute(){
 var h=location.hash.replace('#/','').replace('#','');
 if(!h)return{name:'home'};
@@ -634,25 +716,33 @@ function render(animate){
 var r=currentRoute();
 var views={home:viewHome,brand:viewBrand,logos:viewLogos,social:viewSocial,layout:viewLayout,posters:viewPosters,about:viewAbout,contact:viewContact};
 var html=r.name==='project'?viewProject(r.id):views[r.name]();
+var sceneNo=SCENE_NO[r.name];
+var sceneTitle=r.name==='project'?pname(PROJECTS.filter(function(p){return p.id===r.id})[0]||PROJECTS[0]):t(r.name);
 var doSwap=function(){
+if(heroTimer){clearInterval(heroTimer);heroTimer=null}
+heroCur=0;
 document.getElementById('app').innerHTML=html;
-document.getElementById('foot').innerHTML='<footer><div class="wrap"><span><span class="f-logo">Mohamed Hassan</span> · © 2026 — '+t('footerTag')+'</span>'
+document.getElementById('foot').innerHTML='<footer><div class="wrap"><span>MH. © 2026 — '+t('footerTag')+'</span>'
 +'<span><a href="mailto:mhmdhssn762@gmail.com">mhmdhssn762@gmail.com</a> · <a href="https://wa.me/966543877108" target="_blank" rel="noopener">WhatsApp</a> · '+t('based')+'</span></div></footer>';
 document.getElementById('nav').innerHTML=NAV.map(function(n){
 return '<a href="#/'+n+'" class="'+(r.name===n||(r.name==='project'&&n==='brand')?'active':'')+'">'+t(n)+'</a>'}).join('');
 document.getElementById('menu-nav').innerHTML=NAV.map(function(n,i){
-return '<a href="#/'+n+'" onclick="closeMenu()" class="'+(r.name===n||(r.name==='project'&&n==='brand')?'active':'')+'"><small>'+arNum(i)+'</small>'+t(n)+'</a>'}).join('');
+return '<a href="#/'+n+'" onclick="closeMenu()" class="'+(r.name===n||(r.name==='project'&&n==='brand')?'active':'')+'"><small>'+pad(i)+'</small>'+t(n)+'</a>'}).join('');
 document.getElementById('menu-foot').innerHTML='<a href="mailto:mhmdhssn762@gmail.com">mhmdhssn762@gmail.com</a>'
 +'<a href="https://wa.me/966543877108" target="_blank" rel="noopener">WhatsApp <span dir="ltr">+966 54 387 7108</span></a><span>'+t('based')+'</span>';
-document.getElementById('lang-btn').textContent=lang==='en'?'عربي':'EN';
+document.getElementById('lang-btn').textContent=lang==='en'?'العربية':'EN';
+document.getElementById('bb-scene').textContent=t('scene')+' '+pad(sceneNo)+' — '+sceneTitle;
+document.getElementById('bb-right').textContent=t('est');
 window.scrollTo(0,0);
-initReveal();initPeek();
+initPeek();initParallax();updateProgress();
+if(r.name==='home')restartHero();
 };
-if(animate&&!firstRender&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-var veil=document.getElementById('veil');
-document.getElementById('veil-word').textContent=r.name==='project'?'✦':t(r.name);
-veil.classList.remove('go');void veil.offsetWidth;veil.classList.add('go');
-setTimeout(doSwap,380);setTimeout(function(){veil.classList.remove('go')},1020);
+if(animate&&!firstRender&&!reduced){
+var slate=document.getElementById('slate');
+document.getElementById('slate-scene').textContent=t('scene')+' '+pad(sceneNo);
+document.getElementById('slate-title').textContent=sceneTitle;
+slate.classList.add('on');
+setTimeout(function(){doSwap();slate.classList.remove('on')},420);
 }else{doSwap()}
 firstRender=false;
 }
@@ -663,21 +753,13 @@ document.documentElement.lang=lang;
 document.documentElement.dir=lang==='ar'?'rtl':'ltr';
 render(false);
 }
-/* reveal */
-function initReveal(){
-var els=document.querySelectorAll('.reveal');
-if(!('IntersectionObserver' in window))return;
-var io=new IntersectionObserver(function(en){en.forEach(function(e){
-if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}})},{threshold:.03,rootMargin:'0px 0px 200px 0px'});
-els.forEach(function(e){if(e.getBoundingClientRect().top>innerHeight*.94){e.classList.add('pre');io.observe(e)}});
-}
 /* floating index preview */
-var peekX=0,peekY=0,peekTX=0,peekTY=0,peekOn=false;
+var peekX=0,peekY=0,peekTX=0,peekTY=0;
 function initPeek(){
 var peek=document.getElementById('peek'),img=document.getElementById('peek-img');
 document.querySelectorAll('[data-peek]').forEach(function(row){
-row.addEventListener('mouseenter',function(){img.src=row.getAttribute('data-peek');peek.classList.add('on');peekOn=true});
-row.addEventListener('mouseleave',function(){peek.classList.remove('on');peekOn=false});
+row.addEventListener('mouseenter',function(){img.src=row.getAttribute('data-peek');peek.classList.add('on')});
+row.addEventListener('mouseleave',function(){peek.classList.remove('on')});
 });
 }
 document.addEventListener('pointermove',function(e){peekTX=e.clientX;peekTY=e.clientY});
@@ -687,16 +769,29 @@ var peek=document.getElementById('peek');
 if(peek){peek.style.left=peekX+'px';peek.style.top=peekY+'px'}
 requestAnimationFrame(peekLoop);
 })();
-/* gentle parallax on eclipse */
-var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-window.addEventListener('scroll',function(){
+/* slow parallax inside frames + scroll progress */
+var pxEls=[];
+function initParallax(){pxEls=Array.prototype.slice.call(document.querySelectorAll('[data-px]'))}
+function updateProgress(){
+var h=document.documentElement;
+var max=h.scrollHeight-innerHeight;
+var f=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+var fill=document.getElementById('bb-fill');
+if(fill)fill.style.transform='scaleX('+f+')';
 if(reduced)return;
-document.querySelectorAll('[data-para]').forEach(function(el){
+pxEls.forEach(function(el){
 var r=el.parentElement.getBoundingClientRect();
-var f=(r.top+r.height/2-innerHeight/2)/innerHeight;
-el.style.transform='translateX(-50%) translateY('+(f*parseFloat(el.getAttribute('data-para'))*-1)+'px)';
+if(r.bottom<0||r.top>innerHeight)return;
+var p=(r.top+r.height/2-innerHeight/2)/innerHeight;
+el.style.transform='scale(1.13) translateY('+(p*-26)+'px)';
 });
+}
+var ticking=false;
+window.addEventListener('scroll',function(){
+if(ticking)return;ticking=true;
+requestAnimationFrame(function(){updateProgress();ticking=false});
 },{passive:true});
+window.addEventListener('resize',updateProgress);
 render(false);
 </script>
 </body>
