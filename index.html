@@ -382,7 +382,20 @@ display:flex;align-items:center;justify-content:center;
 border:1px solid rgba(205,154,239,.22);transition:border-color .25s,transform .35s var(--ease),box-shadow .35s,background .35s}
 .logo-wall figure:hover,.logo-wall figure.open{border-color:color-mix(in srgb,var(--page) 75%,transparent);transform:translateY(-4px);
 box-shadow:0 22px 52px rgba(0,0,0,.58),0 0 36px color-mix(in srgb,var(--page) 30%,transparent)}
-.logo-wall img{max-width:72%;max-height:68%;object-fit:contain;filter:drop-shadow(0 6px 18px rgba(20,5,40,.18))}
+.logo-wall img{max-width:72%;max-height:68%;object-fit:contain;filter:drop-shadow(0 6px 18px rgba(20,5,40,.18));transition:filter .45s}
+/* Recolour layer: the logo's own alpha as a mask, painted in --ink
+   (set by setLogoBg from the chosen background). The box matches the
+   img's max-width/max-height box, so mask-size:contain lands exactly
+   on the artwork. Slight translucency lets the original tones ghost
+   through — a duotone version of the mark, not a flat silhouette. */
+.logo-wall figure::after{content:'';position:absolute;left:14%;right:14%;top:16%;bottom:16%;z-index:1;pointer-events:none;
+background:var(--ink,transparent);opacity:0;transition:opacity .45s,background-color .45s;
+-webkit-mask-image:var(--logo);mask-image:var(--logo);
+-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+-webkit-mask-position:center;mask-position:center;
+-webkit-mask-size:contain;mask-size:contain}
+.logo-wall figure.recolored::after{opacity:.9}
+.logo-wall figure.recolored img{filter:drop-shadow(0 8px 22px var(--logo-shadow,rgba(20,5,40,.28)))}
 .logo-picker{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;
 padding:10px 12px;border-radius:16px;background:rgba(8,3,20,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
 border:1px solid rgba(205,154,239,.35);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .25s,transform .3s var(--ease);z-index:3}
@@ -713,7 +726,7 @@ home:'Home',all:'All',realEstate:'Real Estate',hospitality:'Hospitality',food:'F
 brandH:'A name, <em>before it’s spoken.</em>',brandLede:'Identities from Riyadh to Abu Dhabi.',
 sector:'Sector',location:'Location',year:'Year',deliverables:'Deliverables',identitySystem:'Identity system',files:'Files',
 viewProject:'View project',backToBrand:'All brand projects',theWork:'The work',nextProject:'Next project',caseFile:'CASE FILE',
-logosH:'One mark. <em>A thousand echoes.</em>',logosLede:'Hover a mark — paint its background any colour.',
+logosH:'One mark. <em>A thousand echoes.</em>',logosLede:'Hover a mark — paint its background any colour, and the mark recolours to match.',
 socialH:'Stories that <em>stop thumbs.</em>',socialLede:'Made for the feed.',
 layoutH:'Paper that <em>carries weight.</em>',layoutLede:'Company profiles, bound with intent.',
 postersH:'Films that <em>never existed.</em>',postersLede:'Posters. No premieres.',
@@ -1683,12 +1696,36 @@ return '<div class="page"><div class="wrap">'
 
 /* ---------- logos / social / layout / posters ---------- */
 var LOGO_SWATCHES=['#F9F2FD','#FFFFFF','#0A0518','#6C00C8','#22D3EE','#0E7C6B','#C69A4A','#C0392B','#1D4ED8','#F2C94C'];
-function setLogoBg(el,color){var f=el.closest('figure');if(f)f.style.background=color}
-function resetLogoBg(el){var f=el.closest('figure');if(f)f.style.background=''}
+/* Pick the logo ink for a background: whichever of white / black
+   contrasts more (WCAG relative luminance), then tint that ink with
+   a little of the background hue so the mark harmonises with it —
+   lavender-white on purple, deep teal-black on cyan, and so on. */
+function logoInk(hex){
+var n=parseInt(hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+function lin(c){c/=255;return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4)}
+var L=.2126*lin(r)+.7152*lin(g)+.0722*lin(b);
+var light=(1.05/(L+.05))>=((L+.05)/.05);
+var t=light?.90:.88,base=light?255:0;
+var ir=Math.round(base*t+r*(1-t)),ig=Math.round(base*t+g*(1-t)),ib=Math.round(base*t+b*(1-t));
+return{ink:'rgb('+ir+','+ig+','+ib+')',shadow:'rgba('+ir+','+ig+','+ib+',.38)'};
+}
+function setLogoBg(el,color){
+var f=el.closest('figure');if(!f)return;
+f.style.background=color;
+var k=logoInk(color);
+f.style.setProperty('--ink',k.ink);
+f.style.setProperty('--logo-shadow',k.shadow);
+f.classList.add('recolored');
+}
+function resetLogoBg(el){
+var f=el.closest('figure');if(!f)return;
+f.style.background='';
+f.classList.remove('recolored'); /* --ink stays set so the tint fades out in its own colour */
+}
 function viewLogos(){
 var sw=LOGO_SWATCHES.map(function(c){return '<button type="button" class="sw" style="background:'+c+'" aria-label="Background '+c+'" onclick="setLogoBg(this,\''+c+'\')"></button>'}).join('');
 var wall='<div class="logo-wall">'+LOGO_IMGS.map(function(src,i){
-return '<figure class="rv" tabindex="0" onclick="this.classList.toggle(\'open\')">'
+return '<figure class="rv" tabindex="0" style="--logo:url('+src+')" onclick="this.classList.toggle(\'open\')">'
 +'<img src="'+src+'" alt="Logo design by Mohamed Hassan" loading="lazy">'
 +'<div class="logo-picker" onclick="event.stopPropagation()"><span class="lp-label">Background</span>'+sw
 +'<label class="lp-custom" title="Any colour"><input type="color" value="#6C00C8" oninput="setLogoBg(this,this.value)" aria-label="Custom background colour"></label>'
