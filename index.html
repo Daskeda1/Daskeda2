@@ -375,38 +375,36 @@ background:linear-gradient(90deg,transparent,var(--page),transparent)}
 .next-proj:hover .np-t{text-shadow:0 0 38px color-mix(in srgb,var(--page) 75%,transparent)}
 .next-proj .np-img{width:190px;height:118px;object-fit:cover;border-radius:16px;border:1px solid color-mix(in srgb,var(--page) 45%,transparent)}
 
-/* logo wall: two colours only per card — click swaps them.
-   --a is the background, --b the logo ink; .swapped inverts both
-   with a smooth crossfade. Pairs come from LOGO_PAIRS. */
+/* logo wall: every logo in its ORIGINAL colours, untouched.
+   Click a card and only the background swipes — a colour wipe
+   travels across the card behind the logo to the next of six
+   curated backgrounds (LOGO_BGS, chosen per logo tone so the
+   original mark always stays visible). */
 .logo-wall{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.logo-wall figure{border-radius:20px;overflow:hidden;cursor:pointer;position:relative;background:var(--a);aspect-ratio:4/3;
-display:flex;align-items:center;justify-content:center;
-border:1px solid rgba(205,154,239,.22);transition:border-color .25s,transform .35s var(--ease),box-shadow .35s,background-color .55s}
-.logo-wall figure.swapped{background:var(--b)}
+.logo-wall figure{border-radius:20px;overflow:hidden;cursor:pointer;position:relative;aspect-ratio:4/3;
+display:flex;align-items:center;justify-content:center;isolation:isolate;
+border:1px solid rgba(205,154,239,.22);transition:border-color .25s,transform .35s var(--ease),box-shadow .35s}
 .logo-wall figure:hover,.logo-wall figure:focus-visible{border-color:color-mix(in srgb,var(--page) 75%,transparent);transform:translateY(-4px);
 box-shadow:0 22px 52px rgba(0,0,0,.58),0 0 36px color-mix(in srgb,var(--page) 30%,transparent);outline:none}
-.logo-wall img{max-width:72%;max-height:68%;object-fit:contain;opacity:0}
-/* Logo ink layer: the cutout alpha as a mask, painted in the
-   card's second colour. Box matches the img max box exactly. */
-.logo-wall figure::after{content:'';position:absolute;left:14%;right:14%;top:16%;bottom:16%;z-index:1;pointer-events:none;
-background:var(--b);transition:background-color .55s;
--webkit-mask-image:var(--logo);mask-image:var(--logo);
--webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
--webkit-mask-position:center;mask-position:center;
--webkit-mask-size:contain;mask-size:contain}
-.logo-wall figure.swapped::after{background:var(--a)}
+/* the swipe layer: sits behind the logo, wipes across on click */
+.bg-wipe{position:absolute;inset:0;z-index:0;pointer-events:none;transform:scaleX(0)}
+.logo-wall img{position:relative;z-index:1;max-width:72%;max-height:68%;object-fit:contain}
 .swap-hint{position:absolute;left:50%;bottom:14px;transform:translate(-50%,8px);z-index:3;pointer-events:none;
-padding:7px 16px;border-radius:999px;background:var(--b);color:var(--a);
+padding:7px 16px;border-radius:999px;background:rgba(8,4,20,.78);color:#fff;border:1px solid rgba(255,255,255,.35);
+backdrop-filter:blur(6px);
 font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;
-opacity:0;transition:opacity .25s,transform .3s var(--ease),background-color .55s,color .55s}
-.logo-wall figure.swapped .swap-hint{background:var(--a);color:var(--b)}
+opacity:0;transition:opacity .25s,transform .3s var(--ease)}
 .logo-wall figure:hover .swap-hint,.logo-wall figure:focus-visible .swap-hint{opacity:1;transform:translate(-50%,0)}
 @media(hover:none){.swap-hint{opacity:.94;transform:translate(-50%,0)}}
 .logo-view{position:absolute;top:12px;inset-inline-end:12px;z-index:3;height:28px;padding:0 13px;border-radius:999px;
-border:none;cursor:pointer;background:var(--b);color:var(--a);
-font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;transition:background-color .55s,color .55s,transform .2s}
-.logo-wall figure.swapped .logo-view{background:var(--a);color:var(--b)}
-.logo-view:hover{transform:scale(1.07)}
+border:1px solid rgba(255,255,255,.35);cursor:pointer;background:rgba(8,4,20,.78);color:#fff;backdrop-filter:blur(6px);
+font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;transition:transform .2s,background .2s}
+.logo-view:hover{transform:scale(1.07);background:rgba(8,4,20,.92)}
+/* the six background colours, as dots — active one ringed */
+.bg-dots{position:absolute;top:16px;inset-inline-start:14px;z-index:3;display:flex;gap:6px;pointer-events:none}
+.bg-dots i{width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.28);
+box-shadow:0 0 0 1px rgba(255,255,255,.35);transition:transform .25s var(--ease),box-shadow .25s}
+.bg-dots i.on{transform:scale(1.35);box-shadow:0 0 0 2px rgba(8,4,20,.75),0 0 0 3.5px rgba(255,255,255,.9)}
 /* Refresh slider below a set: press it, the knob slides across
    and another random set swaps in */
 .refresh-bar{max-width:620px;margin:38px auto 6px;text-align:center}
@@ -464,18 +462,27 @@ box-shadow:0 34px 90px rgba(0,0,0,.62),0 0 50px color-mix(in srgb,var(--page) 15
 .sp-img:hover{transform:translateY(-5px);box-shadow:0 42px 100px rgba(0,0,0,.68),0 0 70px color-mix(in srgb,var(--page) 28%,transparent)}
 .sp-img img{width:100%}
 .dark-page{background:transparent}
-.poster-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.poster-grid figure{cursor:pointer}
-.poster-grid .pf{border-radius:18px;overflow:hidden;border:1px solid color-mix(in srgb,var(--page) 36%,transparent);background:#0A0518;
-box-shadow:0 30px 76px rgba(0,0,0,.62);transition:transform .45s var(--ease),box-shadow .45s,border-color .25s}
-.poster-grid figure:hover .pf{border-color:var(--page);transform:translateY(-7px);
+/* posters: three at a time, each with its data beside it */
+.poster-rows{display:flex;flex-direction:column;gap:84px}
+.poster-row{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.poster-row.flip{grid-template-columns:1fr minmax(260px,380px)}
+.poster-row.flip .pf{order:2}.poster-row.flip .poster-data{order:1}
+.poster-row .pf{border-radius:18px;overflow:hidden;cursor:pointer;border:1px solid color-mix(in srgb,var(--page) 36%,transparent);background:#0A0518;
+box-shadow:0 30px 76px rgba(0,0,0,.62),0 0 50px color-mix(in srgb,var(--page) 15%,transparent);
+transition:transform .45s var(--ease),box-shadow .45s,border-color .25s}
+.poster-row .pf:hover{border-color:var(--page);transform:translateY(-6px);
 box-shadow:0 40px 96px rgba(0,0,0,.7),0 0 56px color-mix(in srgb,var(--page) 34%,transparent)}
-.poster-grid img{width:100%;aspect-ratio:2/3;object-fit:cover}
-.poster-grid figcaption{padding:16px 4px 0;text-align:center}
-.poster-grid figcaption b{font-family:'Michroma',sans-serif;font-size:.86rem;font-weight:400;text-transform:uppercase;display:block;line-height:1.55;letter-spacing:.04em}
-html[dir=rtl] .poster-grid figcaption b{font-family:'Exo 2',sans-serif;font-size:1.2rem;font-weight:700;text-transform:none}
-.poster-grid figcaption span{font-family:var(--mono);font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-html[dir=rtl] .poster-grid figcaption span{font-family:'Exo 2',sans-serif;letter-spacing:.01em;font-size:.85rem;text-transform:none}
+.poster-row .pf img{width:100%;aspect-ratio:2/3;object-fit:cover}
+.poster-data .p-n{font-family:var(--mono);font-size:.64rem;letter-spacing:.22em;color:var(--page);display:block;margin-bottom:14px}
+.poster-data h2{font-size:clamp(1.35rem,3.4vw,2.3rem);margin-bottom:16px;text-wrap:balance}
+.poster-data .p-line{color:var(--muted);font-size:1.05rem;font-weight:300;line-height:1.75;max-width:46ch;margin-bottom:24px}
+.poster-data .spec-rows{max-width:460px}
+@media(max-width:820px){
+.poster-rows{gap:60px}
+.poster-row,.poster-row.flip{grid-template-columns:1fr;gap:24px}
+.poster-row .pf{max-width:340px;width:100%;margin:0 auto}
+.poster-row.flip .pf{order:1}.poster-row.flip .poster-data{order:2}
+}
 
 /* about */
 .about-grid{display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:60px;align-items:start}
@@ -496,6 +503,7 @@ text-shadow:0 0 24px color-mix(in srgb,var(--page) 65%,transparent)}
 .stat-spec span{font-family:var(--mono);font-size:.58rem;font-weight:300;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);display:block;margin-top:9px;line-height:1.6}
 html[dir=rtl] .stat-spec span{font-family:'Exo 2',sans-serif;letter-spacing:.01em;font-size:.82rem;text-transform:none}
 .skills{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 8px}
+.skills-crafts{margin-top:0}
 .skills span{border:1px solid rgba(205,154,239,.3);border-radius:999px;padding:9px 17px;background:rgba(10,5,24,.55);font-size:.92rem;font-weight:400;letter-spacing:.03em;transition:.2s}
 .skills span:hover{border-color:var(--page);color:#fff;box-shadow:0 0 18px color-mix(in srgb,var(--page) 35%,transparent)}
 .timeline{margin-top:84px}
@@ -572,7 +580,6 @@ nav.main{display:none}.burger{display:block;margin-inline-start:auto}
 .about-grid{grid-template-columns:1fr;gap:40px}
 .portrait-plate{max-width:460px}
 .logo-wall{grid-template-columns:repeat(2,1fr)}
-.poster-grid{grid-template-columns:repeat(2,1fr)}
 .cols{columns:2}
 .foot-film{grid-template-columns:repeat(4,1fr)}
 .layer-fig.half{max-width:100%}
@@ -634,7 +641,6 @@ box-shadow:0 40px 110px rgba(0,0,0,.75),0 0 60px color-mix(in srgb,var(--page) 2
 .about-grid{grid-template-columns:1fr;gap:44px}
 .portrait-plate{max-width:440px;margin:0 auto;width:100%}
 .logo-wall{grid-template-columns:repeat(2,1fr)}
-.poster-grid{grid-template-columns:repeat(2,1fr)}
 .cols{columns:2}
 .foot-film{grid-template-columns:repeat(4,1fr)}
 .layer-fig.half{max-width:100%}
@@ -712,7 +718,16 @@ var PROJECTS=[
 {id:'crown-bites',name:'Crown Bites',sector:'Restaurant',city:'Madinah',year:'2025',imgs:[A[45],A[46],A[47]],desc:'Restaurant branding with appetite appeal — a crown motif, energetic colours and a full set of brand applications.'},
 {id:'ntribue',name:'Ntribue',sector:'AI Business Solutions',city:'Abu Dhabi, UAE',year:'2025',imgs:[A[48],A[49],A[50],A[51]],desc:'Identity for an AI-powered business solutions company in Abu Dhabi — precise, futuristic and trustworthy.'}
 ];
-var POSTERS=[[A[52],'The Last Echo','Sci-Fi / Thriller'],[A[53],'Guardian of Legends','Fantasy / Adventure'],[A[54],'The Silent Melody','Horror'],[A[55],'My Next Job: Ghost','Comedy'],[A[56],'Shifting Sands','Drama / Historical'],[A[57],'The Red Cargo','Action'],[A[58],'City of Mirrors','Mystery'],[A[59],'Cairo Timing','Romance']];
+/* [image, title, genre, short line about the key art] */
+var POSTERS=[
+[A[52],'The Last Echo','Sci-Fi / Thriller','Silhouette key art — a falling figure inside a cosmic mind, one last signal travelling through the void.'],
+[A[53],'Guardian of Legends','Fantasy / Adventure','Forest key art — a guardian and a faun in golden light filtering through ancient trees.'],
+[A[54],'The Silent Melody','Horror','Horror key art — blood-red type over a face emerging from total darkness.'],
+[A[55],'My Next Job: Ghost','Comedy','Comedy key art — a suited ghost adjusting his bow tie, smoke where his head should be.'],
+[A[56],'Shifting Sands','Drama / Historical','Survival key art — a portrait split between jungle light and shadow. Only way to survive.'],
+[A[57],'The Red Cargo','Action','Action key art — a protector holding a child, a truck waiting on a wet night road.'],
+[A[58],'City of Mirrors','Mystery','Mystery key art — two faces split by cracked glass. In a city of reflections, everyone has something to hide.'],
+[A[59],'Cairo Timing','Romance','Romance key art — two profiles close under a moonlit Cairo night.']];
 var SOCIAL_GROUPS=[
 ['Real Estate',[A[60],A[61],A[62],A[63],
 A[64],A[65],A[66],A[67],
@@ -830,10 +845,10 @@ home:'Home',all:'All',realEstate:'Real Estate',hospitality:'Hospitality',food:'F
 brandH:'A name, <em>before it’s spoken.</em>',brandLede:'Three at a time — switch the images below each one, refresh for three more.',
 sector:'Sector',location:'Location',year:'Year',deliverables:'Deliverables',identitySystem:'Identity system',files:'Files',
 viewProject:'View project',backToBrand:'All brand projects',theWork:'The work',nextProject:'Next project',caseFile:'CASE FILE',
-logosH:'One mark. <em>A thousand echoes.</em>',logosLede:'Two colours per mark — click a logo to swap them. Refresh for ten more.',
+logosH:'One mark. <em>A thousand echoes.</em>',logosLede:'Every logo in its original colours — click one and only the background swipes to the next colour. Refresh for ten more.',
 socialH:'Stories that <em>stop thumbs.</em>',socialLede:'Twelve at a time — refresh below for another set.',
 layoutH:'Paper that <em>carries weight.</em>',layoutLede:'Three profiles at a time — switch the pages below each one, refresh for three more.',
-postersH:'Films that <em>never existed.</em>',postersLede:'Four at a time — refresh below for another set.',
+postersH:'Films that <em>never existed.</em>',postersLede:'Three at a time, each with its data beside it — refresh below for three more.',
 quotes:['Weight, <em>in paper.</em>','A story, <em>bound.</em>','Turn. <em>Believe.</em>','Quiet pages. <em>Loud rooms.</em>'],
 spread:'SPREAD',profileFile:'COMPANY PROFILE',
 aboutH:'The maker, <em>briefly.</em>',
@@ -841,7 +856,7 @@ aboutP1:'I am <b>Mohamed Hassan</b>, a Senior Graphic Designer based in Riyadh w
 aboutP2:'Detail-oriented, with strong expertise in Adobe Creative Suite, I create digital advertising, social content and branding materials that help businesses communicate effectively and grow their brand presence.',
 aboutP3:'My focus is quality, consistency and innovation — and I integrate AI-powered design tools into my workflow to enhance quality, streamline process and push concepts further. Currently Senior Graphic Designer at <b>Lavenir Almuteb Co.</b> in Riyadh, leading branding and campaigns across multiple industries.',
 skillsLbl:'Tools & crafts',expLbl:'The path',portraitCap:'RIYADH',
-skills:['Branding','Visual Identity','Logo Design','Social Media','Editorial Design','Adobe Photoshop','Adobe Illustrator','After Effects','AI Design Tools'],
+skills:['Adobe Photoshop','Adobe Illustrator','After Effects','AI Design Tools','Branding','Visual Identity','Logo Design','Social Media','Editorial Design'],
 jobs:[['Jan 2024 — Present','Senior Graphic Designer','Lavenir Almuteb Co. · Riyadh','Leading branding, visual identity, company profiles and marketing campaigns across multiple industries, producing high-quality digital and print materials with AI-assisted workflows.'],
 ['Jan 2022 — Nov 2023','Graphic Designer','Ashour for Import & Export · Mansoura, Egypt','Marketing materials, product catalogs and social media designs.'],
 ['Jan 2022 — Nov 2023','Graphic Designer (Part-time)','Pioneers Events · Mansoura, Egypt','Event branding, promotional materials and social media content.'],
@@ -1767,14 +1782,14 @@ if(kind==='brand')return 'Set '+pad(brandSetNo)+' — 3 of '+PROJECTS.length+' b
 if(kind==='logos')return 'Set '+pad(logoSetNo)+' — 10 of '+LOGO_POOL.length+' logos · random every press';
 if(kind==='social')return 'Set '+pad(socialSetNo)+' — 12 of '+SOCIAL_IMGS.length+' designs · random every press';
 if(kind==='layout')return 'Set '+pad(profileSetNo)+' — 3 of '+PROFILE_GROUPS.length+' profiles · random every press';
-return 'Set '+pad(posterSetNo)+' — 4 of '+POSTERS.length+' posters · random every press'}
+return 'Set '+pad(posterSetNo)+' — 3 of '+POSTERS.length+' posters · random every press'}
 function refreshSet(kind,btn){
 var html='';
 if(kind==='brand'){BRAND_CURRENT=pickSet(PROJECTS.map(function(p){return p.id}),BRAND_CURRENT,3);brandSetNo++;html=brandCards(true)}
 else if(kind==='logos'){LOGO_CURRENT=pickSet(LOGO_POOL,LOGO_CURRENT,10);logoSetNo++;html=logoCards(true)}
 else if(kind==='social'){SOCIAL_CURRENT=pickSet(SOCIAL_IMGS,SOCIAL_CURRENT,12);socialSetNo++;html=socialCards(true)}
 else if(kind==='layout'){PROFILE_CURRENT=pickSet(PROFILE_GROUPS.map(function(g,i){return i}),PROFILE_CURRENT,3);profileSetNo++;html=profileCards(true)}
-else{POSTER_CURRENT=pickSet(POSTERS.map(function(p,i){return i}),POSTER_CURRENT,4);posterSetNo++;html=posterCards(true)}
+else{POSTER_CURRENT=pickSet(POSTERS.map(function(p,i){return i}),POSTER_CURRENT,3);posterSetNo++;html=posterCards(true)}
 var box=document.getElementById(kind+'-list');
 if(box)box.innerHTML=html;
 var meta=document.getElementById(kind+'-meta');
@@ -1842,27 +1857,66 @@ return '<div class="page"><div class="wrap">'
 +'</div></div>';
 }
 
-/* ---------- logos: two colours, click to swap ---------- */
-/* Six curated pairs only; each card holds exactly two colours and
-   a click swaps background and logo ink (contrast 4.8:1 to 10.3:1). */
-var LOGO_PAIRS=[
-{bg:'#5B00B8',ink:'#FFD166'},
-{bg:'#065F5B',ink:'#FFC53D'},
-{bg:'#B3122F',ink:'#FFE66D'},
-{bg:'#1E3A8A',ink:'#FFA62B'},
-{bg:'#14101F',ink:'#22D3EE'},
-{bg:'#F4D35E',ink:'#5500AF'}];
+/* ---------- logos: original colours, background swipe ---------- */
+/* The logo itself is never recoloured. Each mark gets six curated
+   backgrounds matched to its own tone (measured from the cutouts),
+   so the original colours stay visible on every swipe:
+   D = dark logo  -> light backgrounds
+   L = light/gold logo -> deep dark backgrounds
+   M = mid-tone logo -> light/dark extremes, alternating
+   X = mixed dark+light logo -> deeper pastels both sides read on */
+var LOGO_BGS={
+D:['#F9F2FD','#FFD166','#BAE6FD','#BBF7D0','#FBCFE8','#E0E7FF'],
+L:['#100A1F','#2E1065','#042F2E','#450A0A','#172554','#1C1917'],
+M:['#FFFFFF','#14101F','#E0F2FE','#1E293B','#F9F2FD','#111827'],
+X:['#EDE9FE','#FDE68A','#A5F3FC','#A7F3D0','#FBCFE8','#BFDBFE']};
+/* tone per logo-01 .. logo-51 */
+var LOGO_TONE='DLXLLLMDLD'+'DLMXMDLXLX'+'MDDDDMLXMM'+'DDDDDDDDXD'+'DMXDDDMDDDL';
+function logoPalette(src){
+var n=parseInt(src.replace(/\D/g,''),10);
+return LOGO_BGS[LOGO_TONE[n-1]||'D']}
+/* Click: the next background colour wipes across the card,
+   behind the untouched logo. Direction alternates each press. */
+function swipeBg(fig){
+var bgs=fig.getAttribute('data-bgs').split(',');
+var next=(+fig.getAttribute('data-bg-idx')+1)%bgs.length;
+fig.setAttribute('data-bg-idx',next);
+var dots=fig.querySelectorAll('.bg-dots i');
+dots.forEach(function(d,k){d.classList.toggle('on',k===next)});
+var wipe=fig.querySelector('.bg-wipe');
+if(fig._wipeT){clearTimeout(fig._wipeT);fig._wipeT=null;
+fig.style.background=bgs[+fig.getAttribute('data-bg-shown')]}
+fig.setAttribute('data-bg-shown',next);
+if(reduced){fig.style.background=bgs[next];return}
+var fromLeft=fig.getAttribute('data-dir')!=='r';
+fig.setAttribute('data-dir',fromLeft?'r':'l');
+wipe.style.transition='none';
+wipe.style.transformOrigin=fromLeft?'left center':'right center';
+wipe.style.transform='scaleX(0)';
+wipe.style.background=bgs[next];
+void wipe.offsetWidth;
+wipe.style.transition='transform .48s cubic-bezier(.22,1,.36,1)';
+wipe.style.transform='scaleX(1)';
+fig._wipeT=setTimeout(function(){
+fig.style.background=bgs[next];
+wipe.style.transition='none';wipe.style.transform='scaleX(0)';
+fig._wipeT=null},500)}
 function logoCards(swap){
-var off=Math.floor(Math.random()*LOGO_PAIRS.length);
 return LOGO_CURRENT.map(function(src,i){
-var pair=LOGO_PAIRS[(i+off)%LOGO_PAIRS.length];
-var swapped=Math.random()<0.5?' swapped':'';
-return '<figure class="'+(swap?'swap-in':'rv')+swapped+'" tabindex="0" role="button" aria-label="Logo design — click to swap its two colours" '
-+'style="--logo:url('+src+');--a:'+pair.bg+';--b:'+pair.ink+';--d:'+i+'" '
-+'onclick="this.classList.toggle(\'swapped\')" '
-+'onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();this.classList.toggle(\'swapped\')}">'
-+'<img src="'+src+'" alt="Logo design by Mohamed Hassan" loading="lazy">'
-+'<span class="swap-hint">&#8646; Swap colours</span>'
+var bgs=logoPalette(src);
+var start=Math.floor(Math.random()*bgs.length);
+var dots=bgs.map(function(c,k){
+return '<i class="'+(k===start?'on':'')+'" style="background:'+c+'"></i>'}).join('');
+return '<figure class="'+(swap?'swap-in':'rv')+'" tabindex="0" role="button" '
++'aria-label="Logo design in its original colours — click to swipe the background colour" '
++'style="background:'+bgs[start]+';--d:'+i+'" '
++'data-bgs="'+bgs.join(',')+'" data-bg-idx="'+start+'" data-bg-shown="'+start+'" '
++'onclick="swipeBg(this)" '
++'onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();swipeBg(this)}">'
++'<span class="bg-wipe" aria-hidden="true"></span>'
++'<img src="'+src+'" alt="Logo design by Mohamed Hassan, original colours" loading="lazy">'
++'<span class="bg-dots" aria-hidden="true">'+dots+'</span>'
++'<span class="swap-hint">&#8646; Swipe background</span>'
 +'<button type="button" class="logo-view" aria-label="View larger" onclick="event.stopPropagation();openLBList(\'logos\','+i+')">VIEW</button>'
 +'</figure>'}).join('')}
 function viewLogos(){
@@ -1903,19 +1957,25 @@ return '<div class="page"><div class="wrap">'+pageHead('layout',t('layoutH'),t('
 +'<div id="layout-list">'+profileCards(false)+'</div>'
 +refreshBar('layout','3 more profiles',setMeta('layout'))+sectionFoot('layout')+'</div></div>'}
 
-/* ---------- posters: a set of four, refresh for another ---------- */
+/* ---------- posters: three at a time, data beside each ---------- */
 var POSTER_CURRENT=[],posterSetNo=0;
 function posterCards(swap){
 return POSTER_CURRENT.map(function(pi,i){
-var p=POSTERS[pi];
-return '<figure class="'+(swap?'swap-in':'rv')+'" style="--d:'+i+'" onclick="openLBList(\'posters\','+i+')" data-cursor="'+t('cursorView')+'">'
-+'<div class="pf"><img src="'+p[0]+'" alt="'+p[1]+' movie poster" loading="lazy"></div>'
-+'<figcaption><b>'+p[1]+'</b><span>'+p[2]+'</span></figcaption></figure>'}).join('')}
+var p=POSTERS[pi];var flip=i%2===1;
+return '<article class="poster-row'+(flip?' flip':'')+' '+(swap?'swap-in':'rv')+'" style="--d:'+i+'">'
++'<figure class="pf" onclick="openLBList(\'posters\','+i+')" data-cursor="'+t('cursorView')+'">'
++'<img src="'+p[0]+'" alt="'+p[1]+' movie poster" loading="lazy"></figure>'
++'<div class="poster-data"><span class="p-n">POSTER '+pad(pi+1)+' / '+pad(POSTERS.length)+'</span>'
++'<h2 class="disp">'+p[1]+'</h2>'
++'<p class="p-line">'+p[3]+'</p>'
++specRows([['Genre',p[2]],['Mode','Self-initiated'],['Format','Movie poster — key art']])
++'<button type="button" class="btn" onclick="openLBList(\'posters\','+i+')">View poster &#8594;</button>'
++'</div></article>'}).join('')}
 function viewPosters(){
-if(!POSTER_CURRENT.length){POSTER_CURRENT=[0,1,2,3];posterSetNo=1}
+if(!POSTER_CURRENT.length){POSTER_CURRENT=[0,1,2];posterSetNo=1}
 return '<div class="page"><div class="wrap">'+pageHead('posters',t('postersH'),t('postersLede'))
-+'<div class="poster-grid" id="posters-list">'+posterCards(false)+'</div>'
-+refreshBar('posters','4 more posters',setMeta('posters'))+sectionFoot('posters')+'</div></div>'}
++'<div class="poster-rows" id="posters-list">'+posterCards(false)+'</div>'
++refreshBar('posters','3 more posters',setMeta('posters'))+sectionFoot('posters')+'</div></div>'}
 
 /* ---------- about / contact ---------- */
 function viewAbout(){
@@ -1931,7 +1991,8 @@ return '<div class="page"><div class="wrap">'+pageHead('about',t('aboutH'),'')
 +'<div><b class="word">Senior</b><span>Graphic Designer</span></div>'
 +'<div><b class="word">Adobe + AI</b><span>Design tools</span></div></div>'
 +'<span class="mono" style="color:var(--page)">'+t('skillsLbl')+'</span>'
-+'<div class="skills">'+t('skills').map(function(s){return '<span>'+s+'</span>'}).join('')+'</div>'
++'<div class="skills">'+t('skills').slice(0,4).map(function(s){return '<span>'+s+'</span>'}).join('')+'</div>'
++'<div class="skills skills-crafts">'+t('skills').slice(4).map(function(s){return '<span>'+s+'</span>'}).join('')+'</div>'
 +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px"><a class="btn purple" href="#/contact">'+t('startProject')+' '+(lang==='ar'?'←':'→')+'</a>'
 +'<a class="btn" href="'+CV+'" download="Mohamed-Hassan-CV.pdf">'+t('downloadCV')+' ↓</a></div>'
 +'</div></div>'
@@ -2010,7 +2071,7 @@ function openLBList(kind,i){
 if(kind==='logos'){lbList=LOGO_CURRENT;lbCaps=LOGO_CURRENT.map(function(){return 'Logo design'})}
 else if(kind==='social'){lbList=SOCIAL_CURRENT;lbCaps=SOCIAL_CURRENT.map(function(src){return SOCIAL_CAT[src]+' — social media design'})}
 else if(kind==='layout'){lbList=[];lbCaps=[]}
-else{lbList=POSTER_CURRENT.map(function(pi){return POSTERS[pi][0]});lbCaps=POSTER_CURRENT.map(function(pi){return POSTERS[pi][1]})}
+else{lbList=POSTER_CURRENT.map(function(pi){return POSTERS[pi][0]});lbCaps=POSTER_CURRENT.map(function(pi){return POSTERS[pi][1]+' — '+POSTERS[pi][2]})}
 lbIdx=i;document.getElementById('lb-img').classList.toggle('lb-logo',kind==='logos');showLB();
 }
 function openLBProfile(el){
@@ -2021,7 +2082,10 @@ function openLB(pid,i){var p=PROJECTS.find(function(x){return x.id===pid});
 lbList=p.imgs;lbCaps=p.imgs.map(function(){return pname(p)});document.getElementById('lb-img').classList.remove('lb-logo');
 lbIdx=i;showLB()}
 function showLB(){
-document.getElementById('lb-img').src=lbList[lbIdx];
+var lbImg=document.getElementById('lb-img');
+lbImg.src=lbList[lbIdx];
+/* logos keep their original colours: backdrop matched to the mark */
+lbImg.style.background=lbImg.classList.contains('lb-logo')?logoPalette(lbList[lbIdx])[0]:'';
 document.getElementById('lb-count').textContent='';
 document.getElementById('lb-cap').textContent=lbCaps[lbIdx]||'';
 document.getElementById('lb').classList.add('open');
