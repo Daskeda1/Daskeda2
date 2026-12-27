@@ -33,7 +33,7 @@ radial-gradient(1px 1px at 92% 72%,rgba(255,255,255,.65),transparent 100%),
 radial-gradient(1.5px 1.5px at 6% 86%,rgba(255,255,255,.45),transparent 100%),
 radial-gradient(1px 1px at 46% 90%,rgba(255,255,255,.5),transparent 100%);
 background-size:100% 100%,340px 420px,460px 380px,560px 520px,420px 480px,520px 440px,380px 520px,600px 460px;
-background-attachment:fixed;
+background-attachment:fixed;animation:bgDrift 70s linear infinite alternate}
 padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 html[dir=rtl] body{font-family:'IBM Plex Sans Arabic','Archivo',sans-serif}
 ::selection{background:var(--page);color:#04020c}
@@ -60,6 +60,7 @@ html[dir=rtl] .btn{font-family:'IBM Plex Sans Arabic',sans-serif;letter-spacing:
 .btn.solid:hover{background:var(--purple)}
 .btn.purple{background:var(--page);border-color:var(--page);color:#04020c;font-weight:700}
 .btn.purple:hover{background:#fff;border-color:#fff;color:#04020c}
+@keyframes bgDrift{from{background-position:0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0}to{background-position:0 0,-340px 420px,460px 380px,-560px -520px,420px -480px,-520px 440px,380px -520px,-600px 460px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}html{scroll-behavior:auto}}
 html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 html.js .rv.in{opacity:1;transform:none}
@@ -147,11 +148,12 @@ body.home-mode #foot{display:none}
 #scan{position:relative;height:100svh;overflow:hidden;background:#020108}
 .sys-stage{position:absolute;inset:0;overflow:hidden;touch-action:none;--cat:#A855F7}
 #space{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.sys-vignette{position:absolute;inset:0;z-index:2;pointer-events:none;
-background:radial-gradient(ellipse 98% 88% at 50% 46%,transparent 56%,rgba(0,0,0,.55) 100%),
+.sys-vignette{position:absolute;inset:0;z-index:2;pointer-events:none;animation:vigPulse 9s ease-in-out infinite alternate;
+background:radial-gradient(ellipse 98% 88% at 50% 46%,transparent 52%,rgba(0,0,0,.58) 100%),
 linear-gradient(180deg,rgba(0,0,0,.45),transparent 14%,transparent 84%,rgba(0,0,0,.62))}
+@keyframes vigPulse{from{opacity:.82}to{opacity:1}}
 .sys-name{position:absolute;z-index:9;top:20px;left:var(--pad);pointer-events:none;line-height:1.25}
-.sys-name b{display:block;font-family:'Orbitron',sans-serif;font-size:.92rem;font-weight:800;letter-spacing:.3em;color:#fff;
+.sys-name b{display:block;font-family:'Orbitron',sans-serif;font-size:.98rem;font-weight:800;letter-spacing:.34em;color:#fff;
 text-shadow:0 0 22px rgba(168,85,247,.8),0 2px 14px #000}
 .sys-name span{display:block;font-family:'Orbitron',sans-serif;font-size:.54rem;font-weight:600;letter-spacing:.3em;color:rgba(216,203,242,.78);margin-top:5px;text-shadow:0 2px 10px #000}
 
@@ -173,27 +175,32 @@ opacity:0;transform:translate(-50%,-50%) rotate(-24deg);transition:opacity .35s 
 @keyframes reticleSpin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes reticleSpinR{from{transform:translate(-50%,-50%) rotate(-24deg)}to{transform:translate(-50%,-50%) rotate(-384deg)}}
 .planet:focus{outline:none}
-.p-label{position:absolute;left:50%;top:calc(var(--d,80px) + 10px);transform:translateX(-50%);white-space:nowrap;
+.p-label{position:absolute;left:50%;top:calc(var(--d,80px) + 12px);transform:translateX(-50%);white-space:nowrap;
 font-family:'Orbitron',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:.26em;text-indent:.26em;
-color:rgba(237,230,250,.82);text-shadow:0 2px 12px #000,0 0 16px rgba(0,0,0,.9);transition:color .3s;pointer-events:none}
+color:rgba(237,230,250,.88);text-shadow:0 2px 12px #000;transition:all .3s;pointer-events:none;
+padding:5px 11px 5px 9px;border-radius:999px;background:rgba(4,2,14,.42);
+border:1px solid color-mix(in srgb,var(--pc) 26%,transparent);backdrop-filter:blur(6px)}
+.planet.active .p-label{background:rgba(4,2,14,.72);border-color:color-mix(in srgb,var(--pc) 75%,transparent);
+box-shadow:0 0 20px color-mix(in srgb,var(--pc) 40%,transparent)}
 .p-label b{color:var(--pc);font-weight:800;margin-right:7px}
 .planet.active .p-label,.planet:hover .p-label{color:#fff;text-shadow:0 0 18px var(--pc),0 2px 12px #000}
 /* About is just a circle and the logo — no label, no reticle rings */
 .planet.center::before,.planet.center::after{display:none}
 /* Mohamed's own logo icon, centred inside the About circle */
 .planet.center .p-logo{position:absolute;left:50%;top:calc(var(--d,80px)/2);
-width:calc(var(--d,80px)*.78);max-width:none;transform:translate(-50%,-50%);
-pointer-events:none;opacity:.97;
-filter:drop-shadow(0 0 18px rgba(168,85,247,.55))}
+width:calc(var(--d,80px)*.74);max-width:none;transform:translate(-50%,-50%);
+pointer-events:none;opacity:1;
+filter:drop-shadow(0 6px 22px rgba(0,0,0,.65)) drop-shadow(0 0 20px rgba(192,132,252,.55))}
 
 /* the space HUD menu */
 .hud{position:absolute;z-index:10;left:0;top:0;width:min(302px,86vw);will-change:transform;
-background:linear-gradient(160deg,rgba(16,8,34,.82),rgba(4,2,14,.78));
-border:1px solid color-mix(in srgb,var(--cat) 62%,transparent);
+background:linear-gradient(160deg,rgba(24,12,48,.86),rgba(4,2,14,.80) 58%,color-mix(in srgb,var(--cat) 14%,rgba(4,2,14,.82)));
+border:1px solid color-mix(in srgb,var(--cat) 62%,transparent);border-radius:4px 22px 4px 22px;overflow:hidden;
 backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
 box-shadow:0 26px 70px rgba(0,0,0,.66),0 0 44px color-mix(in srgb,var(--cat) 30%,transparent),inset 0 0 34px color-mix(in srgb,var(--cat) 10%,transparent);
 padding:18px 20px 16px;color:var(--ink)}
-.hud::before,.hud::after{content:'';position:absolute;width:16px;height:16px;pointer-events:none;
+.hud .h-body{position:relative;z-index:1}
+.hud::before,.hud::after{content:'';position:absolute;width:18px;height:18px;pointer-events:none;z-index:2;
 border-color:var(--cat);border-style:solid;transition:border-color .5s}
 .hud::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
 .hud::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
@@ -211,8 +218,8 @@ letter-spacing:.14em;line-height:1.6;color:color-mix(in srgb,var(--cat) 55%,#fff
 .hud .spec-rows div{padding:4px 0;font-size:.82rem}
 .hud.swap .h-body{animation:hudIn .45s var(--ease) both}
 @keyframes hudIn{from{opacity:0;transform:translateY(9px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
-.h-enter{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:46px;
-background:var(--cat);color:#04020c;border:none;cursor:pointer;
+.h-enter{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border-radius:3px 14px 3px 14px;
+background:linear-gradient(100deg,color-mix(in srgb,var(--cat) 82%,#fff 18%),var(--cat) 45%,color-mix(in srgb,var(--cat) 78%,#000 22%));color:#04020c;border:none;cursor:pointer;
 font-family:'Orbitron',sans-serif;font-size:.68rem;font-weight:800;letter-spacing:.3em;text-indent:.3em;
 box-shadow:0 0 26px color-mix(in srgb,var(--cat) 55%,transparent);transition:background .2s,color .2s,box-shadow .2s}
 .h-enter:hover{background:#fff;box-shadow:0 0 34px color-mix(in srgb,var(--cat) 75%,transparent)}
@@ -910,33 +917,95 @@ ctx.restore();
 }
 /* About: a clean flat circle with a glowing rim — no surface, no
    shading, no terminator. The logo icon (DOM) sits centred inside. */
-function drawCenterDisc(ctx,p,x,y,r,active){
-var base=hexRGB(p.c);
-/* soft halo outside the rim */
-var glow=ctx.createRadialGradient(x,y,r*.94,x,y,r*1.48);
-glow.addColorStop(0,rgba(base,active?.36:.20));
+function drawCenterDisc(ctx,p,x,y,r,active,time){
+var base=hexRGB(p.c),hi=mixRGB(base,[255,255,255],.62);
+var t=reduced?0:(time||0),pulse=reduced?0:Math.sin(t*1.35)*.5+.5;
+/* wide soft halo, breathing */
+var glow=ctx.createRadialGradient(x,y,r*.82,x,y,r*(1.72+pulse*.14));
+glow.addColorStop(0,rgba(base,active?.40:.24));
+glow.addColorStop(.55,rgba(base,active?.14:.08));
 glow.addColorStop(1,rgba(base,0));
-ctx.fillStyle=glow;ctx.fillRect(x-r*1.5,y-r*1.5,r*3,r*3);
-/* flat disc */
+ctx.fillStyle=glow;ctx.fillRect(x-r*1.9,y-r*1.9,r*3.8,r*3.8);
+/* drop shadow grounding the disc */
+ctx.save();
+ctx.shadowColor='rgba(0,0,0,.78)';ctx.shadowBlur=r*.42;ctx.shadowOffsetY=r*.16;
 ctx.beginPath();ctx.arc(x,y,r,0,6.283);
-ctx.fillStyle='rgba(6,2,16,.94)';ctx.fill();
-/* glowing rim: soft outer stroke under a crisp bright core */
+ctx.fillStyle='#070213';ctx.fill();
+ctx.restore();
+/* layered glass: deep violet body, lit from upper-left */
+var body=ctx.createRadialGradient(x-r*.42,y-r*.48,r*.08,x,y,r*1.14);
+body.addColorStop(0,'rgba(88,44,150,.96)');
+body.addColorStop(.38,'rgba(38,16,76,.97)');
+body.addColorStop(.78,'rgba(12,5,30,.98)');
+body.addColorStop(1,'rgba(4,1,12,.99)');
+ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fillStyle=body;ctx.fill();
+/* faint nebula wash inside the glass */
+var wash=ctx.createRadialGradient(x+r*.34,y+r*.42,0,x+r*.34,y+r*.42,r*.92);
+wash.addColorStop(0,rgba(base,.30));wash.addColorStop(1,rgba(base,0));
+ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.clip();
+ctx.fillStyle=wash;ctx.fillRect(x-r,y-r,r*2,r*2);
+/* glass sheen sweeping slowly */
+var sheen=ctx.createLinearGradient(x-r+Math.sin(t*.22)*r*.5,y-r,x+r*.4,y+r*.55);
+sheen.addColorStop(0,'rgba(255,255,255,0)');
+sheen.addColorStop(.46,'rgba(255,255,255,.13)');
+sheen.addColorStop(.58,'rgba(255,255,255,.03)');
+sheen.addColorStop(1,'rgba(255,255,255,0)');
+ctx.fillStyle=sheen;ctx.fillRect(x-r,y-r,r*2,r*2);
+/* specular highlight */
+var spec=ctx.createRadialGradient(x-r*.44,y-r*.52,0,x-r*.44,y-r*.52,r*.58);
+spec.addColorStop(0,'rgba(255,255,255,.34)');spec.addColorStop(1,'rgba(255,255,255,0)');
+ctx.fillStyle=spec;ctx.fillRect(x-r,y-r,r*2,r*2);
+ctx.restore();
+/* inner hairline ring */
+ctx.beginPath();ctx.arc(x,y,r*.885,0,6.283);
+ctx.strokeStyle=rgba(hi,active?.42:.28);ctx.lineWidth=1;ctx.stroke();
+ctx.beginPath();ctx.arc(x,y,r*.845,0,6.283);
+ctx.strokeStyle=rgba(base,active?.30:.18);ctx.lineWidth=1;ctx.stroke();
+/* main rim: soft outer glow under a crisp bright core */
 ctx.beginPath();ctx.arc(x,y,r,0,6.283);
-ctx.strokeStyle=rgba(base,active?.42:.26);
-ctx.lineWidth=active?8:5.5;ctx.stroke();
+ctx.strokeStyle=rgba(base,active?.50:.32);ctx.lineWidth=active?9:6;ctx.stroke();
+var rim=ctx.createLinearGradient(x-r,y-r,x+r,y+r);
+rim.addColorStop(0,rgba([255,255,255],.98));
+rim.addColorStop(.38,rgba(hi,.95));
+rim.addColorStop(.72,rgba(base,.92));
+rim.addColorStop(1,rgba(mixRGB(base,[255,255,255],.35),.85));
 ctx.beginPath();ctx.arc(x,y,r,0,6.283);
-ctx.strokeStyle=rgba(mixRGB(base,[255,255,255],.55),active?1:.88);
-ctx.lineWidth=active?2.4:1.8;ctx.stroke();
+ctx.strokeStyle=rim;ctx.lineWidth=active?2.6:2;ctx.stroke();
+/* rotating tick ring just outside the rim */
+ctx.save();ctx.translate(x,y);ctx.rotate(t*.07);
+for(var i=0;i<72;i++){
+var a=i/72*6.283,long=i%6===0;
+var r1=r*(long?1.075:1.055),r2=r*(long?1.145:1.10);
+ctx.strokeStyle=rgba(hi,long?(active?.85:.6):(active?.42:.28));
+ctx.lineWidth=long?1.8:1;
+ctx.beginPath();
+ctx.moveTo(Math.cos(a)*r1,Math.sin(a)*r1);
+ctx.lineTo(Math.cos(a)*r2,Math.sin(a)*r2);ctx.stroke();}
+ctx.restore();
+/* dashed orbit ring counter-rotating, with two travelling nodes */
+ctx.save();ctx.translate(x,y);ctx.rotate(-t*.045);
+ctx.strokeStyle=rgba(base,active?.55:.36);ctx.lineWidth=1.1;
+ctx.setLineDash([r*.11,r*.075]);
+ctx.beginPath();ctx.arc(0,0,r*1.225,0,6.283);ctx.stroke();
+ctx.setLineDash([]);
+for(var n=0;n<2;n++){
+var na=n*Math.PI+.7,nx=Math.cos(na)*r*1.225,ny=Math.sin(na)*r*1.225;
+var ng=ctx.createRadialGradient(nx,ny,0,nx,ny,r*.11);
+ng.addColorStop(0,'rgba(255,255,255,.95)');
+ng.addColorStop(.35,rgba(hi,.85));ng.addColorStop(1,rgba(base,0));
+ctx.fillStyle=ng;ctx.beginPath();ctx.arc(nx,ny,r*.11,0,6.283);ctx.fill();
+ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(nx,ny,Math.max(1.6,r*.022),0,6.283);ctx.fill();}
+ctx.restore();
 }
 function drawPlanetBody(ctx,p,x,y,r,time,active){
 var base=hexRGB(p.c),f=FEATURES[p.id];
 var hi=mixRGB(base,[255,255,255],.55),deep=mixRGB(base,[4,2,12],.72);
 /* atmosphere glow */
-var ag=ctx.createRadialGradient(x,y,r*.7,x,y,r*1.72);
-ag.addColorStop(0,rgba(base,active?.42:.26));
-ag.addColorStop(.55,rgba(base,active?.15:.09));
+var ag=ctx.createRadialGradient(x,y,r*.62,x,y,r*1.92);
+ag.addColorStop(0,rgba(base,active?.52:.32));
+ag.addColorStop(.5,rgba(base,active?.20:.12));
 ag.addColorStop(1,rgba(base,0));
-ctx.fillStyle=ag;ctx.fillRect(x-r*1.75,y-r*1.75,r*3.5,r*3.5);
+ctx.fillStyle=ag;ctx.fillRect(x-r*1.95,y-r*1.95,r*3.9,r*3.9);
 if(p.type==='ringed')drawRing(ctx,x,y,r,base,false);
 /* light falls from the centre circle */
 var lx=sysGeom.cx-x,ly=sysGeom.cy-y,ll=Math.hypot(lx,ly);
@@ -1077,6 +1146,10 @@ ctx.beginPath();ctx.arc(x,y,r+1.5,la0-1.85,la0+1.85);ctx.stroke();
 ctx.strokeStyle=rgba(hi,active?.95:.7);ctx.lineWidth=active?2:1.4;
 var la=Math.atan2(ly,lx);
 ctx.beginPath();ctx.arc(x,y,r-.7,la-1.85,la+1.85);ctx.stroke();
+/* fresnel atmosphere edge all around */
+ctx.save();
+ctx.strokeStyle=rgba(hi,active?.34:.20);ctx.lineWidth=Math.max(2,r*.055);
+ctx.beginPath();ctx.arc(x,y,r-Math.max(1,r*.028),0,6.283);ctx.stroke();
 ctx.restore();
 if(p.type==='ringed')drawRing(ctx,x,y,r,base,true);
 }
@@ -1084,11 +1157,11 @@ if(p.type==='ringed')drawRing(ctx,x,y,r,base,true);
 var sysTime=0,sysLoopToken=0;
 var ASTEROIDS=[];
 (function(){var rnd=seeded(31);
-for(var i=0;i<15;i++){
+for(var i=0;i<24;i++){
 var x=rnd(),y=rnd(),pts=[],n=7+Math.floor(rnd()*3);
 for(var j=0;j<n;j++)pts.push(.45+rnd()*.78);
-ASTEROIDS.push({x:x,y:y,r:5+rnd()*17,rot:rnd()*6.283,vr:(rnd()-.5)*.14,
-vx:(rnd()-.5)*.0028,vy:(rnd()-.5)*.0018,pts:pts,depth:.3+rnd()*.7,shade:rnd()});
+ASTEROIDS.push({x:x,y:y,r:5+rnd()*17,rot:rnd()*6.283,vr:(rnd()-.5)*.34,
+vx:(rnd()-.5)*.0095-.0018,vy:(rnd()-.5)*.0052+.0009,pts:pts,depth:.3+rnd()*.7,shade:rnd()});
 }})();
 function initScan(){
 var myToken=++sysLoopToken;
@@ -1114,8 +1187,8 @@ enterPlanet(i);
 });
 stage.addEventListener('mousemove',function(e){
 lastPointerType='mouse';
-mouseParT.x=(e.clientX/window.innerWidth-.5)*-14;
-mouseParT.y=(e.clientY/window.innerHeight-.5)*-9;
+mouseParT.x=(e.clientX/window.innerWidth-.5)*-26;
+mouseParT.y=(e.clientY/window.innerHeight-.5)*-16;
 });
 var ty=null,tx=null;
 stage.addEventListener('touchstart',function(e){
@@ -1128,7 +1201,7 @@ if(Math.abs(dy)>46&&Math.abs(dy)>Math.abs(dx)){suppressClickUntil=Date.now()+450
 else if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)){suppressClickUntil=Date.now()+450;scanStep(dx>0?1:-1)}
 ty=tx=null},{passive:true});
 var cv=document.getElementById('space'),ctx=cv.getContext('2d');
-var stars=[],bgCanvas=null;
+var stars=[],bgCanvas=null,nebs=[],dust=[];
 function sizeCanvas(){
 var dpr=Math.min(1.3,window.devicePixelRatio||1),g=sysGeom;
 cv.width=g.W*dpr;cv.height=g.H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -1138,20 +1211,25 @@ var bc=bgCanvas.getContext('2d');bc.setTransform(dpr,0,0,dpr,0,0);
 var bgrad=bc.createRadialGradient(g.cx,g.cy,0,g.cx,g.cy,Math.max(g.W,g.H)*.78);
 bgrad.addColorStop(0,'#0B0518');bgrad.addColorStop(.55,'#050210');bgrad.addColorStop(1,'#010006');
 bc.fillStyle=bgrad;bc.fillRect(0,0,g.W,g.H);
-var nebs=[
-[g.W*.16,g.H*.14,g.unit*5.2,[124,58,237],.15],
-[g.W*.86,g.H*.20,g.unit*4.4,[34,211,238],.09],
-[g.W*.82,g.H*.86,g.unit*5.0,[219,39,119],.09],
-[g.W*.12,g.H*.88,g.unit*4.2,[59,130,246],.10]];
-for(var ni=0;ni<nebs.length;ni++){var nb=nebs[ni];
-var ng=bc.createRadialGradient(nb[0],nb[1],0,nb[0],nb[1],nb[2]);
-ng.addColorStop(0,rgba(nb[3],nb[4]));ng.addColorStop(1,rgba(nb[3],0));
-bc.fillStyle=ng;bc.fillRect(nb[0]-nb[2],nb[1]-nb[2],nb[2]*2,nb[2]*2);}
-var count=Math.min(230,Math.round(g.W*g.H/7600)),rnd=seeded(97);
+/* nebulae are drawn live each frame so the background flows */
+nebs=[
+{x:.14,y:.12,rad:6.4,c:[124,58,237],a:.24,ph:0,sp:.055,amp:.075},
+{x:.88,y:.18,rad:5.4,c:[34,211,238],a:.15,ph:1.7,sp:.042,amp:.06},
+{x:.84,y:.88,rad:6.1,c:[219,39,119],a:.15,ph:3.4,sp:.048,amp:.07},
+{x:.10,y:.90,rad:5.2,c:[59,130,246],a:.17,ph:5.1,sp:.06,amp:.065},
+{x:.52,y:.04,rad:4.6,c:[168,85,247],a:.13,ph:2.6,sp:.038,amp:.09},
+{x:.46,y:.98,rad:5.0,c:[45,212,191],a:.09,ph:4.2,sp:.05,amp:.08}];
+var count=Math.min(340,Math.round(g.W*g.H/5200)),rnd=seeded(97);
 stars=[];
-for(var i=0;i<count;i++)stars.push({
-x:rnd(),y:rnd(),r:rnd()*1.5+.4,a:rnd()*.65+.15,
-ph:rnd()*6.283,cross:rnd()<.09,depth:.2+rnd()*1.05});
+for(var i=0;i<count;i++){var dep=.2+rnd()*1.15;stars.push({
+x:rnd(),y:rnd(),r:rnd()*1.6+.4,a:rnd()*.7+.18,
+ph:rnd()*6.283,cross:rnd()<.10,depth:dep,
+vx:-(.0016+dep*.0042),vy:(.0007+dep*.0016),
+warm:rnd()});}
+dust=[];
+for(var di=0;di<70;di++)dust.push({x:rnd(),y:rnd(),r:.8+rnd()*2.6,
+a:.05+rnd()*.16,ph:rnd()*6.283,depth:.3+rnd()*.9,
+vx:-(.004+rnd()*.009),vy:.0015+rnd()*.004});
 }
 stage._sizeCanvas=sizeCanvas;
 sizeCanvas();
@@ -1190,6 +1268,26 @@ function drawSpace(dt){
 var g=sysGeom;
 ctx.clearRect(0,0,g.W,g.H);
 if(bgCanvas)ctx.drawImage(bgCanvas,0,0,g.W,g.H);
+/* flowing nebula clouds drifting across the deep */
+for(var ni=0;ni<nebs.length;ni++){var nb=nebs[ni];
+var nx=(nb.x+Math.sin(sysTime*nb.sp+nb.ph)*nb.amp)*g.W+mousePar.x*nb.rad*.16;
+var ny=(nb.y+Math.cos(sysTime*nb.sp*.82+nb.ph)*nb.amp*.72)*g.H+mousePar.y*nb.rad*.16;
+var nr=g.unit*nb.rad*(1+Math.sin(sysTime*.16+nb.ph)*.07);
+var ng=ctx.createRadialGradient(nx,ny,0,nx,ny,nr);
+ng.addColorStop(0,rgba(nb.c,nb.a));
+ng.addColorStop(.55,rgba(nb.c,nb.a*.42));
+ng.addColorStop(1,rgba(nb.c,0));
+ctx.fillStyle=ng;ctx.fillRect(nx-nr,ny-nr,nr*2,nr*2);}
+/* slow milky-way band sweeping behind the system */
+ctx.save();ctx.translate(g.cx+mousePar.x*.35,g.cy+mousePar.y*.35);
+ctx.rotate(-.52+Math.sin(sysTime*.018)*.035);
+var mw=ctx.createLinearGradient(0,-g.unit*2.6,0,g.unit*2.6);
+mw.addColorStop(0,'rgba(205,180,255,0)');
+mw.addColorStop(.5,'rgba(205,180,255,.075)');
+mw.addColorStop(1,'rgba(205,180,255,0)');
+ctx.fillStyle=mw;
+ctx.fillRect(-g.W*.75,-g.unit*2.6,g.W*1.5,g.unit*5.2);
+ctx.restore();
 /* active planet tint breathing at the centre */
 var tint=ctx.createRadialGradient(g.cx,g.cy,0,g.cx,g.cy,g.unit*6.4);
 tint.addColorStop(0,rgba(sysRGB,.13));tint.addColorStop(1,rgba(sysRGB,0));
@@ -1197,12 +1295,26 @@ ctx.fillStyle=tint;
 ctx.fillRect(g.cx-g.unit*6.4,g.cy-g.unit*6.4,g.unit*12.8,g.unit*12.8);
 /* stars with camera parallax */
 for(var i=0;i<stars.length;i++){var d=stars[i];
-var tw=reduced?1:.72+.28*Math.sin(sysTime*1.7+d.ph);
+if(!reduced){d.x+=d.vx*dt;d.y+=d.vy*dt;
+if(d.x<-.01){d.x=1.01;d.y=Math.random()}
+if(d.y>1.01){d.y=-.01;d.x=Math.random()}}
+var tw=reduced?1:.62+.38*Math.sin(sysTime*1.9+d.ph);
 var sx=d.x*g.W+cam.x*d.depth*.55+mousePar.x*d.depth;
 var sy=d.y*g.H+cam.y*d.depth*.55+mousePar.y*d.depth;
-ctx.fillStyle=rgba(mixRGB(sysRGB,[255,255,255],.6),d.a*tw);
-if(d.cross){ctx.fillRect(sx-4,sy-.5,8,1);ctx.fillRect(sx-.5,sy-4,1,8)}
+ctx.fillStyle=rgba(d.warm>.82?[255,226,190]:mixRGB(sysRGB,[255,255,255],.62),d.a*tw);
+if(d.cross){var cs=4+2.4*tw;ctx.fillRect(sx-cs,sy-.5,cs*2,1);ctx.fillRect(sx-.5,sy-cs,1,cs*2)}
 else{ctx.beginPath();ctx.arc(sx,sy,d.r,0,6.283);ctx.fill()}}
+/* cosmic dust streaming past the camera */
+for(var dui=0;dui<dust.length;dui++){var du=dust[dui];
+if(!reduced){du.x+=du.vx*dt*du.depth;du.y+=du.vy*dt*du.depth;
+if(du.x<-.02){du.x=1.02;du.y=Math.random()}
+if(du.y>1.02){du.y=-.02;du.x=Math.random()}}
+var dux=du.x*g.W+mousePar.x*du.depth*1.6,duy=du.y*g.H+mousePar.y*du.depth*1.6;
+var dua=du.a*(reduced?1:.7+.3*Math.sin(sysTime*1.3+du.ph));
+var dug=ctx.createRadialGradient(dux,duy,0,dux,duy,du.r*3.2);
+dug.addColorStop(0,rgba(mixRGB(sysRGB,[255,255,255],.55),dua));
+dug.addColorStop(1,rgba(sysRGB,0));
+ctx.fillStyle=dug;ctx.fillRect(dux-du.r*3.2,duy-du.r*3.2,du.r*6.4,du.r*6.4);}
 /* orbit paths */
 var cp=Math.cos(ORBIT_PHI),sp=Math.sin(ORBIT_PHI);
 for(var oi=0;oi<PLANETS.length;oi++){
@@ -1211,9 +1323,13 @@ if(o.rx<1)continue; /* About sits in the centre — no orbit path */
 ctx.save();
 ctx.translate(g.cx+cam.x+mousePar.x,g.cy+cam.y+mousePar.y);
 ctx.rotate(ORBIT_PHI);ctx.scale(cam.z,cam.z);
-ctx.strokeStyle=rgba(hexRGB(PLANETS[oi].c),act?.42:.13);
-ctx.lineWidth=(act?1.3:.8)/cam.z;
-if(act)ctx.setLineDash([5/cam.z,7/cam.z]);
+if(act){ctx.strokeStyle=rgba(hexRGB(PLANETS[oi].c),.16);
+ctx.lineWidth=5/cam.z;
+ctx.beginPath();ctx.ellipse(0,0,o.rx,o.ry,0,0,6.283);ctx.stroke();}
+ctx.strokeStyle=rgba(hexRGB(PLANETS[oi].c),act?.55:.16);
+ctx.lineWidth=(act?1.4:.85)/cam.z;
+ctx.setLineDash(act?[6/cam.z,8/cam.z]:[2.5/cam.z,9/cam.z]);
+ctx.lineDashOffset=reduced?0:-sysTime*(act?26:9)/cam.z;
 ctx.beginPath();ctx.ellipse(0,0,o.rx,o.ry,0,0,6.283);ctx.stroke();
 ctx.restore();
 }
@@ -1223,7 +1339,7 @@ for(var ai=0;ai<ASTEROIDS.length;ai++)drawAsteroid(ASTEROIDS[ai],dt);
 var order=PLANETS.map(function(p,i){return i}).sort(function(a,b){
 return planetPos[a].y-planetPos[b].y});
 for(var k=0;k<order.length;k++){var idx=order[k],pp=planetPos[idx];
-if(PLANETS[idx].center)drawCenterDisc(ctx,PLANETS[idx],pp.x,pp.y,pp.r,idx===activeIdx);
+if(PLANETS[idx].center)drawCenterDisc(ctx,PLANETS[idx],pp.x,pp.y,pp.r,idx===activeIdx,sysTime);
 else drawPlanetBody(ctx,PLANETS[idx],pp.x,pp.y,pp.r,sysTime,idx===activeIdx);}
 /* leader line from the active planet to its HUD */
 if(!g.mobile){
@@ -1234,7 +1350,7 @@ var dx=hx-ap.x,dy=hy-ap.y,dl=Math.max(1,Math.hypot(dx,dy));
 var ex=ap.x+dx/dl*(ap.r+16),ey=ap.y+dy/dl*(ap.r+16);
 ctx.save();
 ctx.strokeStyle=rgba(sysRGB,.65);ctx.lineWidth=1;
-ctx.setLineDash([4,5]);
+ctx.setLineDash([4,5]);ctx.lineDashOffset=reduced?0:-sysTime*30;
 ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(hx,hy);ctx.stroke();
 ctx.setLineDash([]);
 ctx.fillStyle=rgba(mixRGB(sysRGB,[255,255,255],.5),.95);
@@ -1243,7 +1359,7 @@ ctx.restore();
 }
 /* an occasional shooting star */
 if(!reduced){
-var cycle=Math.floor(sysTime/9),phase=sysTime-cycle*9;
+var cycle=Math.floor(sysTime/5.2),phase=sysTime-cycle*5.2;
 if(phase<1.1){
 var seed=(cycle*2654435761)%1000/1000;
 var sx0=g.W*(.15+seed*.6),sy0=g.H*(.05+seed*.18);
@@ -1256,6 +1372,9 @@ sgr.addColorStop(.3,rgba(mixRGB(sysRGB,[255,255,255],.5),.5*fade));
 sgr.addColorStop(1,rgba(sysRGB,0));
 ctx.strokeStyle=sgr;ctx.lineWidth=2;ctx.lineCap='round';
 ctx.beginPath();ctx.moveTo(hx2,hy2);ctx.lineTo(hx2-len*.83,hy2-len*.45);ctx.stroke();
+var hg=ctx.createRadialGradient(hx2,hy2,0,hx2,hy2,9);
+hg.addColorStop(0,rgba([255,255,255],.9*fade));hg.addColorStop(1,rgba(sysRGB,0));
+ctx.fillStyle=hg;ctx.fillRect(hx2-9,hy2-9,18,18);
 }}
 }
 var hud=document.getElementById('hud'),hudSize={w:302,h:280};
@@ -1298,8 +1417,10 @@ var dt=Math.min(.05,((now||performance.now())-prev)/1000);prev=now||performance.
 if(!reduced)sysTime+=dt;
 var cf=1-Math.exp(-dt*2.6);
 cam.x+=(camT.x-cam.x)*cf;cam.y+=(camT.y-cam.y)*cf;cam.z+=(camT.z-cam.z)*cf;
-mousePar.x+=(mouseParT.x-mousePar.x)*.05;
-mousePar.y+=(mouseParT.y-mousePar.y)*.05;
+var driftX=reduced?0:Math.sin(sysTime*.13)*11+Math.sin(sysTime*.047)*7;
+var driftY=reduced?0:Math.cos(sysTime*.105)*7+Math.sin(sysTime*.061)*4;
+mousePar.x+=((mouseParT.x+driftX)-mousePar.x)*.045;
+mousePar.y+=((mouseParT.y+driftY)-mousePar.y)*.045;
 sysRGB=mixRGB(sysRGB,sysTargetRGB,1-Math.exp(-dt*3.4));
 layoutDOM(dt);
 drawSpace(dt);
