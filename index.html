@@ -167,11 +167,8 @@ cursor:grab;touch-action:none}
 width:min(780px,94vw);
 transform:translate(calc(-50% + var(--px)*-.3px),-50%);
 text-align:center;cursor:pointer}
-.orb-center::before{content:'';position:absolute;left:50%;top:-14px;width:7px;height:7px;border-radius:50%;
-transform:translateX(-50%);background:var(--cat);box-shadow:0 0 14px 3px var(--cat);
-transition:background 1.05s ease,box-shadow 1.05s ease}
-.orb-center::after{content:'';position:absolute;left:50%;bottom:-4px;width:min(220px,44vw);height:1px;transform:translateX(-50%);
-background:linear-gradient(90deg,transparent,var(--cat),transparent);opacity:.75;transition:background 1.05s ease}
+.orb-center::after{content:'';position:absolute;left:50%;bottom:-6px;width:min(150px,36vw);height:1px;transform:translateX(-50%);
+background:linear-gradient(90deg,transparent,var(--cat),transparent);opacity:.6;transition:background 1.05s ease}
 .orb-sentence{font-family:'Orbitron',sans-serif;font-weight:700;text-transform:uppercase;
 font-size:clamp(1.3rem,4.4vmin,2.35rem);line-height:1.4;letter-spacing:.06em;color:#fff;text-wrap:balance;
 text-shadow:0 2px 26px rgba(0,0,0,.95),0 0 38px color-mix(in srgb,var(--cat) 65%,transparent)}
@@ -230,7 +227,7 @@ html[dir=rtl] .orb-sentence{font-size:1.45rem}
 }
 
 /* ---------- inner pages : same universe, category light ---------- */
-.page{padding:126px 0 96px;position:relative}
+.page{padding:64px 0 72px;position:relative}
 .page::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1100px,120vw);height:560px;pointer-events:none;
 background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--page) 22%,transparent),transparent 68%)}
 .page .wrap{position:relative}
@@ -548,7 +545,7 @@ box-shadow:0 40px 110px rgba(0,0,0,.75),0 0 60px color-mix(in srgb,var(--page) 2
 .stat-spec{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:680px){
-.page{padding:104px 0 76px}
+.page{padding:52px 0 64px}
 .page-head{margin-bottom:42px}
 .arch-row{margin-bottom:60px}
 .spread{margin-bottom:52px}
@@ -564,21 +561,9 @@ box-shadow:0 40px 110px rgba(0,0,0,.75),0 0 60px color-mix(in srgb,var(--page) 2
 <body>
 <div id="loader" aria-hidden="true">
 <canvas id="l-orb" width="560" height="560"></canvas>
-<div class="l-name">Mohamed Hassan</div>
 <div class="l-pct" id="l-pct">0%</div>
 </div>
 <div id="px" aria-hidden="true"></div>
-<header>
-<a class="brandmark" href="#/home" aria-label="Home"><span class="mk">MH</span><span class="bn"><b id="bn-name">Mohamed Hassan</b><span id="bn-role">Senior Graphic Designer — Riyadh</span></span></a>
-<nav class="main" id="nav"></nav>
-<a class="cv-btn" href="#" download="Mohamed-Hassan-CV.pdf" id="cv-top">CV ↓</a>
-<button class="burger" id="burger" aria-label="Menu" onclick="openMenu()"><span></span><span></span></button>
-</header>
-<div id="menu" role="dialog" aria-label="Menu">
-<div class="m-top"><span class="brandmark"><span class="mk">MH</span></span><button class="m-close" onclick="closeMenu()" aria-label="Close">✕</button></div>
-<nav id="menu-nav"></nav>
-<div class="m-foot" id="menu-foot"></div>
-</div>
 <main id="app"></main>
 <div id="foot"></div>
 <div id="cursor-chip"></div>
@@ -602,30 +587,29 @@ box-shadow:0 40px 110px rgba(0,0,0,.75),0 0 60px color-mix(in srgb,var(--page) 2
 <script src="assets-6.js"></script>
 <script src="assets-7.js"></script>
 <script src="assets-8.js"></script>
-<script>var c=document.getElementById('cv-top');if(c)c.href=A[0];</script>
 <script>
 
 var PROJECTS=[
-{id:'almuteb',name:'Almuteb Real Estate',sector:'Real Estate',city:'Riyadh',year:'2024',imgs:[A[1],A[2],A[3],A[4],A[5],A[6]],desc:'A complete visual identity for a Riyadh real-estate developer — a confident mark, signage system and brand applications built to stand tall in a competitive market.'},
-{id:'qmm',name:'Qmm',sector:'Real Estate Marketing',city:'Riyadh',year:'2025',imgs:[A[7],A[8],A[9],A[10],A[11]],desc:'Brand identity for a real-estate marketing company whose name means peaks — geometry inspired by summits, expressed across print and digital touchpoints.'},
-{id:'sima',name:'Sima',sector:'Luxury Abaya Design',city:'Mecca',year:'2025',imgs:[A[12],A[13],A[14],A[15]],desc:'An elegant identity for a luxury abaya label in Mecca — refined letterforms paired with a calm, premium palette.'},
-{id:'lovo',name:'Lovo Residence',sector:'Hotel',city:'Riyadh',year:'2024',imgs:[A[16],A[17],A[18],A[19],A[20]],desc:'Identity and guest-facing materials for a Riyadh hotel residence — warm, welcoming and unmistakably modern.'},
-{id:'rahi',name:'Rahi',sector:'Real Estate Marketing',city:'Riyadh',year:'2025',imgs:[A[21],A[22],A[23],A[24],A[25]],desc:'A fresh identity and campaign look for a real-estate marketing brand, designed to feel open, optimistic and instantly recognisable.'},
-{id:'malaz-fakher',name:'Malaz Fakher',sector:'Luxury Serviced Apartments',city:'Riyadh',year:'2024',imgs:[A[26],A[27],A[28],A[29]],desc:'Luxury serviced apartments deserved a luxury identity — deep tones, fine typography and applications from key cards to signage.'},
-{id:'lubainat',name:'Lubainat',sector:'Real Estate Development',city:'Riyadh',year:'2024',imgs:[A[30],A[31],A[32],A[33],A[34]],desc:'Visual identity for a real-estate developer, balancing heritage cues with a clean contemporary system.'},
-{id:'holiday-al-najah',name:'Holiday Al-Najah',sector:'Hotels',city:'Riyadh',year:'2024',imgs:[A[35],A[36],A[37],A[38],A[39]],desc:'Hospitality branding for a Riyadh hotel group — friendly, bright and consistent across every guest touchpoint.'},
-{id:'karak-cast',name:'Karak Cast',sector:'Café',city:'Abha',year:'2026',imgs:[A[40],A[41],A[42],A[43]],desc:'A playful café identity from Abha — bold character, warm colours and packaging that begs to be photographed.'},
-{id:'lykke',name:'Lykke Residence',sector:'Real Estate Development',city:'Madinah',year:'2025',imgs:[A[44],A[45],A[46]],desc:'Residential identity in Madinah built around calm geometry and a sense of home.'},
-{id:'crown-bites',name:'Crown Bites',sector:'Restaurant',city:'Madinah',year:'2025',imgs:[A[47],A[48],A[49],A[50]],desc:'Restaurant branding with appetite appeal — a crown motif, energetic colours and a full set of brand applications.'},
-{id:'ntribue',name:'Ntribue',sector:'AI Business Solutions',city:'Abu Dhabi, UAE',year:'2025',imgs:[A[51],A[52],A[53],A[54]],desc:'Identity for an AI-powered business solutions company in Abu Dhabi — precise, futuristic and trustworthy.'}
+{id:'almuteb',name:'Almuteb Real Estate',sector:'Real Estate',city:'Riyadh',year:'2024',imgs:[A[0],A[1],A[2],A[3],A[4],A[5]],desc:'A complete visual identity for a Riyadh real-estate developer — a confident mark, signage system and brand applications built to stand tall in a competitive market.'},
+{id:'qmm',name:'Qmm',sector:'Real Estate Marketing',city:'Riyadh',year:'2025',imgs:[A[6],A[7],A[8],A[9],A[10]],desc:'Brand identity for a real-estate marketing company whose name means peaks — geometry inspired by summits, expressed across print and digital touchpoints.'},
+{id:'sima',name:'Sima',sector:'Luxury Abaya Design',city:'Mecca',year:'2025',imgs:[A[11],A[12],A[13],A[14]],desc:'An elegant identity for a luxury abaya label in Mecca — refined letterforms paired with a calm, premium palette.'},
+{id:'lovo',name:'Lovo Residence',sector:'Hotel',city:'Riyadh',year:'2024',imgs:[A[15],A[16],A[17],A[18],A[19]],desc:'Identity and guest-facing materials for a Riyadh hotel residence — warm, welcoming and unmistakably modern.'},
+{id:'rahi',name:'Rahi',sector:'Real Estate Marketing',city:'Riyadh',year:'2025',imgs:[A[20],A[21],A[22],A[23],A[24]],desc:'A fresh identity and campaign look for a real-estate marketing brand, designed to feel open, optimistic and instantly recognisable.'},
+{id:'malaz-fakher',name:'Malaz Fakher',sector:'Luxury Serviced Apartments',city:'Riyadh',year:'2024',imgs:[A[25],A[26],A[27],A[28]],desc:'Luxury serviced apartments deserved a luxury identity — deep tones, fine typography and applications from key cards to signage.'},
+{id:'lubainat',name:'Lubainat',sector:'Real Estate Development',city:'Riyadh',year:'2024',imgs:[A[29],A[30],A[31],A[32],A[33]],desc:'Visual identity for a real-estate developer, balancing heritage cues with a clean contemporary system.'},
+{id:'holiday-al-najah',name:'Holiday Al-Najah',sector:'Hotels',city:'Riyadh',year:'2024',imgs:[A[34],A[35],A[36],A[37],A[38]],desc:'Hospitality branding for a Riyadh hotel group — friendly, bright and consistent across every guest touchpoint.'},
+{id:'karak-cast',name:'Karak Cast',sector:'Café',city:'Abha',year:'2026',imgs:[A[39],A[40],A[41],A[42]],desc:'A playful café identity from Abha — bold character, warm colours and packaging that begs to be photographed.'},
+{id:'lykke',name:'Lykke Residence',sector:'Real Estate Development',city:'Madinah',year:'2025',imgs:[A[43],A[44],A[45]],desc:'Residential identity in Madinah built around calm geometry and a sense of home.'},
+{id:'crown-bites',name:'Crown Bites',sector:'Restaurant',city:'Madinah',year:'2025',imgs:[A[46],A[47],A[48],A[49]],desc:'Restaurant branding with appetite appeal — a crown motif, energetic colours and a full set of brand applications.'},
+{id:'ntribue',name:'Ntribue',sector:'AI Business Solutions',city:'Abu Dhabi, UAE',year:'2025',imgs:[A[50],A[51],A[52],A[53]],desc:'Identity for an AI-powered business solutions company in Abu Dhabi — precise, futuristic and trustworthy.'}
 ];
-var POSTERS=[[A[55],'The Last Echo','Sci-Fi / Thriller'],[A[56],'Guardian of Legends','Fantasy / Adventure'],[A[57],'The Silent Melody','Horror'],[A[58],'My Next Job: Ghost','Comedy'],[A[59],'Shifting Sands','Drama / Historical'],[A[60],'The Red Cargo','Action'],[A[61],'City of Mirrors','Mystery'],[A[62],'Cairo Timing','Romance']];
-var SOCIAL_IMGS=[A[63],A[64],A[65],A[66],A[67],A[68],A[69],A[70],A[71],A[72],A[73],A[74],A[75],A[76],A[77],A[78],A[79],A[80],A[81],A[82],A[83],A[84],A[85],A[86],A[87],A[88],A[89],A[90],A[91],A[92]];
-var LAYOUT_IMGS=[A[93],A[94],A[95],A[96],A[97],A[98],A[99],A[100],A[101],A[102],A[103],A[104],A[105],A[106]];
-var LOGO_IMGS=[A[107],A[108],A[109],A[110],A[111],A[112],A[113],A[114],A[115],A[116],A[117],A[118],A[119],A[120],A[121],A[122],A[123],A[124],A[125],A[126],A[127],A[128],A[129],A[130],A[131],A[132],A[133],A[134],A[135],A[136],A[137],A[138],A[139],A[140],A[141],A[142],A[143],A[144],A[145],A[146],A[147],A[148],A[149],A[150],A[151],A[152],A[153],A[154],A[155],A[156],A[157]];
-var PORTRAIT=A[158];
+var POSTERS=[[A[54],'The Last Echo','Sci-Fi / Thriller'],[A[55],'Guardian of Legends','Fantasy / Adventure'],[A[56],'The Silent Melody','Horror'],[A[57],'My Next Job: Ghost','Comedy'],[A[58],'Shifting Sands','Drama / Historical'],[A[59],'The Red Cargo','Action'],[A[60],'City of Mirrors','Mystery'],[A[61],'Cairo Timing','Romance']];
+var SOCIAL_IMGS=[A[62],A[63],A[64],A[65],A[66],A[67],A[68],A[69],A[70],A[71],A[72],A[73],A[74],A[75],A[76],A[77],A[78],A[79],A[80],A[81],A[82],A[83],A[84],A[85],A[86],A[87],A[88],A[89],A[90],A[91]];
+var LAYOUT_IMGS=[A[92],A[93],A[94],A[95],A[96],A[97],A[98],A[99],A[100],A[101],A[102],A[103],A[104],A[105]];
+var LOGO_IMGS=[A[106],A[107],A[108],A[109],A[110],A[111],A[112],A[113],A[114],A[115],A[116],A[117],A[118],A[119],A[120],A[121],A[122],A[123],A[124],A[125],A[126],A[127],A[128],A[129],A[130],A[131],A[132],A[133],A[134],A[135],A[136],A[137],A[138],A[139],A[140],A[141],A[142],A[143],A[144],A[145],A[146],A[147],A[148],A[149],A[150],A[151],A[152],A[153],A[154],A[155],A[156]];
+var PORTRAIT=A[157];
 var POSTER_IMGS=POSTERS.map(function(p){return p[0]});
-var CV=document.getElementById('cv-top').getAttribute('href');
+var CV=A[158];
 var lang='en'; /* English only */
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function pad(n){return (n<10?'0':'')+n}
@@ -676,7 +660,7 @@ layoutH:'Paper that <em>carries weight.</em>',layoutLede:'Fourteen profiles.',
 postersH:'Films that <em>never existed.</em>',postersLede:'Eight posters. No premieres.',
 quotes:['Weight, <em>in paper.</em>','A story, <em>bound.</em>','Turn. <em>Believe.</em>','Quiet pages. <em>Loud rooms.</em>'],
 spread:'SPREAD',profileFile:'COMPANY PROFILE',
-aboutH:'The hand <em>behind the glow.</em>',
+aboutH:'The maker, <em>briefly.</em>',
 aboutP1:'I am <b>Mohamed Hassan</b>, a Senior Graphic Designer based in Riyadh with six years of experience across branding, visual identity, social media and marketing materials.',
 aboutP2:'Detail-oriented, with strong expertise in Adobe Creative Suite, I create digital advertising, social content and branding materials that help businesses communicate effectively and grow their brand presence.',
 aboutP3:'My focus is quality, consistency and innovation — and I integrate AI-powered design tools into my workflow to enhance quality, streamline process and push concepts further. Currently Senior Graphic Designer at <b>Lavenir Almuteb Co.</b> in Riyadh, leading branding and campaigns across multiple industries.',
@@ -742,11 +726,10 @@ var ORB_CATS=[
 {c:'#60A5FA',hue:-52},  /* about    — blue    */
 {c:'#A3E635',hue:182}]; /* contact  — lime    */
 var ORB_SENT={
-en:['A hand. A universe.','A name, before it’s spoken.','One mark. A thousand echoes.',
-'Stories that stop thumbs.','Paper that carries weight.','Films that never existed.',
-'The hand behind the glow.','Say it. I’ll shape it.']
+en:['Before a name is spoken.','One sign, remembered.','A pause in the scroll.',
+'Weight you can hold.','Stories never filmed.','The maker, briefly.','Begin with a word.']
 };
-var ORB_UI={en:{explore:'EXPLORE',scroll:'SCROLL'}};
+var ORB_UI={en:{}};
 function hexRGB(h){var n=parseInt(h.slice(1),16);return [(n>>16)&255,(n>>8)&255,n&255]}
 function rgba(c,a){return 'rgba('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+','+a+')'}
 function mixRGB(c,d,t){return [c[0]+(d[0]-c[0])*t,c[1]+(d[1]-c[1])*t,c[2]+(d[2]-c[2])*t]}
@@ -757,28 +740,25 @@ return '<section id="scan"><div class="orb-stage" id="orb-stage">'
 +'<div class="orb-vignette"></div>'
 +'<canvas id="orb-sphere" aria-label="Rotating sphere — drag to spin, click to enter"></canvas>'
 +'<button class="orb-center" id="orb-center" onclick="orbPhrase()" aria-live="polite"><span class="orb-sentence" id="orb-sentence"></span></button>'
-+'<div class="orb-enter" id="orb-enter"></div>'
-+'<div class="orb-hud count"><b id="orb-cur">00</b> <span>/ 07</span></div>'
-+'<button class="orb-scroll mono" onclick="scanStep(1)"><span>'+ORB_UI[lang].scroll+'</span><span class="arr">↓</span></button>'
-+'<div class="orb-prog" id="orb-prog"></div>'
 +'</div></section>';
 }
 function setOrbGeom(){
 var stage=document.getElementById('orb-stage');if(!stage)return;
 var W=stage.clientWidth,H=stage.clientHeight;
-var od=Math.max(178,Math.min(272,Math.min(W,H)*.36));
-if(H<620)od=Math.min(od,H*.38);
-var ox=W/2,oy=H*(W<680?.315:.305);
+var od=Math.max(158,Math.min(214,Math.min(W,H)*.30));
+if(H<620)od=Math.min(od,H*.34);
+var ox=W/2,oy=H*(W<680?.30:.275);
 orbGeom={W:W,H:H,ox:ox,oy:oy,od:od};
 stage.style.setProperty('--ox',ox.toFixed(1)+'px');
 stage.style.setProperty('--oy',oy.toFixed(1)+'px');
 stage.style.setProperty('--od',od.toFixed(1)+'px');
+stage.style.setProperty('--phrase-y',Math.min(H-64,oy+od*2.18+30).toFixed(1)+'px');
 if(stage._sizeCanvas)stage._sizeCanvas();
 }
 function setScanState(n,instant,dir){
 scanState=n;
 var stage=document.getElementById('orb-stage');if(!stage)return;
-var cat=n>0?ORB_CATS[n-1]:{c:'#A855F7',hue:0};
+var cat=ORB_CATS[n-1];
 orbTargetRGB=hexRGB(cat.c);
 if(instant||reduced)orbRGB=orbTargetRGB.slice();
 stage.style.setProperty('--cat',cat.c);
@@ -787,31 +767,23 @@ if(!instant&&!reduced){
 orbVel=Math.max(-9,Math.min(9,orbVel+dir*6.2));
 orbPulse=1;
 }
-document.getElementById('orb-cur').textContent=pad(n);
-var prog=document.getElementById('orb-prog');if(prog)prog.style.width=(n/7*100)+'%';
 var center=document.getElementById('orb-center');
-document.getElementById('orb-sentence').textContent=ORB_SENT[lang][n];
-center.setAttribute('aria-label',n>0?t('enter')+' — '+t('nav')[NAV[n-1]]:ORB_UI[lang].explore);
+document.getElementById('orb-sentence').textContent=ORB_SENT[lang][n-1];
+center.setAttribute('aria-label',t('enter')+' — '+t('nav')[NAV[n-1]]);
 if(!instant&&!reduced){center.classList.remove('swap');void center.offsetWidth;center.classList.add('swap')}
-document.getElementById('orb-enter').innerHTML=n>0
-?'<a class="enter-btn" href="#/'+NAV[n-1]+'" data-cursor="'+t('cursorEnter')+'">'+t('enter')+' '+(lang==='ar'?'←':'→')+'</a>'
-:'<button class="enter-btn" onclick="scanStep(1)">'+ORB_UI[lang].explore+' ↓</button>';
 }
 var scanStepAt=0;
 function scanTo(n,instant){
-if(n>7)n=0;if(n<0)n=7;
+if(n>7)n=1;if(n<1)n=7;
 if(n===scanState)return;
 if(scanLock&&!instant)return;
-var dir=(n>scanState||(scanState===7&&n===0))?1:-1;
+var dir=(n>scanState||(scanState===7&&n===1))?1:-1;
 scanLock=true;scanStepAt=Date.now();
 setScanState(n,instant,dir);
 setTimeout(function(){scanLock=false},reduced||instant?80:950);
 }
 function scanStep(d){scanTo(scanState+d)}
-function orbPhrase(){
-if(scanState>0){location.hash='#/'+NAV[scanState-1];return}
-scanStep(1);
-}
+function orbPhrase(){location.hash='#/'+NAV[scanState-1]}
 /* surface points on a unit sphere (fibonacci), with land/ocean value */
 function orbPoints(){
 var N=window.innerWidth<680?1700:2400,pts=[],ga=Math.PI*(3-Math.sqrt(5));
@@ -825,189 +797,170 @@ pts.push({x:x,y:y,z:z,land:v>.12,v:v});
 return pts;
 }
 /* ---------- the hand, drawn in code ----------
-   Elegant open hand levitating the sphere: palm, four fingers and thumb
-   built from tapered bezier segments, dark silhouette shaded with the
-   category colour, rim light on every edge, palm lines, light pooling
-   in the palm and sparks rising to the sphere. It sways and breathes. */
+   Traced from the reference pose: one dark silhouette, palm cupped
+   upward, curled fingers clustered on the left, thumb opposing on
+   the right, forearm dissolving below. Only the lit edges carry rim
+   light; the palm plane catches the sphere's glow. */
 var HAND_SPARKS=[];
-for(var hs=0;hs<18;hs++)HAND_SPARKS.push({x:-.26+((hs*37)%61)/100,ph:(hs*.618)%1,sp:.10+((hs*13)%10)/90,s:.8+((hs*7)%10)/7});
+for(var hs=0;hs<14;hs++)HAND_SPARKS.push({x:-.55+((hs*37)%110)/100,ph:(hs*.618)%1,sp:.07+((hs*13)%10)/110,s:.7+((hs*7)%10)/8});
 function drawOrbHand(hc,g,time,parX){
-var u=g.od*.82;
+var R=g.od/2*1.24;
 hc.clearRect(0,0,g.W,g.H);
-var col=orbRGB,hi=mixRGB(col,[255,255,255],.55),dark=[5,2,14];
-var sway=reduced?0:Math.sin(time*.55)*.009;
-var breathe=reduced?0:Math.sin(time*.85)*u*.012;
+var col=orbRGB,hi=mixRGB(col,[255,255,255],.62);
+var dark=[3,1,10];
+var sway=reduced?0:Math.sin(time*.5)*.006;
+var breathe=reduced?0:Math.sin(time*.8)*R*.014;
 hc.save();
-hc.translate(g.ox+parX*.15,g.oy+g.od*.11+breathe);
-hc.rotate(sway);
-function X(x){return x*u} function Y(y){return y*u}
-/* soft light falling from the sphere into the palm */
-hc.save();hc.translate(0,Y(.92));hc.scale(1,1.55);
-var cone=hc.createRadialGradient(0,0,0,0,0,X(.42));
-cone.addColorStop(0,rgba(col,.20+orbPulse*.12));
-cone.addColorStop(.6,rgba(col,.07));
-cone.addColorStop(1,rgba(col,0));
-hc.fillStyle=cone;
-hc.beginPath();hc.arc(0,0,X(.42),0,6.283);hc.fill();
-hc.restore();
-hc.translate(X(-.05),0);hc.scale(1.15,1);
-/* forearm, fading away below the wrist */
-var armG=hc.createLinearGradient(0,Y(1.42),0,Y(1.80));
-armG.addColorStop(0,rgba(mixRGB(col,dark,.80),.96));
-armG.addColorStop(.45,rgba(mixRGB(col,dark,.92),.38));
-armG.addColorStop(1,rgba(dark,0));
-hc.fillStyle=armG;
+hc.translate(g.ox+parX*.14,g.oy+breathe);
+hc.rotate(sway-.09);
+function X(x){return x*R} function Y(y){return y*R}
+var halo=hc.createRadialGradient(0,Y(1.3),0,0,Y(1.3),X(2.2));
+halo.addColorStop(0,rgba(col,.18+orbPulse*.12));
+halo.addColorStop(.55,rgba(col,.06));
+halo.addColorStop(1,rgba(col,0));
+hc.fillStyle=halo;
+hc.beginPath();hc.arc(0,Y(1.3),X(2.2),0,6.283);hc.fill();
+
+/* traced outline, clockwise from the wrist */
+var OUT=[
+[-.42,4.05],[-.46,3.15],[-.66,2.74],[-.92,2.36],
+[-1.22,1.98],[-1.44,1.58],[-1.50,1.30],[-1.40,1.14],[-1.26,1.20],[-1.16,1.44],
+[-1.10,1.18],[-1.02,1.00],[-0.90,0.94],[-0.81,1.06],[-0.76,1.34],
+[-0.68,1.06],[-0.58,0.90],[-0.46,0.88],[-0.38,1.02],[-0.34,1.32],
+[-0.24,1.08],[-0.14,0.96],[-0.03,0.98],[0.03,1.14],[0.05,1.44],
+[0.22,1.70],[0.42,1.80],
+[0.62,1.66],[0.80,1.50],[0.93,1.44],[1.00,1.58],[0.94,1.90],
+[0.80,2.30],[0.64,2.70],[0.52,3.10],[0.50,4.05]
+];
+function outlinePath(){
+var n=OUT.length;
 hc.beginPath();
-hc.moveTo(X(-.165),Y(1.44));
-hc.bezierCurveTo(X(-.19),Y(1.70),X(-.185),Y(1.95),X(-.13),Y(2.16));
-hc.lineTo(X(.13),Y(2.16));
-hc.bezierCurveTo(X(.17),Y(1.92),X(.165),Y(1.68),X(.15),Y(1.44));
-hc.closePath();hc.fill();
-/* one connected silhouette: wrist, palm, four fingers, thumb */
-function handPath(){
-hc.beginPath();
-hc.moveTo(X(-.155),Y(1.62));
-/* left palm edge up to the pinky */
-hc.bezierCurveTo(X(-.225),Y(1.44),X(-.252),Y(1.24),X(-.242),Y(1.07));
-/* pinky */
-hc.bezierCurveTo(X(-.262),Y(.94),X(-.288),Y(.83),X(-.298),Y(.755));
-hc.quadraticCurveTo(X(-.302),Y(.705),X(-.262),Y(.70));
-hc.quadraticCurveTo(X(-.228),Y(.698),X(-.222),Y(.745));
-hc.bezierCurveTo(X(-.205),Y(.86),X(-.175),Y(.95),X(-.148),Y(1.005));
-/* ring finger */
-hc.bezierCurveTo(X(-.132),Y(.90),X(-.122),Y(.74),X(-.118),Y(.645));
-hc.quadraticCurveTo(X(-.116),Y(.595),X(-.078),Y(.592));
-hc.quadraticCurveTo(X(-.042),Y(.59),X(-.040),Y(.64));
-hc.bezierCurveTo(X(-.034),Y(.78),X(-.018),Y(.91),X(-.004),Y(.99));
-/* middle finger */
-hc.bezierCurveTo(X(.002),Y(.86),X(.004),Y(.68),X(.006),Y(.575));
-hc.quadraticCurveTo(X(.008),Y(.522),X(.048),Y(.520));
-hc.quadraticCurveTo(X(.088),Y(.518),X(.090),Y(.572));
-hc.bezierCurveTo(X(.094),Y(.72),X(.100),Y(.88),X(.108),Y(.99));
-/* index finger */
-hc.bezierCurveTo(X(.116),Y(.88),X(.122),Y(.74),X(.126),Y(.648));
-hc.quadraticCurveTo(X(.129),Y(.600),X(.166),Y(.598));
-hc.quadraticCurveTo(X(.202),Y(.596),X(.204),Y(.646));
-hc.bezierCurveTo(X(.208),Y(.79),X(.218),Y(.92),X(.230),Y(1.01));
-/* web down to the thumb, up its inner edge */
-hc.bezierCurveTo(X(.242),Y(1.07),X(.252),Y(1.115),X(.268),Y(1.13));
-hc.bezierCurveTo(X(.295),Y(1.03),X(.330),Y(.90),X(.362),Y(.795));
-hc.quadraticCurveTo(X(.380),Y(.735),X(.425),Y(.755));
-hc.quadraticCurveTo(X(.472),Y(.780),X(.452),Y(.845));
-/* thumb outer edge down into the thenar mound and wrist */
-hc.bezierCurveTo(X(.415),Y(.96),X(.345),Y(1.14),X(.272),Y(1.28));
-hc.bezierCurveTo(X(.228),Y(1.36),X(.198),Y(1.46),X(.168),Y(1.54));
-hc.bezierCurveTo(X(.150),Y(1.585),X(.125),Y(1.61),X(.085),Y(1.62));
-hc.lineTo(X(-.08),Y(1.63));
-hc.quadraticCurveTo(X(-.135),Y(1.63),X(-.155),Y(1.62));
+hc.moveTo(X(OUT[0][0]),Y(OUT[0][1]));
+for(var i=0;i<n;i++){
+var p0=OUT[(i-1+n)%n],p1=OUT[i],p2=OUT[(i+1)%n],p3=OUT[(i+2)%n];
+hc.bezierCurveTo(X(p1[0]+(p2[0]-p0[0])/6),Y(p1[1]+(p2[1]-p0[1])/6),
+X(p2[0]-(p3[0]-p1[0])/6),Y(p2[1]-(p3[1]-p1[1])/6),X(p2[0]),Y(p2[1]));
+}
 hc.closePath();
 }
-var fillG=hc.createLinearGradient(0,Y(.50),0,Y(1.64));
-fillG.addColorStop(0,rgba(mixRGB(col,[32,17,62],.34),1));
-fillG.addColorStop(.42,rgba(mixRGB(col,dark,.72),1));
-fillG.addColorStop(.78,rgba(mixRGB(col,dark,.88),1));
-fillG.addColorStop(1,rgba(dark,1));
-handPath();hc.fillStyle=fillG;hc.fill();
-hc.save();handPath();hc.clip();
-/* volume: dark edges, light through the centre */
-var vol=hc.createLinearGradient(X(-.32),0,X(.48),0);
-vol.addColorStop(0,'rgba(2,0,10,.55)');
-vol.addColorStop(.30,'rgba(2,0,10,0)');
-vol.addColorStop(.55,rgba(hi,.10));
-vol.addColorStop(.82,'rgba(2,0,10,.18)');
-vol.addColorStop(1,'rgba(2,0,10,.55)');
-hc.fillStyle=vol;hc.fillRect(X(-.35),Y(.45),X(.9),Y(1.25));
-/* light pooling in the hollow of the palm */
-var pool=hc.createRadialGradient(X(0),Y(1.13),0,X(0),Y(1.13),X(.37));
-pool.addColorStop(0,rgba(col,.44+orbPulse*.26));
-pool.addColorStop(.55,rgba(col,.16));
-pool.addColorStop(1,rgba(col,0));
-hc.fillStyle=pool;hc.fillRect(X(-.42),Y(.88),X(.84),Y(.78));
-/* glow landing on each fingertip */
-var tips=[[-.262,.71],[-.078,.60],[.048,.53],[.166,.606],[.418,.79]];
-for(var ti=0;ti<tips.length;ti++){
-var tg=hc.createRadialGradient(X(tips[ti][0]),Y(tips[ti][1]),0,X(tips[ti][0]),Y(tips[ti][1]),X(.105));
-tg.addColorStop(0,rgba(col,.42+orbPulse*.28));tg.addColorStop(1,rgba(col,0));
-hc.fillStyle=tg;
-hc.beginPath();hc.arc(X(tips[ti][0]),Y(tips[ti][1]),X(.105),0,6.283);hc.fill();
+function smoothLine(pts){
+hc.moveTo(X(pts[0][0]),Y(pts[0][1]));
+for(var i=1;i<pts.length-1;i++){
+var mx=(pts[i][0]+pts[i+1][0])/2,my=(pts[i][1]+pts[i+1][1])/2;
+hc.quadraticCurveTo(X(pts[i][0]),Y(pts[i][1]),X(mx),Y(my));
 }
-/* thenar mound shading */
-hc.save();hc.translate(X(.145),Y(1.335));hc.rotate(-.62);
-var thG=hc.createRadialGradient(0,0,0,0,0,X(.17));
-thG.addColorStop(0,rgba(hi,.14));thG.addColorStop(1,rgba(hi,0));
-hc.fillStyle=thG;
-hc.beginPath();hc.ellipse(0,0,X(.105),Y(.175),0,0,6.283);hc.fill();
-hc.restore();
-/* finger centre shading + soft joint creases */
-hc.lineCap='round';
-var fingers=[
-[[-.262,.73],[-.245,.88],[-.205,1.02]],
-[[-.078,.62],[-.076,.80],[-.062,.99]],
-[[.048,.55],[.050,.77],[.056,.99]],
-[[.166,.628],[.164,.81],[.172,1.00]],
-[[.408,.815],[.335,.98],[.245,1.20]]];
-for(var fi=0;fi<fingers.length;fi++){var F=fingers[fi];
-hc.strokeStyle=rgba(hi,.10);hc.lineWidth=Math.max(1,X(.012));
-hc.beginPath();hc.moveTo(X(F[0][0]),Y(F[0][1]));
-hc.quadraticCurveTo(X(F[1][0]),Y(F[1][1]),X(F[2][0]),Y(F[2][1]));hc.stroke();
-for(var cj=1;cj<=2;cj++){
-var t=cj/3,cx=F[0][0]+(F[2][0]-F[0][0])*t,cy=F[0][1]+(F[2][1]-F[0][1])*t;
-hc.strokeStyle='rgba(2,0,10,.12)';hc.lineWidth=1.1;
-hc.beginPath();hc.moveTo(X(cx-.026),Y(cy));
-hc.quadraticCurveTo(X(cx),Y(cy+.012),X(cx+.026),Y(cy));hc.stroke();
+hc.lineTo(X(pts[pts.length-1][0]),Y(pts[pts.length-1][1]));
 }
-}
-/* web groove shadows */
-hc.fillStyle='rgba(2,0,10,.42)';
-[[-.148,1.01],[-.004,.995],[.108,.995]].forEach(function(wp){
-hc.beginPath();hc.ellipse(X(wp[0]),Y(wp[1]),X(.020),Y(.046),0,0,6.283);hc.fill();});
-/* palm lines */
-var lines=[
-[[-.20,1.105],[-.08,1.055],[.06,1.06],[.175,1.115]],
-[[-.195,1.225],[-.05,1.185],[.08,1.20],[.19,1.265]],
-[[.165,1.10],[.105,1.24],[.075,1.39],[.105,1.53]]];
-for(var li=0;li<lines.length;li++){var L=lines[li];
-hc.strokeStyle=rgba(hi,.14);hc.lineWidth=1.1;
-hc.shadowColor=rgba(col,.9);hc.shadowBlur=6;
-hc.beginPath();hc.moveTo(X(L[0][0]),Y(L[0][1]));
-hc.bezierCurveTo(X(L[1][0]),Y(L[1][1]),X(L[2][0]),Y(L[2][1]),X(L[3][0]),Y(L[3][1]));
-hc.stroke();}
-hc.shadowBlur=0;
-/* wrist creases */
-hc.strokeStyle=rgba(hi,.20);hc.lineWidth=1.2;
-hc.beginPath();hc.moveTo(X(-.135),Y(1.545));
-hc.quadraticCurveTo(X(0),Y(1.575),X(.13),Y(1.54));hc.stroke();
-hc.restore();
-/* rim light around the whole silhouette */
-hc.save();
-hc.shadowColor=rgba(col,1);hc.shadowBlur=16+orbPulse*18;
-handPath();hc.strokeStyle=rgba(hi,.55);hc.lineWidth=1.6;hc.stroke();
-hc.restore();
-/* forearm continuing down from the wrist, fading out */
-var arm2=hc.createLinearGradient(0,Y(1.46),0,Y(1.92));
-arm2.addColorStop(0,rgba(mixRGB(col,dark,.86),0));
-arm2.addColorStop(.38,rgba(mixRGB(col,dark,.88),.88));
-arm2.addColorStop(.62,rgba(mixRGB(col,dark,.92),.40));
-arm2.addColorStop(1,rgba(dark,0));
-hc.fillStyle=arm2;
+/* near-black body */
+var bodyG=hc.createLinearGradient(0,Y(.9),0,Y(4.05));
+bodyG.addColorStop(0,rgba(mixRGB(col,dark,.82),1));
+bodyG.addColorStop(.35,rgba(mixRGB(col,dark,.84),1));
+bodyG.addColorStop(.7,rgba(mixRGB(col,dark,.93),1));
+bodyG.addColorStop(1,rgba(dark,1));
+outlinePath();hc.fillStyle=bodyG;hc.fill();
+
+hc.save();outlinePath();hc.clip();
+/* the palm plane catching the light — a diagonal sheet, brightest
+   under the fingers, falling off toward the wrist */
+hc.save();hc.filter='blur(10px)';
+var planeG=hc.createLinearGradient(X(-1.1),Y(1.55),X(.55),Y(3.0));
+planeG.addColorStop(0,rgba(hi,.40+orbPulse*.20));
+planeG.addColorStop(.42,rgba(col,.30+orbPulse*.14));
+planeG.addColorStop(1,rgba(col,0));
+hc.fillStyle=planeG;
 hc.beginPath();
-hc.moveTo(X(-.158),Y(1.52));
-hc.bezierCurveTo(X(-.175),Y(1.68),X(-.172),Y(1.84),X(-.14),Y(1.98));
-hc.lineTo(X(.125),Y(1.98));
-hc.bezierCurveTo(X(.155),Y(1.82),X(.158),Y(1.66),X(.150),Y(1.52));
+hc.moveTo(X(-1.02),Y(1.90));
+hc.bezierCurveTo(X(-.54),Y(1.66),X(.02),Y(1.70),X(.40),Y(1.92));
+hc.bezierCurveTo(X(.60),Y(2.20),X(.54),Y(2.62),X(.30),Y(2.94));
+hc.bezierCurveTo(X(-.08),Y(3.10),X(-.56),Y(2.94),X(-.84),Y(2.52));
+hc.bezierCurveTo(X(-.98),Y(2.26),X(-1.04),Y(2.06),X(-1.02),Y(1.90));
 hc.closePath();hc.fill();
-hc.strokeStyle=rgba(hi,.10);hc.lineWidth=1.1;
-hc.beginPath();hc.moveTo(X(-.158),Y(1.60));
-hc.bezierCurveTo(X(-.175),Y(1.68),X(-.172),Y(1.80),X(-.152),Y(1.90));hc.stroke();
-hc.beginPath();hc.moveTo(X(.150),Y(1.54));
-hc.bezierCurveTo(X(.158),Y(1.66),X(.158),Y(1.78),X(.142),Y(1.88));hc.stroke();
-/* sparks drifting up from the palm to the sphere */
+hc.restore();
+/* light pooling in the hollow */
+var pool=hc.createRadialGradient(X(-.28),Y(1.98),0,X(-.28),Y(1.98),X(.85));
+pool.addColorStop(0,rgba(hi,.36+orbPulse*.22));
+pool.addColorStop(.45,rgba(col,.24));
+pool.addColorStop(1,rgba(col,0));
+hc.fillStyle=pool;hc.fillRect(X(-1.3),Y(1.2),X(2.2),Y(1.9));
+/* inner faces of the curled fingers */
+var FINGERS=[
+[[-.84,2.06],[-1.12,1.70],[-1.34,1.28]],
+[[-.60,2.00],[-.82,1.58],[-.95,1.10]],
+[[-.36,1.96],[-.50,1.50],[-.54,1.04]],
+[[-.10,1.94],[-.14,1.48],[-.10,1.10]],
+[[.38,2.46],[.62,2.02],[.85,1.60]]];
+hc.lineCap='round';
+for(var fi=0;fi<FINGERS.length;fi++){var F=FINGERS[fi];
+hc.save();hc.filter='blur(7px)';
+hc.strokeStyle=rgba(hi,.15);hc.lineWidth=X(.13);
+hc.beginPath();smoothLine(F);hc.stroke();
+hc.restore();
+var tip=F[2];
+var tg=hc.createRadialGradient(X(tip[0]),Y(tip[1]),0,X(tip[0]),Y(tip[1]),X(.24));
+tg.addColorStop(0,rgba(hi,.34+orbPulse*.20));tg.addColorStop(1,rgba(hi,0));
+hc.fillStyle=tg;hc.beginPath();hc.arc(X(tip[0]),Y(tip[1]),X(.24),0,6.283);hc.fill();
+}
+/* grooves between fingers, in shadow */
+var GROOVES=[
+[[-1.16,1.46],[-1.00,1.78],[-.86,2.04]],
+[[-.76,1.36],[-.64,1.70],[-.52,1.98]],
+[[-.34,1.34],[-.26,1.66],[-.18,1.94]],
+[[.42,1.82],[.50,2.14],[.52,2.46]]];
+hc.save();hc.filter='blur(3px)';
+hc.strokeStyle='rgba(1,0,6,.62)';hc.lineWidth=X(.042);
+for(var gi=0;gi<GROOVES.length;gi++){
+hc.beginPath();smoothLine(GROOVES[gi]);hc.stroke();}
+hc.restore();
+/* thenar mound light */
+hc.save();hc.translate(X(.42),Y(2.42));hc.rotate(-.55);hc.filter='blur(6px)';
+var thG=hc.createRadialGradient(0,0,0,0,0,X(.34));
+thG.addColorStop(0,rgba(hi,.26));thG.addColorStop(1,rgba(hi,0));
+hc.fillStyle=thG;
+hc.beginPath();hc.ellipse(0,0,X(.27),Y(.42),0,0,6.283);hc.fill();
+hc.restore();
+/* edges fall to black */
+var edgeL=hc.createLinearGradient(X(-1.72),0,X(-.8),0);
+edgeL.addColorStop(0,'rgba(1,0,6,.6)');edgeL.addColorStop(1,'rgba(1,0,6,0)');
+hc.fillStyle=edgeL;hc.fillRect(X(-1.75),Y(.85),X(1.05),Y(3.3));
+var edgeR=hc.createLinearGradient(X(1.05),0,X(.3),0);
+edgeR.addColorStop(0,'rgba(1,0,6,.55)');edgeR.addColorStop(1,'rgba(1,0,6,0)');
+hc.fillStyle=edgeR;hc.fillRect(X(.25),Y(.85),X(.85),Y(3.3));
+hc.restore();
+
+/* rim light only where the sphere light lands: fingertip arcs,
+   thumb outer edge, palm left edge, wrist sides */
+function rim(pts,alpha,width){
+hc.save();
+hc.shadowColor=rgba(col,1);hc.shadowBlur=13+orbPulse*15;
+hc.strokeStyle=rgba(hi,alpha);hc.lineWidth=Math.max(1.2,X(width));hc.lineCap='round';
+hc.beginPath();smoothLine(pts);hc.stroke();
+hc.restore();
+}
+rim([[-1.44,1.58],[-1.50,1.30],[-1.40,1.14],[-1.26,1.20]],.8,.017);
+rim([[-1.10,1.18],[-1.02,1.00],[-0.90,0.94],[-0.81,1.06]],.85,.017);
+rim([[-0.68,1.06],[-0.58,0.90],[-0.46,0.88],[-0.38,1.02]],.85,.017);
+rim([[-0.24,1.08],[-0.14,0.96],[-0.03,0.98],[0.03,1.14]],.8,.016);
+rim([[0.62,1.66],[0.80,1.50],[0.93,1.44],[1.00,1.58],[0.94,1.90],[0.80,2.30]],.85,.018);
+rim([[-1.22,1.98],[-0.92,2.36],[-0.66,2.74],[-0.46,3.15]],.34,.013);
+rim([[0.64,2.70],[0.52,3.10],[0.50,3.60]],.30,.013);
+rim([[-0.46,3.15],[-0.44,3.60]],.26,.012);
+
+/* forearm dissolving into darkness */
+hc.save();
+hc.globalCompositeOperation='destination-out';
+var fade=hc.createLinearGradient(0,Y(3.15),0,Y(4.05));
+fade.addColorStop(0,'rgba(0,0,0,0)');
+fade.addColorStop(.55,'rgba(0,0,0,.55)');
+fade.addColorStop(1,'rgba(0,0,0,1)');
+hc.fillStyle=fade;hc.fillRect(X(-.75),Y(3.1),X(1.55),Y(1.0));
+hc.restore();
+
 for(var si=0;si<HAND_SPARKS.length;si++){var sp=HAND_SPARKS[si];
 var prog=reduced?.5:((time*sp.sp+sp.ph)%1);
-var sy=1.22-prog*.72;
-var sx=sp.x+Math.sin(time*.9+sp.ph*9)*.018*(1-prog);
-var al=Math.sin(prog*Math.PI)*.75;
-hc.fillStyle=rgba(mixRGB(col,[255,255,255],.5),al);
+var sy=1.95-prog*.9;
+var sx=sp.x*(1-prog*.55)+Math.sin(time*.9+sp.ph*9)*.02*(1-prog);
+var al=Math.sin(prog*Math.PI)*.6;
+hc.fillStyle=rgba(mixRGB(col,[255,255,255],.55),al);
 hc.beginPath();hc.arc(X(sx),Y(sy),sp.s*(1-prog*.4),0,6.283);hc.fill();}
 hc.restore();
 }
@@ -1015,7 +968,7 @@ function initScan(){
 scanState=-1;scanLock=false;orbAngle=.6;orbTilt=.30;orbPulse=0;
 orbVel=reduced?0:.25;orbRGB=[168,85,247];orbTargetRGB=[168,85,247];
 setOrbGeom();
-setScanState(0,true,1);
+setScanState(1,true,1);
 var stage=document.getElementById('orb-stage');if(!stage)return;
 var ty=null,tx=null;
 stage.addEventListener('touchstart',function(e){ty=e.touches[0].clientY;tx=e.touches[0].clientX},{passive:true});
@@ -1068,7 +1021,7 @@ stars=[];
 for(var i=0;i<count;i++)stars.push({
 x:Math.random()*g.W,y:Math.random()*g.H,r:Math.random()*1.5+.4,
 s:Math.random()*.16+.03,dx:(Math.random()-.5)*.08,
-a:Math.random()*.6+.15,ph:Math.random()*6.283,cross:Math.random()<.1});
+a:Math.random()*.6+.15,ph:Math.random()*6.283,cross:Math.random()<.1,depth:.25+Math.random()*.95});
 }
 stage._sizeCanvas=sizeCanvas;
 sizeCanvas();
@@ -1082,132 +1035,227 @@ var x=p.x*ca+p.z*sa,z=-p.x*sa+p.z*ca,y=p.y;
 var y2=y*ct-z*st,z2=y*st+z*ct;
 return [x,y2,z2];
 }
-function drawRing(c,cx,cy,R,front,ca,sa,ct,st){
-var tilt=-.30,cosT=Math.cos(tilt),sinT=Math.sin(tilt);
-c.strokeStyle=rgba(orbRGB,front?.30:.14);c.lineWidth=1;
-c.beginPath();
-c.ellipse(cx,cy,R*1.36,R*1.36*.30,tilt,front?0:Math.PI,front?Math.PI:Math.PI*2);
-c.stroke();
-for(var i=0;i<ring.length;i++){var p=ring[i];
-var a=p.a+orbRingA,depth=Math.sin(a);
-if(front!==(depth>0))continue;
-var ex=Math.cos(a)*R*p.r,ey=depth*R*p.r*.30;
-var x=cx+ex*cosT-ey*sinT,y=cy+ex*sinT+ey*cosT;
-var al=.25+.65*Math.abs(depth);
-c.globalAlpha=al;
-c.fillStyle=rgba(mixRGB(orbRGB,[255,255,255],.45),1);
-c.beginPath();c.arc(x,y,p.s*(depth>0?1.25:.8),0,6.283);c.fill();
-}
-c.globalAlpha=1;
-}
+/* solid dark orb: mottled surface rotating in code, glowing rim */
+var ORB_PATCHES=[];
+(function(){var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+for(var i=0;i<64;i++)ORB_PATCHES.push({lon:rnd()*6.283,lat:(rnd()-.5)*2.5,
+r:.10+rnd()*.30,a:.05+rnd()*.11,light:rnd()>.42});})();
 function drawSphere(dt){
 var g=orbGeom,ss=g.od*2.5,c=ss/2,R=g.od/2;
 sctx.clearRect(0,0,ss,ss);
 var ca=Math.cos(orbAngle),sa=Math.sin(orbAngle),ct=Math.cos(orbTilt),st=Math.sin(orbTilt);
-/* atmosphere glow */
-var ag=sctx.createRadialGradient(c,c,R*.7,c,c,R*1.62);
-ag.addColorStop(0,rgba(orbRGB,.34+orbPulse*.22));
-ag.addColorStop(.55,rgba(orbRGB,.13+orbPulse*.08));
+/* atmosphere halo */
+var ag=sctx.createRadialGradient(c,c,R*.72,c,c,R*1.66);
+ag.addColorStop(0,rgba(orbRGB,.40+orbPulse*.24));
+ag.addColorStop(.5,rgba(orbRGB,.15+orbPulse*.09));
 ag.addColorStop(1,rgba(orbRGB,0));
 sctx.fillStyle=ag;sctx.fillRect(0,0,ss,ss);
-drawRing(sctx,c,c,R,false,ca,sa,ct,st);
-/* dark body with colour wash from lower rim */
-var bg=sctx.createRadialGradient(c-R*.38,c-R*.44,R*.1,c,c,R*1.05);
-bg.addColorStop(0,rgba(mixRGB(orbRGB,[16,6,34],.72),1));
-bg.addColorStop(.55,'#0A0418');bg.addColorStop(1,'#030109');
+/* dark body, faintly lit from below by the hand */
+var bg=sctx.createRadialGradient(c,c+R*.55,R*.1,c,c,R*1.08);
+bg.addColorStop(0,rgba(mixRGB(orbRGB,[10,4,26],.62),1));
+bg.addColorStop(.5,'#0A0418');bg.addColorStop(1,'#030109');
 sctx.fillStyle=bg;
 sctx.beginPath();sctx.arc(c,c,R,0,6.283);sctx.fill();
 sctx.save();
 sctx.beginPath();sctx.arc(c,c,R,0,6.283);sctx.clip();
-/* meridian + latitude lines, rotating with the surface */
-sctx.lineWidth=1;
-var lon,lat,k,p,q;
-for(lon=0;lon<12;lon++){
-sctx.strokeStyle=lon%3===0?rgba(orbRGB,.30):'rgba(255,255,255,.08)';
-sctx.beginPath();
-for(k=0;k<=36;k++){lat=-Math.PI/2+k/36*Math.PI;
-p={x:Math.cos(lat)*Math.cos(lon*Math.PI/6),y:Math.sin(lat),z:Math.cos(lat)*Math.sin(lon*Math.PI/6)};
-q=rot(p,ca,sa,ct,st);
-var sc=3/(3-q[2]);
-if(k===0)sctx.moveTo(c+q[0]*R*sc,c-q[1]*R*sc);else sctx.lineTo(c+q[0]*R*sc,c-q[1]*R*sc);}
-sctx.stroke();
-}
-for(lat=-2;lat<=2;lat++){
-sctx.strokeStyle=lat===0?rgba(orbRGB,.34):'rgba(255,255,255,.07)';
-sctx.beginPath();
-for(k=0;k<=48;k++){var lo=k/48*6.283,la=lat*Math.PI/6;
-p={x:Math.cos(la)*Math.cos(lo),y:Math.sin(la),z:Math.cos(la)*Math.sin(lo)};
-q=rot(p,ca,sa,ct,st);
-var sc2=3/(3-q[2]);
-if(k===0)sctx.moveTo(c+q[0]*R*sc2,c-q[1]*R*sc2);else sctx.lineTo(c+q[0]*R*sc2,c-q[1]*R*sc2);}
-sctx.stroke();
-}
-/* surface points: front hemisphere only, so they vanish at the limb */
-var landCol=rgba(mixRGB(orbRGB,[255,255,255],.38),1);
-var oceanCol=rgba(mixRGB(orbRGB,[255,255,255],.72),1);
-for(var i=0;i<pts.length;i++){var pt=pts[i];
-q=rot(pt,ca,sa,ct,st);
-if(q[2]<-.04)continue;
+/* rotating surface mottling — soft patches carried around by the spin */
+for(var i=0;i<ORB_PATCHES.length;i++){var p=ORB_PATCHES[i];
+var q=rot({x:Math.cos(p.lat)*Math.cos(p.lon),y:Math.sin(p.lat),z:Math.cos(p.lat)*Math.sin(p.lon)},ca,sa,ct,st);
+if(q[2]<.02)continue;
 var persp=3/(3-q[2]);
-var x=c+q[0]*R*persp,y=c-q[1]*R*persp;
-var lit=.30+.70*Math.max(0,q[2]);
-if(pt.land){
-sctx.globalAlpha=Math.min(1,lit*1.05);
-sctx.fillStyle=landCol;
-var r=(.95+Math.min(.8,pt.v*.38))*(R/150)*persp;
-sctx.beginPath();sctx.arc(x,y,Math.max(.7,r),0,6.283);sctx.fill();
-}else{
-sctx.globalAlpha=lit*.55;
-sctx.fillStyle=oceanCol;
-var s=Math.max(.8,1.05*(R/150)*persp);
-sctx.fillRect(x-s/2,y-s/2,s,s);
+var x=c+q[0]*R*persp,y=c-q[1]*R*persp,pr=p.r*R*persp*(0.45+0.55*q[2]);
+var pg=sctx.createRadialGradient(x,y,0,x,y,pr);
+var pc=p.light?mixRGB(orbRGB,[255,255,255],.35):[0,0,4];
+pg.addColorStop(0,rgba(pc,p.a*(0.35+0.65*q[2])));
+pg.addColorStop(1,rgba(pc,0));
+sctx.fillStyle=pg;
+sctx.beginPath();sctx.arc(x,y,pr,0,6.283);sctx.fill();
 }
+/* faint latitude shading, turning with the surface */
+sctx.lineWidth=R*.05;
+for(var la=-2;la<=2;la++){
+sctx.strokeStyle=rgba(orbRGB,.02);
+sctx.beginPath();
+for(var k=0;k<=40;k++){var lo=k/40*6.283,lat=la*.42;
+var q2=rot({x:Math.cos(lat)*Math.cos(lo),y:Math.sin(lat),z:Math.cos(lat)*Math.sin(lo)},ca,sa,ct,st);
+var sc=3/(3-q2[2]);
+if(k===0)sctx.moveTo(c+q2[0]*R*sc,c-q2[1]*R*sc);else sctx.lineTo(c+q2[0]*R*sc,c-q2[1]*R*sc);}
+sctx.stroke();
 }
-sctx.globalAlpha=1;
-/* specular highlight + limb darkening */
-var sp=sctx.createRadialGradient(c-R*.40,c-R*.46,0,c-R*.40,c-R*.46,R*.62);
-sp.addColorStop(0,'rgba(255,255,255,.20)');sp.addColorStop(1,'rgba(255,255,255,0)');
+/* specular kiss + limb darkening + under-light */
+var sp=sctx.createRadialGradient(c-R*.42,c-R*.48,0,c-R*.42,c-R*.48,R*.55);
+sp.addColorStop(0,'rgba(255,255,255,.16)');sp.addColorStop(1,'rgba(255,255,255,0)');
 sctx.fillStyle=sp;sctx.fillRect(c-R,c-R,R*2,R*2);
-var limb=sctx.createRadialGradient(c,c,R*.52,c,c,R);
-limb.addColorStop(0,'rgba(0,0,0,0)');limb.addColorStop(.82,'rgba(0,0,0,.28)');limb.addColorStop(1,'rgba(0,0,0,.72)');
+var limb=sctx.createRadialGradient(c,c,R*.5,c,c,R);
+limb.addColorStop(0,'rgba(0,0,0,0)');limb.addColorStop(.84,'rgba(0,0,0,.26)');limb.addColorStop(1,'rgba(0,0,0,.66)');
 sctx.fillStyle=limb;sctx.fillRect(c-R,c-R,R*2,R*2);
-/* colour rising from below, like light off the hand */
-var under=sctx.createRadialGradient(c,c+R*.92,0,c,c+R*.92,R*1.15);
-under.addColorStop(0,rgba(orbRGB,.42));under.addColorStop(1,rgba(orbRGB,0));
+var under=sctx.createRadialGradient(c,c+R*.95,0,c,c+R*.95,R*1.2);
+under.addColorStop(0,rgba(orbRGB,.34));under.addColorStop(1,rgba(orbRGB,0));
 sctx.fillStyle=under;sctx.fillRect(c-R,c-R,R*2,R*2);
 sctx.restore();
-/* glowing rim */
+/* glowing rim, brightest where it meets the hand */
 sctx.save();
-sctx.shadowColor=rgba(orbRGB,1);sctx.shadowBlur=26+orbPulse*30;
-sctx.strokeStyle=rgba(mixRGB(orbRGB,[255,255,255],.30),.95);sctx.lineWidth=2;
+sctx.shadowColor=rgba(orbRGB,1);sctx.shadowBlur=24+orbPulse*30;
+sctx.strokeStyle=rgba(mixRGB(orbRGB,[255,255,255],.34),.95);sctx.lineWidth=2;
 sctx.beginPath();sctx.arc(c,c,R-1,0,6.283);sctx.stroke();
-sctx.shadowBlur=44+orbPulse*40;
-sctx.strokeStyle=rgba(orbRGB,.35);sctx.lineWidth=5;
+sctx.shadowBlur=46+orbPulse*42;
+sctx.strokeStyle=rgba(orbRGB,.34);sctx.lineWidth=5;
 sctx.beginPath();sctx.arc(c,c,R+1,0,6.283);sctx.stroke();
+sctx.shadowBlur=18+orbPulse*20;
+sctx.strokeStyle=rgba(mixRGB(orbRGB,[255,255,255],.6),.9);sctx.lineWidth=2.6;
+sctx.beginPath();sctx.arc(c,c,R-1,Math.PI*.18,Math.PI*.82);sctx.stroke();
 sctx.restore();
-drawRing(sctx,c,c,R,true,ca,sa,ct,st);
+}
+/* ---------- deep space: nebula, planets, asteroids, stars ---------- */
+var ASTEROIDS=[];
+(function(){var seed=31;function rnd(){seed=(seed*48271)%2147483647;return seed/2147483647}
+for(var i=0;i<13;i++){
+var x=rnd(),y=rnd();
+if(Math.abs(x-.5)<.24&&y>.08&&y<.86)x=x<.5?x-.26:x+.26;
+var pts=[],n=7+Math.floor(rnd()*3);
+for(var j=0;j<n;j++)pts.push(.45+rnd()*.78);
+ASTEROIDS.push({x:x,y:y,r:7+rnd()*22,rot:rnd()*6.283,vr:(rnd()-.5)*.12,
+vx:(rnd()-.5)*.0035,vy:(rnd()-.5)*.0022,pts:pts,depth:.35+rnd()*.65,shade:rnd()});
+}})();
+function drawPlanet(x,y,r,base,band,ring,alpha){
+ctx.save();ctx.globalAlpha=alpha;
+if(ring){
+ctx.save();ctx.translate(x,y);ctx.rotate(-.32);
+ctx.strokeStyle=rgba(mixRGB(base,[255,255,255],.4),.4);ctx.lineWidth=r*.16;
+ctx.beginPath();ctx.ellipse(0,0,r*1.85,r*1.85*.30,0,Math.PI,Math.PI*2);ctx.stroke();
+ctx.restore();
+}
+var pg=ctx.createRadialGradient(x-r*.42,y-r*.46,r*.1,x,y,r*1.06);
+pg.addColorStop(0,rgba(mixRGB(base,[255,255,255],.42),1));
+pg.addColorStop(.55,rgba(base,1));
+pg.addColorStop(1,'rgba(2,1,8,1)');
+ctx.fillStyle=pg;
+ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fill();
+ctx.save();
+ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.clip();
+if(band){for(var b=-2;b<=2;b++){
+ctx.fillStyle=rgba(mixRGB(base,[255,255,255],b%2?.34:.08),.20);
+ctx.beginPath();ctx.ellipse(x,y+b*r*.34,r*1.05,r*.13,0,0,6.283);ctx.fill();
+}}
+var term=ctx.createLinearGradient(x-r,y,x+r,y);
+term.addColorStop(0,'rgba(0,0,4,0)');term.addColorStop(.72,'rgba(0,0,4,.34)');term.addColorStop(1,'rgba(0,0,4,.82)');
+ctx.fillStyle=term;ctx.fillRect(x-r,y-r,r*2,r*2);
+ctx.restore();
+ctx.save();
+ctx.shadowColor=rgba(base,.9);ctx.shadowBlur=r*.55;
+ctx.strokeStyle=rgba(mixRGB(base,[255,255,255],.35),.5);ctx.lineWidth=1;
+ctx.beginPath();ctx.arc(x,y,r-.5,Math.PI*.75,Math.PI*1.65);ctx.stroke();
+ctx.restore();
+if(ring){
+ctx.save();ctx.translate(x,y);ctx.rotate(-.32);
+ctx.strokeStyle=rgba(mixRGB(base,[255,255,255],.45),.55);ctx.lineWidth=r*.16;
+ctx.beginPath();ctx.ellipse(0,0,r*1.85,r*1.85*.30,0,0,Math.PI);ctx.stroke();
+ctx.strokeStyle=rgba(mixRGB(base,[255,255,255],.2),.3);ctx.lineWidth=r*.07;
+ctx.beginPath();ctx.ellipse(0,0,r*2.12,r*2.12*.30,0,0,Math.PI);ctx.stroke();
+ctx.restore();
+}
+ctx.restore();
+}
+function drawAsteroid(a,g,dt){
+if(!reduced){
+a.x+=a.vx*dt;a.y+=a.vy*dt;a.rot+=a.vr*dt;
+if(a.x<-.06)a.x=1.06;if(a.x>1.06)a.x=-.06;
+if(a.y<-.06)a.y=1.06;if(a.y>1.06)a.y=-.06;
+}
+var sc=Math.max(.55,Math.min(1.1,Math.min(g.W,g.H)/860));
+var x=a.x*g.W+cxp*a.depth*.7,y=a.y*g.H+cyp*a.depth*.7,r=a.r*sc;
+ctx.save();ctx.translate(x,y);ctx.rotate(a.rot);
+ctx.globalAlpha=.34+.38*a.depth;
+var rock=mixRGB([54,50,70],orbRGB,.14+a.shade*.12);
+var rg=ctx.createRadialGradient(-r*.4,-r*.45,r*.1,0,0,r*1.25);
+rg.addColorStop(0,rgba(mixRGB(rock,[255,255,255],.34),1));
+rg.addColorStop(.55,rgba(rock,1));
+rg.addColorStop(1,'rgba(3,2,9,1)');
+ctx.fillStyle=rg;
+ctx.beginPath();
+for(var j=0;j<a.pts.length;j++){
+var ang=j/a.pts.length*6.283,rr=r*a.pts[j];
+var px=Math.cos(ang)*rr,py=Math.sin(ang)*rr;
+if(j===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+}
+ctx.closePath();ctx.fill();
+/* facets + craters */
+ctx.strokeStyle='rgba(2,1,8,.22)';ctx.lineWidth=1;
+for(var f=0;f<a.pts.length;f+=2){
+var ang2=f/a.pts.length*6.283,rr2=r*a.pts[f];
+ctx.beginPath();ctx.moveTo(0,0);
+ctx.lineTo(Math.cos(ang2)*rr2,Math.sin(ang2)*rr2);ctx.stroke();
+}
+ctx.fillStyle='rgba(2,1,8,.32)';
+ctx.beginPath();ctx.ellipse(-r*.22,-r*.1,r*.24,r*.17,.5,0,6.283);ctx.fill();
+ctx.beginPath();ctx.ellipse(r*.3,r*.34,r*.17,r*.12,-.4,0,6.283);ctx.fill();
+ctx.strokeStyle=rgba(mixRGB(orbRGB,[255,255,255],.4),.26);
+ctx.beginPath();
+for(var j2=0;j2<a.pts.length;j2++){
+var ang3=j2/a.pts.length*6.283,rr3=r*a.pts[j2];
+if(ang3>2.2&&ang3<5.4)continue;
+var px2=Math.cos(ang3)*rr3,py2=Math.sin(ang3)*rr3;
+if(j2===0||ang3<=2.2&&j2>0&&((j2-1)/a.pts.length*6.283)>2.2)ctx.moveTo(px2,py2);
+else ctx.lineTo(px2,py2);
+}
+ctx.stroke();
+ctx.restore();
 }
 function drawStars(dt){
 var g=orbGeom;
 ctx.clearRect(0,0,g.W,g.H);
-/* coded nebula glow in the category colour */
-var ng=ctx.createRadialGradient(g.ox,g.oy,0,g.ox,g.oy,g.od*2.35);
+/* nebula in the category colour, drifting slowly */
+var drift=reduced?0:Math.sin(time*.07)*g.od*.16;
+var ng=ctx.createRadialGradient(g.ox+drift,g.oy,0,g.ox+drift,g.oy,g.od*2.5);
 ng.addColorStop(0,rgba(orbRGB,.30+orbPulse*.14));
 ng.addColorStop(.45,rgba(orbRGB,.11));
 ng.addColorStop(1,rgba(orbRGB,0));
 ctx.fillStyle=ng;ctx.fillRect(0,0,g.W,g.H);
-var ng2=ctx.createRadialGradient(g.ox-g.od*1.5,g.oy-g.od*.9,0,g.ox-g.od*1.5,g.oy-g.od*.9,g.od*1.7);
-ng2.addColorStop(0,rgba(orbRGB,.10));ng2.addColorStop(1,rgba(orbRGB,0));
+var ng2=ctx.createRadialGradient(g.W*.14-drift,g.H*.2,0,g.W*.14-drift,g.H*.2,g.od*1.9);
+ng2.addColorStop(0,rgba(orbRGB,.13));ng2.addColorStop(1,rgba(orbRGB,0));
 ctx.fillStyle=ng2;ctx.fillRect(0,0,g.W,g.H);
+var ng3=ctx.createRadialGradient(g.W*.88,g.H*.8+drift,0,g.W*.88,g.H*.8+drift,g.od*2.1);
+ng3.addColorStop(0,rgba(mixRGB(orbRGB,[40,20,90],.45),.16));ng3.addColorStop(1,rgba(orbRGB,0));
+ctx.fillStyle=ng3;ctx.fillRect(0,0,g.W,g.H);
+/* distant planets */
+var psc=Math.max(.55,Math.min(1.15,Math.min(g.W,g.H)/820));
+drawPlanet(g.W*.135+cxp*.35,g.H*.19+cyp*.35,30*psc,mixRGB(orbRGB,[70,60,110],.55),true,false,.68);
+drawPlanet(g.W*.865+cxp*.5,g.H*.15+cyp*.5,19*psc,mixRGB(orbRGB,[120,100,80],.5),false,true,.74);
+drawPlanet(g.W*.92+cxp*.25,g.H*.60+cyp*.25,42*psc,mixRGB(orbRGB,[30,34,70],.6),true,false,.56);
+drawPlanet(g.W*.07+cxp*.45,g.H*.82+cyp*.45,13*psc,mixRGB(orbRGB,[90,70,100],.5),false,false,.62);
+/* asteroids drifting through the scene */
+for(var ai=0;ai<ASTEROIDS.length;ai++)drawAsteroid(ASTEROIDS[ai],g,dt);
+/* starfield with depth parallax */
 for(var i=0;i<stars.length;i++){var d=stars[i];
 if(!reduced){d.y-=d.s;d.x+=d.dx;
 if(d.y<-6){d.y=g.H+6;d.x=Math.random()*g.W}
 if(d.x<-6)d.x=g.W+6;if(d.x>g.W+6)d.x=-6}
 var tw=reduced?1:.72+.28*Math.sin(time*1.7+d.ph);
+var sx=d.x+cxp*d.depth,sy=d.y+cyp*d.depth;
 ctx.fillStyle=rgba(mixRGB(orbRGB,[255,255,255],.55),d.a*tw);
-if(d.cross){ctx.fillRect(d.x-4,d.y-.5,8,1);ctx.fillRect(d.x-.5,d.y-4,1,8)}
-else{ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,6.283);ctx.fill()}}
+if(d.cross){ctx.fillRect(sx-4,sy-.5,8,1);ctx.fillRect(sx-.5,sy-4,1,8)}
+else{ctx.beginPath();ctx.arc(sx,sy,d.r,0,6.283);ctx.fill()}}
+/* an occasional shooting star */
+if(!reduced){
+var cycle=Math.floor(time/9),phase=time-cycle*9;
+if(phase<1.1){
+var seed=(cycle*2654435761)%1000/1000;
+var sx0=g.W*(.15+seed*.6),sy0=g.H*(.06+seed*.2);
+var prog=phase/1.1,len=g.od*.85;
+var hx=sx0+prog*g.W*.24,hy=sy0+prog*g.H*.13;
+var fade=Math.sin(prog*Math.PI);
+var sg=ctx.createLinearGradient(hx,hy,hx-len*.83,hy-len*.45);
+sg.addColorStop(0,rgba([255,255,255],.9*fade));
+sg.addColorStop(.25,rgba(mixRGB(orbRGB,[255,255,255],.5),.55*fade));
+sg.addColorStop(1,rgba(orbRGB,0));
+ctx.strokeStyle=sg;ctx.lineWidth=2;ctx.lineCap='round';
+ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(hx-len*.83,hy-len*.45);ctx.stroke();
+ctx.fillStyle=rgba([255,255,255],.9*fade);
+ctx.beginPath();ctx.arc(hx,hy,2.1,0,6.283);ctx.fill();
 }
+}
+}
+
 (function loop(now){
 if(!document.getElementById('particles'))return;
 var dt=Math.min(.05,((now||performance.now())-prev)/1000);prev=now||performance.now();
@@ -1236,7 +1284,6 @@ requestAnimationFrame(loop);
 var wheelAcc=0,wheelLast=0,wheelStepAt=0;
 document.addEventListener('wheel',function(e){
 if(curRoute!=='home')return;
-if(document.getElementById('menu').classList.contains('open'))return;
 if(document.getElementById('lb').classList.contains('open'))return;
 e.preventDefault();
 var now=Date.now(),quiet=now-wheelLast;
@@ -1367,36 +1414,13 @@ return '<div class="page"><div class="wrap">'+pageHead('contact',t('contactH'),t
 }
 
 /* ---------- footer ---------- */
-function renderFooter(){
-var frames=[[PROJECTS[8].imgs[0],'brand'],[LOGO_IMGS[3],'logos'],[SOCIAL_IMGS[6],'social'],[LAYOUT_IMGS[2],'layout'],
-[POSTER_IMGS[2],'posters'],[PROJECTS[2].imgs[0],'brand'],[LOGO_IMGS[18],'logos'],[PROJECTS[11].imgs[0],'brand']];
-document.getElementById('foot').innerHTML=
-'<footer><div class="wrap foot-strip">'
-+'<div class="foot-film">'+frames.map(function(f){return '<a href="#/'+f[1]+'" data-cursor="'+t('cursorEnter')+'"><img src="'+f[0]+'" alt="" loading="lazy"></a>'}).join('')+'</div></div>'
-+'<div class="foot-band"><div class="wrap"><div class="fb-name disp">'+t('name')+'<i>.</i></div>'
-+'<div class="fb-row"><p>'+t('footerTag')+'</p><div class="fb-links">'
-+'<a class="btn" href="mailto:mhmdhssn762@gmail.com">mhmdhssn762@gmail.com</a>'
-+'<a class="btn" href="https://wa.me/966543877108" target="_blank" rel="noopener">'+t('wa')+' <span dir="ltr">+966 54 387 7108</span></a>'
-+'<a class="btn" href="'+CV+'" download="Mohamed-Hassan-CV.pdf">'+t('downloadCV')+' ↓</a></div></div>'
-+'<div class="fb-legal mono"><span>'+t('rights')+'</span><a href="#/home" onclick="window.scrollTo({top:0,behavior:\'smooth\'})">'+t('backTop')+'</a></div>'
-+'</div></div></footer>';
-}
+function renderFooter(){document.getElementById('foot').innerHTML=''}
 function renderChrome(route){
 var pi=route==='project'?0:NAV.indexOf(route);
 document.documentElement.style.setProperty('--page',pi>-1?ORB_CATS[pi].c:'#A855F7');
-document.getElementById('bn-name').textContent=t('name');
-document.getElementById('bn-role').textContent=t('role');
-document.getElementById('cv-top').textContent='CV ↓';
-document.getElementById('nav').innerHTML='<a href="#/home"><b>00</b>'+t('home')+'</a>'+NAV.map(function(id,i){
-return '<a href="#/'+id+'" class="'+(route===id||(route==='project'&&id==='brand')?'active':'')+'"><b>'+pad(i+1)+'</b>'+t('navShort')[id]+'</a>'}).join('');
-document.getElementById('menu-nav').innerHTML='<a href="#/home" onclick="closeMenu()"><b>00</b>'+t('home')+'</a>'
-+NAV.map(function(id,i){return '<a href="#/'+id+'" onclick="closeMenu()"><b>'+pad(i+1)+'</b>'+t('nav')[id]+'</a>'}).join('');
-document.getElementById('menu-foot').innerHTML='<a class="btn purple" href="'+CV+'" download="Mohamed-Hassan-CV.pdf">'+t('downloadCV')+' ↓</a>'
-+'<a class="btn" href="https://wa.me/966543877108" target="_blank" rel="noopener">'+t('wa')+'</a>';
 renderFooter();
 }
-function openMenu(){document.getElementById('menu').classList.add('open');document.body.style.overflow='hidden'}
-function closeMenu(){document.getElementById('menu').classList.remove('open');document.body.style.overflow=''}
+function closeMenu(){}
 
 /* ---------- decode text ---------- */
 var GLYPHS='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/_<>[]';
@@ -1521,12 +1545,12 @@ if(e.key==='Escape')closeLB();
 if(e.key==='ArrowRight')lbStep(lang==='ar'?-1:1);
 if(e.key==='ArrowLeft')lbStep(lang==='ar'?1:-1);
 return}
-if(e.key==='Escape'){closeMenu();if(curRoute==='home')scanTo(0)}
+if(e.key==='Escape'){closeMenu();if(curRoute==='home')scanTo(1)}
 if(curRoute==='home'){
 if(e.repeat)return;
 if(e.key==='ArrowDown'||e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();scanStep(1)}
 else if(e.key==='ArrowUp'||e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();scanStep(-1)}
-else if(e.key==='Home'){e.preventDefault();scanTo(0)}}
+else if(e.key==='Home'){e.preventDefault();scanTo(1)}}
 });
 
 /* ---------- loader + init : particles form the sphere ---------- */
@@ -1560,12 +1584,6 @@ for(var k=0;k<stars.length;k++){var st=stars[k];
 ctx.globalAlpha=st.a*(1-ease*.55);ctx.fillStyle='#EDE6FA';
 ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,6.283);ctx.fill()}
 ctx.globalAlpha=1;
-/* orbit ring drawing itself */
-ctx.save();ctx.translate(c,c);ctx.rotate(-.30);
-ctx.strokeStyle='rgba(205,154,239,.55)';ctx.lineWidth=1.6;
-ctx.shadowColor='rgba(168,85,247,.9)';ctx.shadowBlur=12;
-ctx.beginPath();ctx.ellipse(0,0,R*1.34,R*1.34*.30,0,-Math.PI/2,-Math.PI/2+ease*Math.PI*2);ctx.stroke();
-ctx.restore();
 /* particles converge onto the rotating sphere */
 var ang=.6+t*2.4,ca=Math.cos(ang),sa=Math.sin(ang),tilt=.30,ct=Math.cos(tilt),stn=Math.sin(tilt);
 for(var m=0;m<pts.length;m++){var p=pts[m];
