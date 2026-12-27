@@ -210,11 +210,9 @@ border-color:var(--cat);border-style:solid;transition:border-color .5s}
 font-size:.64rem;font-weight:300;letter-spacing:.26em;color:color-mix(in srgb,var(--cat) 72%,#fff 28%)}
 .hud .h-top i{width:7px;height:7px;border-radius:50%;background:var(--cat);box-shadow:0 0 12px var(--cat);flex:none;animation:blink 1.8s ease infinite}
 .hud .h-top .h-code{margin-left:auto;color:rgba(216,203,242,.55)}
-.hud h2{font-family:'Michroma',sans-serif;font-size:1.14rem;font-weight:400;text-transform:uppercase;
-line-height:1.42;letter-spacing:.05em;color:#fff;margin:2px 0 6px;
-text-shadow:0 0 26px color-mix(in srgb,var(--cat) 65%,transparent)}
-.hud .h-phrase{font-family:'Exo 2',sans-serif;font-size:.86rem;font-weight:300;text-transform:uppercase;
-letter-spacing:.16em;line-height:1.75;color:color-mix(in srgb,var(--cat) 55%,#fff 45%)}
+.hud .h-phrase{font-family:'Exo 2',sans-serif;font-size:.94rem;font-weight:600;text-transform:uppercase;
+letter-spacing:.15em;line-height:1.7;color:color-mix(in srgb,var(--cat) 55%,#fff 45%);
+text-shadow:0 0 22px color-mix(in srgb,var(--cat) 55%,transparent)}
 .hud .h-inside{font-size:1rem;font-weight:300;line-height:1.65;letter-spacing:.015em;color:var(--ink2);margin:11px 0 4px}
 .hud .spec-rows{margin:10px 0 14px}
 .hud .spec-rows div{padding:4px 0;font-size:.85rem;font-weight:300}
@@ -256,14 +254,12 @@ background:linear-gradient(90deg,transparent,var(--cat));transition:width .8s va
 .hud{left:12px;right:12px;top:auto;width:auto;
 bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
 padding:15px 17px 14px}
-.hud h2{font-size:1rem;margin:8px 0 4px}
 .hud .h-inside{font-size:.86rem;margin:8px 0 2px}
 .hud .spec-rows{display:none}
 .hud .h-enter{margin-top:12px;min-height:48px}
 }
 @media(max-height:620px) and (min-width:681px){
 .hud{padding:14px 17px 13px}
-.hud h2{font-size:1.12rem}
 .hud .spec-rows{display:none}
 }
 @media(prefers-reduced-motion:reduce){
@@ -914,7 +910,6 @@ y:sysGeom.cy+(w.y-sysGeom.cy)*cam.z+cam.y+mousePar.y};
 function hudHTML(i){
 var p=PLANETS[i];
 return '<div class="h-body">'
-+'<h2>'+p.name+'</h2>'
 +'<div class="h-phrase">'+p.phrase+'</div>'
 +'<p class="h-inside">'+p.inside+'</p>'
 +specRows(p.rows)
