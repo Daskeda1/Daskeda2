@@ -398,17 +398,6 @@ box-shadow:0 22px 52px rgba(0,0,0,.58),0 0 36px color-mix(in srgb,var(--page) 30
 -webkit-mask-position:center;mask-position:center;
 -webkit-mask-size:contain;mask-size:contain;
 clip-path:inset(0 100% 0 0)}
-.swap-hint{position:absolute;left:50%;bottom:14px;transform:translate(-50%,8px);z-index:3;pointer-events:none;
-padding:7px 16px;border-radius:999px;background:rgba(8,4,20,.78);color:#fff;border:1px solid rgba(255,255,255,.35);
-backdrop-filter:blur(6px);
-font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;
-opacity:0;transition:opacity .25s,transform .3s var(--ease)}
-.logo-wall figure:hover .swap-hint,.logo-wall figure:focus-visible .swap-hint{opacity:1;transform:translate(-50%,0)}
-@media(hover:none){.swap-hint{opacity:.94;transform:translate(-50%,0)}}
-.logo-view{position:absolute;top:12px;inset-inline-end:12px;z-index:3;height:28px;padding:0 13px;border-radius:999px;
-border:1px solid rgba(255,255,255,.35);cursor:pointer;background:rgba(8,4,20,.78);color:#fff;backdrop-filter:blur(6px);
-font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;transition:transform .2s,background .2s}
-.logo-view:hover{transform:scale(1.07);background:rgba(8,4,20,.92)}
 /* Refresh slider below a set: press it, the knob slides across
    and another random set swaps in */
 .refresh-bar{max-width:620px;margin:38px auto 6px;text-align:center}
@@ -706,6 +695,11 @@ box-shadow:0 40px 110px rgba(0,0,0,.75),0 0 60px color-mix(in srgb,var(--page) 2
 <script src="assets-19.js"></script>
 <script src="assets-20.js"></script>
 <script src="assets-21.js"></script>
+<script src="assets-22.js"></script>
+<script src="assets-23.js"></script>
+<script src="assets-24.js"></script>
+<script src="assets-25.js"></script>
+<script src="assets-26.js"></script>
 <script>
 
 var PROJECTS=[
@@ -1870,15 +1864,15 @@ var LOGO_CREAM='#F9F2FD';
 /* each logo's main colour, measured from its cutout (logo-01..51):
    the dominant opaque colour, brand colour where text is neutral */
 var LOGO_MAIN=[
-'#414D38','#E4A739','#03203C','#B78D60','#C0A184','#D3A862','#AE219F','#1F5577','#BB7B7B','#182D3E',
-'#2E0643','#AF7A36','#895D3A','#28617E','#387478','#023874','#5A6B55','#A18308','#BEA07B','#0B2339',
-'#047A8E','#28617E','#08213D','#000000','#1D4D2A','#11B98A','#A7A574','#2E346B','#7A55CC','#E9661B',
-'#000000','#000000','#3C567B','#AA1329','#920F1C','#1C3E31','#11433B','#123D41','#425138','#4F222F',
-'#1C895F','#F08667','#B8312A','#2C205C','#4B2E25','#44232B','#F80D13','#606C5F','#392BEA','#000000',
-'#A17C4F'];
+'#414D38','#E5A739','#03213D','#B78D61','#C0A284','#D4A863','#AF229F','#205677','#BC7C7C','#192E3F',
+'#2E0643','#AA7532','#8A5D3B','#28627F','#387478','#023874','#5A6B56','#A28309','#BFA17C','#0C243A',
+'#047B8E','#28627F','#09223E','#000000','#1D4D2A','#11B98A','#A3A26F','#2F346B','#7B56CC','#E7651B',
+'#000000','#000000','#3D577C','#AA1329','#930F1C','#1C3F32','#11433C','#123E41','#425138','#4F2330',
+'#1B855D','#F07A5F','#B8322A','#2D215C','#4C2F26','#44242B','#F80D14','#616D5F','#3A2BEA','#000000',
+'#A27D4F'];
 function logoMain(src){
-var n=parseInt(src.replace(/\D/g,''),10);
-return LOGO_MAIN[n-1]||'#2E0643'}
+var n=LOGO_POOL.indexOf(src);
+return LOGO_MAIN[n]||'#2E0643'}
 function setLogoState(fig,swapped){
 fig.setAttribute('data-swapped',swapped?'1':'0');
 fig.setAttribute('aria-pressed',swapped?'true':'false');
@@ -1933,8 +1927,6 @@ return '<figure class="'+(swap?'swap-in':'rv')+'" tabindex="0" role="button" ari
 +'<span class="logo-mark"><img src="'+src+'" alt="Logo design by Mohamed Hassan, original colours" loading="lazy">'
 +'<span class="logo-cream" aria-hidden="true" '
 +'style="-webkit-mask-image:url('+src+');mask-image:url('+src+')"></span></span>'
-+'<span class="swap-hint">&#8646; Swap colours</span>'
-+'<button type="button" class="logo-view" aria-label="View larger" onclick="event.stopPropagation();openLBList(\'logos\','+i+')">VIEW</button>'
 +'</figure>'}).join('')}
 function viewLogos(){
 if(!LOGO_CURRENT.length){LOGO_CURRENT=pickSet(LOGO_POOL,[],10);logoSetNo=1}
