@@ -376,14 +376,26 @@ background:linear-gradient(90deg,transparent,var(--page),transparent)}
 .next-proj .np-img{width:190px;height:118px;object-fit:cover;border-radius:16px;border:1px solid color-mix(in srgb,var(--page) 45%,transparent)}
 
 /* logo wall / social / layout / posters */
-.logo-wall{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.logo-wall figure{border-radius:18px;overflow:hidden;cursor:pointer;position:relative;background:#0A0518;
-border:1px solid rgba(205,154,239,.16);transition:border-color .25s,transform .35s var(--ease),box-shadow .35s}
-.logo-wall figure:hover{border-color:color-mix(in srgb,var(--page) 70%,transparent);transform:translateY(-4px);
-box-shadow:0 22px 52px rgba(0,0,0,.58),0 0 36px color-mix(in srgb,var(--page) 28%,transparent)}
-.logo-wall img{width:100%;aspect-ratio:1;object-fit:cover}
-.logo-wall figcaption{position:absolute;bottom:10px;inset-inline-start:10px;border-radius:999px;background:rgba(3,1,10,.72);
-color:#fff;font-family:var(--mono);font-size:.54rem;letter-spacing:.16em;padding:4px 10px}
+.logo-wall{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.logo-wall figure{border-radius:20px;overflow:hidden;cursor:pointer;position:relative;background:#F9F2FD;aspect-ratio:4/3;
+display:flex;align-items:center;justify-content:center;
+border:1px solid rgba(205,154,239,.22);transition:border-color .25s,transform .35s var(--ease),box-shadow .35s,background .35s}
+.logo-wall figure:hover,.logo-wall figure.open{border-color:color-mix(in srgb,var(--page) 75%,transparent);transform:translateY(-4px);
+box-shadow:0 22px 52px rgba(0,0,0,.58),0 0 36px color-mix(in srgb,var(--page) 30%,transparent)}
+.logo-wall img{max-width:72%;max-height:68%;object-fit:contain;filter:drop-shadow(0 6px 18px rgba(20,5,40,.18))}
+.logo-picker{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;
+padding:10px 12px;border-radius:16px;background:rgba(8,3,20,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+border:1px solid rgba(205,154,239,.35);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .25s,transform .3s var(--ease);z-index:3}
+.logo-wall figure:hover .logo-picker,.logo-wall figure.open .logo-picker,.logo-wall figure:focus-within .logo-picker{opacity:1;transform:none;pointer-events:auto}
+.logo-picker .lp-label{font-family:var(--mono);font-size:.54rem;letter-spacing:.18em;color:#D9C8F5;text-transform:uppercase;margin-inline-end:2px}
+.logo-picker .sw{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.55);cursor:pointer;padding:0;transition:transform .15s,border-color .15s;flex:none}
+.logo-picker .sw:hover{transform:scale(1.18);border-color:#fff}
+.logo-picker .lp-custom{width:26px;height:26px;border-radius:50%;overflow:hidden;border:2px dashed rgba(255,255,255,.7);cursor:pointer;flex:none;position:relative;
+background:conic-gradient(#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}
+.logo-picker .lp-custom input{position:absolute;inset:-8px;width:60px;height:60px;opacity:0;cursor:pointer}
+.logo-picker .lp-btn{height:26px;min-width:26px;padding:0 9px;border-radius:999px;border:1px solid rgba(205,154,239,.55);background:transparent;color:#fff;
+font-family:var(--mono);font-size:.56rem;letter-spacing:.12em;cursor:pointer;transition:.2s}
+.logo-picker .lp-btn:hover{background:var(--page);color:#04020c;border-color:var(--page)}
 .cols{columns:3;column-gap:16px}
 .cols figure{break-inside:avoid;margin-bottom:16px;border-radius:18px;overflow:hidden;cursor:pointer;position:relative;background:#0A0518;
 border:1px solid rgba(205,154,239,.16);transition:border-color .25s,box-shadow .35s}
@@ -516,7 +528,7 @@ nav.main{display:none}.burger{display:block;margin-inline-start:auto}
 .case-grid{grid-template-columns:1fr;gap:26px}
 .about-grid{grid-template-columns:1fr;gap:40px}
 .portrait-plate{max-width:460px}
-.logo-wall{grid-template-columns:repeat(3,1fr)}
+.logo-wall{grid-template-columns:repeat(2,1fr)}
 .poster-grid{grid-template-columns:repeat(2,1fr)}
 .cols{columns:2}
 .foot-film{grid-template-columns:repeat(4,1fr)}
@@ -531,7 +543,7 @@ header{gap:12px;height:60px}
 .page-head h1{font-size:1.7rem}
 .idx-row{grid-template-columns:44px 1fr auto;gap:14px}
 .idx-row .c{display:none}
-.logo-wall{grid-template-columns:repeat(2,1fr)}
+.logo-wall{grid-template-columns:1fr}
 .job{grid-template-columns:1fr;gap:8px}
 .t-line .k{min-width:0;width:100%}
 .foot-film{grid-template-columns:repeat(4,1fr)}
@@ -564,7 +576,8 @@ transform:translate(16px,18px);opacity:0;transition:opacity .15s;white-space:now
 display:none;flex-direction:column;align-items:center;justify-content:center;padding:26px}
 #lb.open{display:flex}
 #lb img{max-width:min(1100px,94vw);max-height:78svh;object-fit:contain;border-radius:20px;
-border:1px solid color-mix(in srgb,var(--page) 50%,transparent);background:#0A0518;
+border:1px solid color-mix(in srgb,var(--page) 50%,transparent);background:#0A0518}
+#lb img.lb-logo{background:#F9F2FD;padding:28px;
 box-shadow:0 40px 110px rgba(0,0,0,.75),0 0 60px color-mix(in srgb,var(--page) 26%,transparent)}
 .lb-bar{display:flex;align-items:center;gap:14px;margin-top:22px;color:#EDE6FA}
 .lb-bar button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(205,154,239,.45);color:#fff;font-size:1.05rem;transition:.2s;background:rgba(10,5,24,.6)}
@@ -577,7 +590,7 @@ box-shadow:0 40px 110px rgba(0,0,0,.75),0 0 60px color-mix(in srgb,var(--page) 2
 .case-grid{grid-template-columns:1fr;gap:28px}
 .about-grid{grid-template-columns:1fr;gap:44px}
 .portrait-plate{max-width:440px;margin:0 auto;width:100%}
-.logo-wall{grid-template-columns:repeat(3,1fr)}
+.logo-wall{grid-template-columns:repeat(2,1fr)}
 .poster-grid{grid-template-columns:repeat(2,1fr)}
 .cols{columns:2}
 .foot-film{grid-template-columns:repeat(4,1fr)}
@@ -589,7 +602,7 @@ box-shadow:0 40px 110px rgba(0,0,0,.75),0 0 60px color-mix(in srgb,var(--page) 2
 .page-head{margin-bottom:42px}
 .arch-row{margin-bottom:60px}
 .spread{margin-bottom:52px}
-.logo-wall{grid-template-columns:repeat(2,1fr);gap:10px}
+.logo-wall{grid-template-columns:1fr;gap:12px}
 .job{grid-template-columns:1fr;gap:8px}
 .t-line .k{min-width:0;width:100%}
 .contact-panel{padding:8px 20px 20px;border-radius:22px}
@@ -652,10 +665,10 @@ var SOCIAL_GROUPS=[
 ['Campaigns',[A[85],A[86],A[87],A[88],A[89]]]];
 var SOCIAL_IMGS=SOCIAL_GROUPS.reduce(function(a,g){return a.concat(g[1])},[]);
 var LAYOUT_IMGS=[A[90],A[91],A[92],A[93],A[94],A[95],A[96],A[97],A[98],A[99],A[100],A[101],A[102],A[103]];
-var LOGO_IMGS=[A[104],A[105],A[106],A[107],A[108],A[109],A[110],A[111],A[112],A[113],A[114],A[115],A[116],A[117],A[118],A[119],A[120],A[121],A[122],A[123],A[124],A[125],A[126],A[127],A[128],A[129],A[130],A[131],A[132],A[133],A[134],A[135],A[136],A[137],A[138],A[139],A[140],A[141],A[142],A[143],A[144],A[145],A[146],A[147],A[148],A[149],A[150],A[151],A[152],A[153],A[154]];
-var PORTRAIT=A[155];
+var LOGO_IMGS=[A[104],A[105],A[106],A[107],A[108],A[109],A[110],A[111],A[112],A[113]];
+var PORTRAIT=A[114];
 var POSTER_IMGS=POSTERS.map(function(p){return p[0]});
-var CV=A[156];
+var CV=A[115];
 var lang='en'; /* English only */
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function pad(n){return (n<10?'0':'')+n}
@@ -700,7 +713,7 @@ home:'Home',all:'All',realEstate:'Real Estate',hospitality:'Hospitality',food:'F
 brandH:'A name, <em>before it’s spoken.</em>',brandLede:'Identities from Riyadh to Abu Dhabi.',
 sector:'Sector',location:'Location',year:'Year',deliverables:'Deliverables',identitySystem:'Identity system',files:'Files',
 viewProject:'View project',backToBrand:'All brand projects',theWork:'The work',nextProject:'Next project',caseFile:'CASE FILE',
-logosH:'One mark. <em>A thousand echoes.</em>',logosLede:'Drawn from the name.',
+logosH:'One mark. <em>A thousand echoes.</em>',logosLede:'Hover a mark — paint its background any colour.',
 socialH:'Stories that <em>stop thumbs.</em>',socialLede:'Made for the feed.',
 layoutH:'Paper that <em>carries weight.</em>',layoutLede:'Company profiles, bound with intent.',
 postersH:'Films that <em>never existed.</em>',postersLede:'Posters. No premieres.',
@@ -761,23 +774,23 @@ return '<nav class="sec-foot" aria-label="Section navigation">'+prevHtml
    is inside. Scroll travels planet to planet, camera easing toward
    each world. */
 var PLANETS=[
-{id:'brand', short:'BRANDING', name:'Brand Identity', c:'#A855F7', type:'sphere', tex:A[157], tint:.30, rot0:180, rotSp:6, r:1.36,
+{id:'brand', short:'BRANDING', name:'Brand Identity', c:'#A855F7', type:'sphere', tex:A[116], tint:.30, rot0:180, rotSp:6, r:1.36,
  phrase:'Before a name is spoken.', inside:'Riyadh, Madinah, Mecca, Abu Dhabi.',
  rows:[['Sectors','Real estate · Hotels · F&B · Tech']],
  a:[.180,.310], m:[.270,.150], sp:.0008},
-{id:'logos', short:'LOGOS', name:'Logos', c:'#22D3EE', type:'sphere', tex:A[158], tint:.16, rot0:420, rotSp:2.4, r:.68,
+{id:'logos', short:'LOGOS', name:'Logos', c:'#22D3EE', type:'sphere', tex:A[117], tint:.16, rot0:420, rotSp:2.4, r:.68,
  phrase:'One sign, remembered.', inside:'Latin, Arabic, monogram.',
  rows:[['Method','Drawn from the name']],
  a:[.505,.150], m:[.740,.215], sp:.0011},
-{id:'social', short:'SOCIAL', name:'Social Media', c:'#F472B6', type:'sphere', tex:A[159], tint:.26, rot0:90, rotSp:5, r:.94,
+{id:'social', short:'SOCIAL', name:'Social Media', c:'#F472B6', type:'sphere', tex:A[118], tint:.26, rot0:90, rotSp:5, r:.94,
  phrase:'A pause in the scroll.', inside:'Feed and campaign visuals.',
  rows:[['Sectors','Real estate · Hotels · Medical · F&B']],
  a:[.685,.195], m:[.280,.330], sp:.0010},
-{id:'layout', short:'PROFILES', name:'Profiles', c:'#2EE6A8', type:'sphere', tex:A[160], tint:.15, rot0:300, rotSp:3.4, r:.84,
+{id:'layout', short:'PROFILES', name:'Profiles', c:'#2EE6A8', type:'sphere', tex:A[119], tint:.15, rot0:300, rotSp:3.4, r:.84,
  phrase:'Weight you can hold.', inside:'Company profiles, editorial systems.',
  rows:[['Focus','Real-estate company profiles']],
  a:[.850,.345], m:[.750,.415], sp:.0007},
-{id:'posters', short:'POSTERS', name:'Posters', c:'#FF6B2C', type:'sphere', tex:A[161], tint:.13, rot0:560, rotSp:3, r:.90,
+{id:'posters', short:'POSTERS', name:'Posters', c:'#FF6B2C', type:'sphere', tex:A[120], tint:.13, rot0:560, rotSp:3, r:.90,
  phrase:'Stories never filmed.', inside:'Sci-fi, horror, drama, comedy.',
  rows:[['Mode','Self-initiated']],
  a:[.840,.725], m:[.270,.520], sp:.0009},
@@ -785,7 +798,7 @@ var PLANETS=[
  phrase:'The maker, briefly.', inside:'6+ years — Riyadh, Lavenir Almuteb Co.',
  rows:[['Base','Riyadh, Saudi Arabia'],['Experience','6 years']],
  a:[.500,.505], m:[.500,.420], sp:0},
-{id:'contact', short:'CONTACT', name:'Contact', c:'#FBBF24', type:'ringed', tex:A[162], tint:.10, rot0:240, rotSp:5, r:.98,
+{id:'contact', short:'CONTACT', name:'Contact', c:'#FBBF24', type:'ringed', tex:A[121], tint:.10, rot0:240, rotSp:5, r:.98,
  phrase:'Begin with a word.', inside:'Email, WhatsApp and CV — open for projects.',
  rows:[['Channel','Email / WhatsApp'],['Status','Open for projects']],
  a:[.265,.790], m:[.380,.650], sp:.0007}
@@ -1669,9 +1682,19 @@ return '<div class="page"><div class="wrap">'
 }
 
 /* ---------- logos / social / layout / posters ---------- */
+var LOGO_SWATCHES=['#F9F2FD','#FFFFFF','#0A0518','#6C00C8','#22D3EE','#0E7C6B','#C69A4A','#C0392B','#1D4ED8','#F2C94C'];
+function setLogoBg(el,color){var f=el.closest('figure');if(f)f.style.background=color}
+function resetLogoBg(el){var f=el.closest('figure');if(f)f.style.background=''}
 function viewLogos(){
+var sw=LOGO_SWATCHES.map(function(c){return '<button type="button" class="sw" style="background:'+c+'" aria-label="Background '+c+'" onclick="setLogoBg(this,\''+c+'\')"></button>'}).join('');
 var wall='<div class="logo-wall">'+LOGO_IMGS.map(function(src,i){
-return '<figure class="rv" onclick="openLBList(\'logos\','+i+')" data-cursor="'+t('cursorView')+'"><img src="'+src+'" alt="Logo design by Mohamed Hassan" loading="lazy"></figure>'}).join('')+'</div>';
+return '<figure class="rv" tabindex="0" onclick="this.classList.toggle(\'open\')">'
++'<img src="'+src+'" alt="Logo design by Mohamed Hassan" loading="lazy">'
++'<div class="logo-picker" onclick="event.stopPropagation()"><span class="lp-label">Background</span>'+sw
++'<label class="lp-custom" title="Any colour"><input type="color" value="#6C00C8" oninput="setLogoBg(this,this.value)" aria-label="Custom background colour"></label>'
++'<button type="button" class="lp-btn" onclick="resetLogoBg(this)">RESET</button>'
++'<button type="button" class="lp-btn" aria-label="View larger" onclick="openLBList(\'logos\','+i+')">VIEW</button>'
++'</div></figure>'}).join('')+'</div>';
 return '<div class="page"><div class="wrap">'+pageHead('logos',t('logosH'),t('logosLede'))+wall+sectionFoot('logos')+'</div></div>';
 }
 function viewSocial(){
@@ -1790,10 +1813,10 @@ if(kind==='logos'){lbList=LOGO_IMGS;lbCaps=LOGO_IMGS.map(function(){return 'Logo
 else if(kind==='social'){lbList=SOCIAL_IMGS;lbCaps=SOCIAL_IMGS.map(function(){return 'Social media design'})}
 else if(kind==='layout'){lbList=LAYOUT_IMGS;lbCaps=LAYOUT_IMGS.map(function(){return 'Company profile'})}
 else{lbList=POSTER_IMGS;lbCaps=POSTERS.map(function(p,j){return p[1]})}
-lbIdx=i;showLB();
+lbIdx=i;document.getElementById('lb-img').classList.toggle('lb-logo',kind==='logos');showLB();
 }
 function openLB(pid,i){var p=PROJECTS.find(function(x){return x.id===pid});
-lbList=p.imgs;lbCaps=p.imgs.map(function(){return pname(p)});
+lbList=p.imgs;lbCaps=p.imgs.map(function(){return pname(p)});document.getElementById('lb-img').classList.remove('lb-logo');
 lbIdx=i;showLB()}
 function showLB(){
 document.getElementById('lb-img').src=lbList[lbIdx];
