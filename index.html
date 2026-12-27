@@ -773,11 +773,11 @@ var PLANETS=[
  phrase:'A pause in the scroll.', inside:'30 visuals — feed and campaign.',
  rows:[['Posts','30 visuals'],['Sectors','Real estate · Hotels · Medical · F&B']],
  a:[.685,.195], m:[.280,.330], sp:.0010},
-{id:'layout', short:'PROFILES', name:'Profiles', c:'#2DD4BF', type:'sphere', tex:A[162], tint:.15, rot0:300, rotSp:3.4, r:.84,
+{id:'layout', short:'PROFILES', name:'Profiles', c:'#2EE6A8', type:'sphere', tex:A[162], tint:.15, rot0:300, rotSp:3.4, r:.84,
  phrase:'Weight you can hold.', inside:'14 company profiles — editorial systems.',
  rows:[['Profiles','14 spreads'],['Focus','Real-estate company profiles']],
  a:[.850,.345], m:[.750,.415], sp:.0007},
-{id:'posters', short:'POSTERS', name:'Posters', c:'#FB923C', type:'sphere', tex:A[163], tint:.13, rot0:560, rotSp:3, r:.90,
+{id:'posters', short:'POSTERS', name:'Posters', c:'#FF6B2C', type:'sphere', tex:A[163], tint:.13, rot0:560, rotSp:3, r:.90,
  phrase:'Stories never filmed.', inside:'8 posters — sci-fi, horror, drama, comedy.',
  rows:[['Films','08 imagined'],['Mode','Self-initiated']],
  a:[.840,.725], m:[.270,.520], sp:.0009},
@@ -785,24 +785,57 @@ var PLANETS=[
  phrase:'The maker, briefly.', inside:'6+ years — Riyadh, Lavenir Almuteb Co.',
  rows:[['Base','Riyadh, Saudi Arabia'],['Experience','6 years']],
  a:[.500,.505], m:[.500,.420], sp:0},
-{id:'contact', short:'CONTACT', name:'Contact', c:'#A3E635', type:'ringed', tex:A[164], tint:.10, rot0:240, rotSp:5, r:.98,
+{id:'contact', short:'CONTACT', name:'Contact', c:'#FBBF24', type:'ringed', tex:A[164], tint:.10, rot0:240, rotSp:5, r:.98,
  phrase:'Begin with a word.', inside:'Email, WhatsApp and CV — open for projects.',
  rows:[['Channel','Email / WhatsApp'],['Status','Open for projects']],
  a:[.265,.790], m:[.380,.650], sp:.0007}
 ];
 var ORB_CATS=PLANETS.map(function(p){return {c:p.c}});
 /* realistic planet surfaces (Solar System Scope textures, CC BY):
-   each equirectangular map is tripled side by side so the sphere
-   renderer can wrap longitude without a seam */
+   each equirectangular map is recoloured into its category colour —
+   the same colour as its atmosphere glow and HUD — by mapping the
+   photographic luminance (auto-levelled, so dark Neptune and pale
+   Uranus both use the full ramp) through a deep→base→highlight
+   ramp of that colour. Every crater, band and cloud keeps its
+   detail and shading; only the hue becomes the planet's own, so
+   the six worlds read as six clearly different colours. The map
+   is then tripled side by side so the sphere renderer can wrap
+   longitude without a seam. */
 PLANETS.forEach(function(p){
 if(!p.tex)return;
 var im=new Image();
 im.onload=function(){
+var W=im.naturalWidth,H=im.naturalHeight;
+var src=document.createElement('canvas');src.width=W;src.height=H;
+var sx=src.getContext('2d');sx.drawImage(im,0,0);
+var img=sx.getImageData(0,0,W,H),d=img.data,n=W*H;
+var lum=new Float32Array(n),hist=new Uint32Array(256);
+for(var i=0;i<n;i++){
+var L=.2126*d[i*4]+.7152*d[i*4+1]+.0722*d[i*4+2];
+lum[i]=L;hist[Math.min(255,L|0)]++;
+}
+var lo=0,hi=255,acc=0;
+for(var b=0;b<256;b++){acc+=hist[b];if(acc>=n*.015){lo=b;break}}
+acc=0;
+for(var b2=255;b2>=0;b2--){acc+=hist[b2];if(acc>=n*.015){hi=b2;break}}
+if(hi-lo<48){var mid=(lo+hi)/2;lo=Math.max(0,mid-24);hi=Math.min(255,mid+24)}
+var base=hexRGB(p.c);
+var stops=[[0,mixRGB(base,[5,2,14],.80)],[.36,mixRGB(base,[8,4,18],.42)],
+[.62,base],[.85,mixRGB(base,[255,255,255],.36)],[1,mixRGB(base,[255,255,255],.72)]];
+for(var j=0;j<n;j++){
+var t=(lum[j]-lo)/(hi-lo);t=t<0?0:t>1?1:t;t=Math.pow(t,.92);
+var s=0;while(s<stops.length-2&&t>stops[s+1][0])s++;
+var a=stops[s],z=stops[s+1],f=(t-a[0])/(z[0]-a[0]);
+d[j*4]=a[1][0]+(z[1][0]-a[1][0])*f;
+d[j*4+1]=a[1][1]+(z[1][1]-a[1][1])*f;
+d[j*4+2]=a[1][2]+(z[1][2]-a[1][2])*f;
+}
+sx.putImageData(img,0,0);
 var c=document.createElement('canvas');
-c.width=im.naturalWidth*3;c.height=im.naturalHeight;
+c.width=W*3;c.height=H;
 var cx=c.getContext('2d');
-cx.drawImage(im,0,0);cx.drawImage(im,im.naturalWidth,0);cx.drawImage(im,im.naturalWidth*2,0);
-p.texCanvas=c;p.texW=im.naturalWidth;p.texH=im.naturalHeight;
+cx.drawImage(src,0,0);cx.drawImage(src,W,0);cx.drawImage(src,W*2,0);
+p.texCanvas=c;p.texW=W;p.texH=H;
 };
 im.src=p.tex;p.img=im;
 });
@@ -941,7 +974,7 @@ function seeded(seed){return function(){seed=(seed*48271)%2147483647;return seed
    drawn behind the planet, then again in front of its lower half */
 function drawRing(ctx,x,y,r,base,front){
 ctx.save();ctx.translate(x,y);ctx.rotate(-.42);
-var ivory=mixRGB([233,221,198],base,.16);
+var ivory=mixRGB([233,221,198],base,.48);
 var bands=[[1.26,.09,.30],[1.40,.15,.52],[1.60,.19,.64],[1.83,.06,.14],[1.94,.15,.46],[2.13,.10,.30],[2.27,.05,.15]];
 for(var i=0;i<bands.length;i++){var b=bands[i];
 ctx.strokeStyle=rgba(ivory,b[2]*(front?1:.82));
@@ -1073,8 +1106,9 @@ ctx.restore();
    foreshorten toward the limb exactly as they do on a globe; the
    map drifts slowly so each world visibly rotates. Spherical
    shading — terminator toward the centre light, fresnel limb,
-   atmosphere glow — is layered over the texture, with only a
-   whisper of the category colour so the world stays itself. */
+   atmosphere glow — is layered over the texture, which is
+   recoloured into the category colour itself (see the loader),
+   so planet, glow and HUD all share one distinct hue. */
 function drawPlanetBody(ctx,p,x,y,r,time,active){
 var base=hexRGB(p.c);
 var hi=mixRGB(base,[255,255,255],.55),deep=mixRGB(base,[4,2,12],.72);
@@ -1113,9 +1147,10 @@ bg.addColorStop(.82,rgba(deep,1));
 bg.addColorStop(1,'rgba(2,1,8,1)');
 ctx.fillStyle=bg;ctx.fillRect(x-r,y-r,r*2,r*2);
 }
-/* a whisper of category colour over the real surface */
+/* the surface already wears the category colour; a light overlay
+   of the same hue deepens it without washing out the detail */
 ctx.globalCompositeOperation='overlay';
-ctx.fillStyle=rgba(base,p.tint||.15);
+ctx.fillStyle=rgba(base,(p.tint||.15)*.45);
 ctx.fillRect(x-r,y-r,r*2,r*2);
 ctx.globalCompositeOperation='source-over';
 if(!active){ctx.fillStyle='rgba(2,1,10,.13)';ctx.fillRect(x-r,y-r,r*2,r*2)}
