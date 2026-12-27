@@ -394,7 +394,7 @@ background:var(--ink,transparent);opacity:0;transition:opacity .45s,background-c
 -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
 -webkit-mask-position:center;mask-position:center;
 -webkit-mask-size:contain;mask-size:contain}
-.logo-wall figure.recolored::after{opacity:.9}
+.logo-wall figure.recolored::after{opacity:.97}
 .logo-wall figure.recolored img{filter:drop-shadow(0 8px 22px var(--logo-shadow,rgba(20,5,40,.28)))}
 .logo-picker{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;
 padding:10px 12px;border-radius:16px;background:rgba(8,3,20,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
@@ -1716,11 +1716,14 @@ return '<div class="page"><div class="wrap">'
 
 /* ---------- logos / social / layout / posters ---------- */
 /* Colour triangle (triadic harmony): the background hue's partners
-   sit 120° and 240° away on the wheel. The logo takes whichever
-   partner looks best on that background — every candidate is tried
-   as a soft pastel and as a deep shade, scored on real WCAG
-   contrast plus a small beauty bias toward the families that read
-   premium as ink (cream-gold, teal-sky, lavender, blush). */
+   sit 120° and 240° away on the wheel. The logo always takes a
+   VIVID partner colour — saturation stays at 90–97% and lightness
+   inside 30–66%, so the mark is never near-white, near-black or
+   washed pastel; lightness moves only as far as contrast needs.
+   Candidates are scored on real WCAG contrast (capped, so the
+   most luminous partner does not win everywhere) plus a beauty
+   bias toward the families that read premium as ink (gold,
+   teal, blue-violet, coral). */
 function hslRgb(h,s,l){h=((h%360)+360)%360;s/=100;l/=100;
 var c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2,r,g,b;
 if(h<60){r=c;g=x;b=0}else if(h<120){r=x;g=c;b=0}else if(h<180){r=0;g=c;b=x}
@@ -1734,7 +1737,7 @@ return[h,d?d/(1-Math.abs(2*l-1))*100:0,l*100];}
 function lum(rgb){function lin(c){c/=255;return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4)}
 return .2126*lin(rgb[0])+.7152*lin(rgb[1])+.0722*lin(rgb[2]);}
 function angDiff(a,b){var d=Math.abs(a-b)%360;return d>180?360-d:d;}
-function beautyBonus(h){var bumps=[[45,.55,26],[182,.38,24],[255,.42,26],[335,.32,22]],s=0;
+function beautyBonus(h){var bumps=[[42,.65,30],[185,.55,28],[252,.6,30],[355,.45,24],[320,.3,22]],s=0;
 for(var i=0;i<bumps.length;i++){var d=angDiff(h,bumps[i][0]);s+=bumps[i][1]*Math.exp(-(d*d)/(2*bumps[i][2]*bumps[i][2]));}
 return s;}
 /* Background for a slider hue: lightness eased per hue so yellows go
@@ -1747,12 +1750,17 @@ function triadInk(bgHue,bgRgb){
 var bgL=lum(bgRgb),best=null;
 [120,240].forEach(function(off){
 var h=(bgHue+off)%360;
-[[90,72,1.1],[83,62,.55],[75,55,-.2],[16,68,.05],[24,60,0],[32,55,-.3]].forEach(function(v){
-var rgb=hslRgb(h,v[1],v[0]),L=lum(rgb);
+/* vivid only: lightness 30–66% (deep jewel to bright coral/mint),
+   saturation 90–97% — never a near-white or near-black mark */
+[30,36,42,48,54,60,66].forEach(function(l){
+var s=(l<=42||l>=66)?97:90;
+var rgb=hslRgb(h,s,l),L=lum(rgb);
 var cr=(Math.max(L,bgL)+.05)/(Math.min(L,bgL)+.05);
 /* contrast counts up to legible, then beauty decides — otherwise
-   the highest-luminance partner (mint) wins on every background */
-var score=Math.min(cr,4.2)-(cr<3?(3-cr)*2.2:0)+v[2]+beautyBonus(h)*1.6;
+   the highest-luminance partner (mint) wins on every background.
+   Mid lightness is preferred: the richest, most saturated read. */
+var vivid=.6-Math.abs(l-55)*.03;
+var score=Math.min(cr,3)*.85-(cr<2.5?(2.5-cr)*2.4:0)+vivid+beautyBonus(h)*2;
 if(!best||score>best.score)best={score:score,hue:h,rgb:rgb,off:off};});});
 return best;}
 function applyLogoBg(f,bgCss,bgHue,bgRgb){
@@ -1764,8 +1772,8 @@ f.classList.add('recolored');
 var dots=f.querySelectorAll('.lp-triad i');
 if(dots.length===3){
 dots[0].style.background='hsl('+Math.round(bgHue)+' 76% 50%)';
-dots[1].style.background='hsl('+Math.round((bgHue+120)%360)+' 72% 62%)';
-dots[2].style.background='hsl('+Math.round((bgHue+240)%360)+' 72% 62%)';
+dots[1].style.background='hsl('+Math.round((bgHue+120)%360)+' 90% 54%)';
+dots[2].style.background='hsl('+Math.round((bgHue+240)%360)+' 90% 54%)';
 dots[1].classList.toggle('on',k.off===120);
 dots[2].classList.toggle('on',k.off===240);}}
 function rgbHex(rgb){return '#'+rgb.map(function(c){return ('0'+c.toString(16)).slice(-2)}).join('');}
@@ -1797,7 +1805,7 @@ if(slider){slider.value=270;slider.style.setProperty('--thumb','#6C00C8');}
 var custom=f.querySelector('.lp-custom input');if(custom)custom.value='#6C00C8';
 var dots=f.querySelectorAll('.lp-triad i');
 if(dots.length===3){dots[0].style.background='hsl(270 76% 50%)';
-dots[1].style.background='hsl(30 72% 62%)';dots[2].style.background='hsl(150 72% 62%)';
+dots[1].style.background='hsl(30 90% 54%)';dots[2].style.background='hsl(150 90% 54%)';
 dots[1].classList.add('on');dots[2].classList.remove('on');}}
 function viewLogos(){
 var wall='<div class="logo-wall">'+LOGO_IMGS.map(function(src,i){
@@ -1807,7 +1815,7 @@ return '<figure class="rv" tabindex="0" style="--logo:url('+src+')" onclick="thi
 +'<input type="range" class="lp-slider" min="0" max="360" step="1" value="270" aria-label="Background colour" '
 +'oninput="setLogoHue(this)" onchange="endLogoSlide(this)">'
 +'<span class="lp-triad" title="Colour triangle — the logo takes the best partner"><b>△</b>'
-+'<i style="background:hsl(270 76% 50%)"></i><i class="on" style="background:hsl(30 72% 62%)"></i><i style="background:hsl(150 72% 62%)"></i></span>'
++'<i style="background:hsl(270 76% 50%)"></i><i class="on" style="background:hsl(30 90% 54%)"></i><i style="background:hsl(150 90% 54%)"></i></span>'
 +'<label class="lp-custom" title="Any colour"><input type="color" value="#6C00C8" oninput="setLogoBg(this,this.value)" aria-label="Custom background colour"></label>'
 +'<button type="button" class="lp-btn" onclick="resetLogoBg(this)">RESET</button>'
 +'<button type="button" class="lp-btn" aria-label="View larger" onclick="openLBList(\'logos\','+i+')">VIEW</button>'
