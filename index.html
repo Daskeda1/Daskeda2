@@ -189,11 +189,11 @@ box-shadow:0 0 20px color-mix(in srgb,var(--pc) 40%,transparent)}
 /* Mohamed's own logo icon, centred inside the About circle */
 .planet.center .p-logo{position:absolute;left:50%;top:calc(var(--d,80px)/2);
 width:calc(var(--d,80px)*.70);max-width:none;transform:translate(-50%,-50%);
-pointer-events:none;opacity:.55;mix-blend-mode:screen;
-filter:brightness(1.12) saturate(1.05) drop-shadow(0 0 16px rgba(192,132,252,.45));
+pointer-events:none;opacity:.38;mix-blend-mode:screen;
+filter:brightness(0) invert(1) drop-shadow(0 0 14px rgba(255,255,255,.35));
 transition:opacity .45s ease,filter .45s ease}
-.planet.center.active .p-logo,.planet.center:hover .p-logo{opacity:.68;
-filter:brightness(1.22) saturate(1.1) drop-shadow(0 0 22px rgba(192,132,252,.6))}
+.planet.center.active .p-logo,.planet.center:hover .p-logo{opacity:.54;
+filter:brightness(0) invert(1) drop-shadow(0 0 20px rgba(255,255,255,.5))}
 
 /* the space HUD menu */
 .hud{position:absolute;z-index:10;left:0;top:0;width:min(302px,86vw);will-change:transform;
@@ -760,23 +760,23 @@ return '<nav class="sec-foot" aria-label="Section navigation">'+prevHtml
    is inside. Scroll travels planet to planet, camera easing toward
    each world. */
 var PLANETS=[
-{id:'brand', short:'BRANDING', name:'Brand Identity', c:'#A855F7', type:'banded',  r:1.28,
+{id:'brand', short:'BRANDING', name:'Brand Identity', c:'#A855F7', type:'banded',  r:1.36,
  phrase:'Before a name is spoken.', inside:'12 identities — Riyadh, Madinah, Mecca, Abu Dhabi.',
  rows:[['Projects','12 identities'],['Sectors','Real estate · Hotels · F&B · Tech']],
  a:[.180,.310], m:[.270,.150], sp:.0008},
-{id:'logos', short:'LOGOS', name:'Logos', c:'#22D3EE', type:'crater', r:.74,
+{id:'logos', short:'LOGOS', name:'Logos', c:'#22D3EE', type:'crater', r:.68,
  phrase:'One sign, remembered.', inside:'51 marks — Latin, Arabic, monogram.',
  rows:[['Marks','51 logos'],['Method','Drawn from the name']],
  a:[.505,.150], m:[.740,.215], sp:.0011},
-{id:'social', short:'SOCIAL', name:'Social Media', c:'#F472B6', type:'storm', r:.96,
+{id:'social', short:'SOCIAL', name:'Social Media', c:'#F472B6', type:'storm', r:.94,
  phrase:'A pause in the scroll.', inside:'30 visuals — feed and campaign.',
  rows:[['Posts','30 visuals'],['Sectors','Real estate · Hotels · Medical · F&B']],
  a:[.685,.195], m:[.280,.330], sp:.0010},
-{id:'layout', short:'PROFILES', name:'Profiles', c:'#2DD4BF', type:'ice', r:.86,
+{id:'layout', short:'PROFILES', name:'Profiles', c:'#2DD4BF', type:'ice', r:.84,
  phrase:'Weight you can hold.', inside:'14 company profiles — editorial systems.',
  rows:[['Profiles','14 spreads'],['Focus','Real-estate company profiles']],
  a:[.850,.345], m:[.750,.415], sp:.0007},
-{id:'posters', short:'POSTERS', name:'Posters', c:'#FB923C', type:'volcanic', r:.92,
+{id:'posters', short:'POSTERS', name:'Posters', c:'#FB923C', type:'volcanic', r:.90,
  phrase:'Stories never filmed.', inside:'8 posters — sci-fi, horror, drama, comedy.',
  rows:[['Films','08 imagined'],['Mode','Self-initiated']],
  a:[.840,.725], m:[.270,.520], sp:.0009},
@@ -784,7 +784,7 @@ var PLANETS=[
  phrase:'The maker, briefly.', inside:'6+ years — Riyadh, Lavenir Almuteb Co.',
  rows:[['Base','Riyadh, Saudi Arabia'],['Experience','6 years']],
  a:[.500,.505], m:[.500,.420], sp:0},
-{id:'contact', short:'CONTACT', name:'Contact', c:'#A3E635', type:'ringed', r:1.00,
+{id:'contact', short:'CONTACT', name:'Contact', c:'#A3E635', type:'ringed', r:.98,
  phrase:'Begin with a word.', inside:'Email, WhatsApp and CV — open for projects.',
  rows:[['Channel','Email / WhatsApp'],['Status','Open for projects']],
  a:[.265,.790], m:[.380,.650], sp:.0007}
@@ -909,13 +909,13 @@ FEATURES[p.id]=f;
 function wrapU(u){return ((u+1)%2+2)%2-1}
 function limbFade(u){return Math.max(0,1-Math.pow(Math.abs(u),3))}
 function drawRing(ctx,x,y,r,base,front){
-ctx.save();ctx.translate(x,y);ctx.rotate(-.30);
-var bands=[[1.42,.10,.30],[1.62,.16,.52],[1.86,.09,.38],[2.04,.05,.22]];
+ctx.save();ctx.translate(x,y);ctx.rotate(-.44);
+var bands=[[1.38,.07,.34],[1.56,.13,.58],[1.84,.06,.30],[2.02,.15,.46],[2.30,.05,.24],[2.48,.03,.14]];
 for(var i=0;i<bands.length;i++){var b=bands[i];
 ctx.strokeStyle=rgba(mixRGB(base,[255,255,255],.45),b[2]);
 ctx.lineWidth=r*b[1];
 ctx.beginPath();
-ctx.ellipse(0,0,r*b[0],r*b[0]*.30,0,front?0:Math.PI,front?Math.PI:Math.PI*2);
+ctx.ellipse(0,0,r*b[0],r*b[0]*.26,0,front?0:Math.PI,front?Math.PI:Math.PI*2);
 ctx.stroke();}
 ctx.restore();
 }
@@ -1037,6 +1037,115 @@ ctx.fillStyle=ng;ctx.beginPath();ctx.arc(nx,ny,r*.11,0,6.283);ctx.fill();
 ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(nx,ny,Math.max(1.6,r*.022),0,6.283);ctx.fill();}
 ctx.restore();
 }
+
+/* Each world its own silhouette, not just its own colour:
+   banded = oblate giant, crater = lumpy rock, storm = tall swirl,
+   ice = faceted crystal, volcanic = jagged rock, ringed = wide rings. */
+var SHAPE={banded:{tilt:-.17,sx:1.07,sy:.89},crater:{tilt:.28,sx:1,sy:.94},
+storm:{tilt:.24,sx:.95,sy:1.05},ice:{tilt:-.34,sx:.97,sy:1.03},
+volcanic:{tilt:.14,sx:1.02,sy:.96},ringed:{tilt:-.10,sx:1,sy:.93}};
+function planetPath(ctx,p,x,y,r){
+ctx.beginPath();
+if(p.type==='crater'||p.type==='volcanic'){
+var amp=p.type==='volcanic'?.085:.055;
+for(var i=0;i<=72;i++){var a=i/72*6.283;
+var w=p.type==='volcanic'
+?1+amp*Math.sin(a*4+1.3)+amp*.7*Math.sin(a*7+.4)+amp*.45*Math.abs(Math.sin(a*11))
+:1+amp*Math.sin(a*3+.8)+amp*.8*Math.sin(a*5+2.1)+amp*.4*Math.sin(a*9);
+var px=x+Math.cos(a)*r*w,py=y+Math.sin(a)*r*w;
+if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)}
+ctx.closePath();return}
+if(p.type==='ice'){ /* faceted crystal outline */
+for(var k=0;k<16;k++){var a2=k/16*6.283,rr=r*(k%2?.945:1.005);
+var qx=x+Math.cos(a2)*rr,qy=y+Math.sin(a2)*rr;
+if(k===0)ctx.moveTo(qx,qy);else ctx.lineTo(qx,qy)}
+ctx.closePath();return}
+ctx.arc(x,y,r,0,6.283);
+}
+function drawMoon(ctx,mx,my,mr,base,hi){
+var g=ctx.createRadialGradient(mx-mr*.4,my-mr*.4,mr*.1,mx,my,mr*1.15);
+g.addColorStop(0,rgba(mixRGB(base,[255,255,255],.65),1));
+g.addColorStop(.6,rgba(mixRGB(base,[255,255,255],.18),1));
+g.addColorStop(1,rgba(mixRGB(base,[4,2,12],.7),1));
+ctx.fillStyle=g;ctx.beginPath();ctx.arc(mx,my,mr,0,6.283);ctx.fill();
+ctx.fillStyle='rgba(4,2,14,.35)';
+ctx.beginPath();ctx.arc(mx-mr*.3,my+mr*.15,mr*.22,0,6.283);ctx.fill();
+ctx.beginPath();ctx.arc(mx+mr*.35,my-mr*.3,mr*.15,0,6.283);ctx.fill();
+ctx.strokeStyle=rgba(hi,.55);ctx.lineWidth=1;
+ctx.beginPath();ctx.arc(mx,my,mr-.5,Math.PI*.9,Math.PI*1.75);ctx.stroke();
+}
+function drawPlanetExtras(ctx,p,x,y,r,time,active,base,hi){
+var t=reduced?0:time;
+if(p.type==='banded'){ /* one moon on a tilted orbit */
+var a=t*.35+1.2,mx=x+Math.cos(a)*r*1.62,my=y+Math.sin(a)*r*.62-r*.18;
+ctx.strokeStyle=rgba(hi,.16);ctx.lineWidth=1;ctx.setLineDash([3,6]);
+ctx.save();ctx.translate(x,y-r*.18);ctx.rotate(-.17);
+ctx.beginPath();ctx.ellipse(0,0,r*1.62,r*.62,0,0,6.283);ctx.stroke();ctx.restore();
+ctx.setLineDash([]);
+drawMoon(ctx,mx,my,r*.20,base,hi);
+}
+if(p.type==='crater'){ /* tiny companion rock */
+var a2=-t*.55+4,mx2=x+Math.cos(a2)*r*1.7,my2=y+Math.sin(a2)*r*.95;
+ctx.save();ctx.translate(mx2,my2);ctx.rotate(t*.4);
+ctx.fillStyle=rgba(mixRGB(base,[255,255,255],.25),1);
+ctx.beginPath();
+for(var i=0;i<7;i++){var aa=i/7*6.283,rr=r*.17*(i%2?.72:1);
+var px=Math.cos(aa)*rr,py=Math.sin(aa)*rr;
+if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)}
+ctx.closePath();ctx.fill();
+ctx.strokeStyle=rgba(hi,.6);ctx.lineWidth=1;ctx.stroke();ctx.restore();
+}
+if(p.type==='storm'){ /* spiral arms + two small moons */
+ctx.save();ctx.translate(x,y);ctx.rotate(t*.22);
+for(var arm=0;arm<2;arm++){
+ctx.strokeStyle=rgba(hi,.34);ctx.lineWidth=Math.max(1.4,r*.045);ctx.lineCap='round';
+ctx.beginPath();
+for(var s2=0;s2<=30;s2++){var f=s2/30,ang=arm*Math.PI+f*2.5,rad=r*(1.04+f*.62);
+var px2=Math.cos(ang)*rad,py2=Math.sin(ang)*rad*.82;
+if(s2===0)ctx.moveTo(px2,py2);else ctx.lineTo(px2,py2)}
+ctx.stroke();}
+ctx.restore();
+var a3=t*.5,mx3=x+Math.cos(a3)*r*1.78,my3=y+Math.sin(a3)*r*1.05;
+drawMoon(ctx,mx3,my3,r*.13,base,hi);
+drawMoon(ctx,x-Math.cos(a3)*r*1.55,y-Math.sin(a3)*r*.92,r*.09,base,hi);
+}
+if(p.type==='ice'){ /* crystal shards breaking the outline + sparkles */
+ctx.save();ctx.translate(x,y);ctx.rotate(-.34);
+var shards=[[-.55,-.88,.34,-.25],[.1,-1.0,.44,.05],[.68,-.74,.3,.4],[-.2,.96,.3,3.0],[.55,.84,.26,2.7]];
+for(var si=0;si<shards.length;si++){var sh=shards[si];
+ctx.save();ctx.translate(sh[0]*r,sh[1]*r);ctx.rotate(sh[3]);
+var sg3=ctx.createLinearGradient(0,0,0,-sh[2]*r);
+sg3.addColorStop(0,rgba(base,.9));sg3.addColorStop(1,'rgba(240,255,252,.95)');
+ctx.fillStyle=sg3;ctx.beginPath();
+ctx.moveTo(-r*.09,0);ctx.lineTo(0,-sh[2]*r);ctx.lineTo(r*.09,0);ctx.closePath();ctx.fill();
+ctx.strokeStyle='rgba(255,255,255,.65)';ctx.lineWidth=1;ctx.stroke();ctx.restore();}
+ctx.restore();
+for(var sp3=0;sp3<5;sp3++){
+var sa2=sp3*1.7+t*.3,sx3=x+Math.cos(sa2)*r*1.28,sy3=y+Math.sin(sa2)*r*1.12;
+var tw=reduced?.7:.4+.6*Math.abs(Math.sin(t*1.6+sp3*2.1)),len=r*.13*tw;
+ctx.strokeStyle=rgba([235,255,252],.8*tw);ctx.lineWidth=1.2;ctx.lineCap='round';
+ctx.beginPath();ctx.moveTo(sx3-len,sy3);ctx.lineTo(sx3+len,sy3);
+ctx.moveTo(sx3,sy3-len);ctx.lineTo(sx3,sy3+len);ctx.stroke();}
+}
+if(p.type==='volcanic'){ /* rising embers + smoke plume */
+for(var e=0;e<16;e++){
+var ph=((t*.14+e/16)%1),ex=x+Math.sin(e*2.4+t*.8)*r*.55*(0.4+ph);
+var ey=y-r*.75-ph*r*1.15;
+ctx.fillStyle=rgba([255,170,70],(1-ph)*.85);
+ctx.beginPath();ctx.arc(ex,ey,Math.max(.8,r*.028*(1-ph*.5)),0,6.283);ctx.fill();}
+for(var sm=0;sm<4;sm++){
+var sph=((t*.07+sm/4)%1),smx=x+r*.18+Math.sin(sm*3+t*.5)*r*.22+sph*r*.5;
+var smy=y-r*.92-sph*r*.85,smr=r*(.16+sph*.3);
+var smg=ctx.createRadialGradient(smx,smy,0,smx,smy,smr);
+smg.addColorStop(0,'rgba(70,52,66,'+(.34*(1-sph))+')');
+smg.addColorStop(1,'rgba(70,52,66,0)');
+ctx.fillStyle=smg;ctx.beginPath();ctx.arc(smx,smy,smr,0,6.283);ctx.fill();}
+}
+if(p.type==='ringed'){ /* a moon riding above the rings */
+var a4=t*.28+2.4,mx4=x+Math.cos(a4)*r*2.15,my4=y+Math.sin(a4)*r*.78-r*.55;
+drawMoon(ctx,mx4,my4,r*.16,base,hi);
+}
+}
 function drawPlanetBody(ctx,p,x,y,r,time,active){
 var base=hexRGB(p.c),f=FEATURES[p.id];
 var hi=mixRGB(base,[255,255,255],.55),deep=mixRGB(base,[4,2,12],.72);
@@ -1056,10 +1165,12 @@ bg.addColorStop(0,rgba(mixRGB(base,[255,255,255],.38),1));
 bg.addColorStop(.45,rgba(base,1));
 bg.addColorStop(.82,rgba(deep,1));
 bg.addColorStop(1,'rgba(2,1,8,1)');
+var shp=SHAPE[p.type]||{tilt:0,sx:1,sy:1};
+ctx.save();ctx.translate(x,y);ctx.rotate(shp.tilt);ctx.scale(shp.sx,shp.sy);ctx.translate(-x,-y);
 ctx.fillStyle=bg;
-ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fill();
+planetPath(ctx,p,x,y,r);ctx.fill();
 ctx.save();
-ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.clip();
+planetPath(ctx,p,x,y,r);ctx.clip();
 var rot=reduced?0:time*(p.type==='storm'?.030:.018);
 var i,u,v,fx,fy,fr;
 if(p.type==='banded'||p.type==='ringed'||p.type==='storm'){
@@ -1178,20 +1289,17 @@ var sg=ctx.createRadialGradient(x+lx*r*.5,y+ly*r*.5,0,x+lx*r*.5,y+ly*r*.5,r*.6);
 sg.addColorStop(0,'rgba(255,255,255,.20)');sg.addColorStop(1,'rgba(255,255,255,0)');
 ctx.fillStyle=sg;ctx.fillRect(x-r,y-r,r*2,r*2);
 ctx.restore();
-/* rim light on the core side */
-ctx.save();
+/* rim light on the core side, following the silhouette */
 ctx.strokeStyle=rgba(base,active?.35:.2);ctx.lineWidth=active?5:3.5;
-var la0=Math.atan2(ly,lx);
-ctx.beginPath();ctx.arc(x,y,r+1.5,la0-1.85,la0+1.85);ctx.stroke();
-ctx.strokeStyle=rgba(hi,active?.95:.7);ctx.lineWidth=active?2:1.4;
-var la=Math.atan2(ly,lx);
-ctx.beginPath();ctx.arc(x,y,r-.7,la-1.85,la+1.85);ctx.stroke();
+planetPath(ctx,p,x,y,r+1.5);ctx.stroke();
+ctx.strokeStyle=rgba(hi,active?.8:.55);ctx.lineWidth=active?2:1.4;
+planetPath(ctx,p,x,y,r-.7);ctx.stroke();
 /* fresnel atmosphere edge all around */
-ctx.save();
-ctx.strokeStyle=rgba(hi,active?.34:.20);ctx.lineWidth=Math.max(2,r*.055);
-ctx.beginPath();ctx.arc(x,y,r-Math.max(1,r*.028),0,6.283);ctx.stroke();
-ctx.restore();
+ctx.strokeStyle=rgba(hi,active?.30:.18);ctx.lineWidth=Math.max(2,r*.055);
+planetPath(ctx,p,x,y,r-Math.max(1,r*.028));ctx.stroke();
+ctx.restore(); /* shape transform */
 if(p.type==='ringed')drawRing(ctx,x,y,r,base,true);
+drawPlanetExtras(ctx,p,x,y,r,time,active,base,hi);
 }
 /* ---------- deep space + system loop ---------- */
 var sysTime=0,sysLoopToken=0;
