@@ -188,9 +188,12 @@ box-shadow:0 0 20px color-mix(in srgb,var(--pc) 40%,transparent)}
 .planet.center::before,.planet.center::after{display:none}
 /* Mohamed's own logo icon, centred inside the About circle */
 .planet.center .p-logo{position:absolute;left:50%;top:calc(var(--d,80px)/2);
-width:calc(var(--d,80px)*.74);max-width:none;transform:translate(-50%,-50%);
-pointer-events:none;opacity:1;
-filter:drop-shadow(0 6px 22px rgba(0,0,0,.65)) drop-shadow(0 0 20px rgba(192,132,252,.55))}
+width:calc(var(--d,80px)*.70);max-width:none;transform:translate(-50%,-50%);
+pointer-events:none;opacity:.55;mix-blend-mode:screen;
+filter:brightness(1.12) saturate(1.05) drop-shadow(0 0 16px rgba(192,132,252,.45));
+transition:opacity .45s ease,filter .45s ease}
+.planet.center.active .p-logo,.planet.center:hover .p-logo{opacity:.68;
+filter:brightness(1.22) saturate(1.1) drop-shadow(0 0 22px rgba(192,132,252,.6))}
 
 /* the space HUD menu */
 .hud{position:absolute;z-index:10;left:0;top:0;width:min(302px,86vw);will-change:transform;
@@ -788,7 +791,8 @@ var PLANETS=[
 ];
 var ORB_CATS=PLANETS.map(function(p){return {c:p.c}});
 var CENTER_IDX=PLANETS.findIndex(function(p){return p.center});
-var scanState=CENTER_IDX+1,scanLock=false,activeIdx=CENTER_IDX,armedIdx=-1,lastPointerType='';
+var START_IDX=0; /* the journey begins at Branding; About stays in the centre */
+var scanState=START_IDX+1,scanLock=false,activeIdx=START_IDX,armedIdx=START_IDX,lastPointerType='';
 var sysGeom={W:0,H:0,cx:0,cy:0,unit:60,mobile:false};
 var cam={x:0,y:0,z:.92},camT={x:0,y:0,z:1.1};
 var mousePar={x:0,y:0},mouseParT={x:0,y:0};
@@ -810,7 +814,7 @@ return '<section id="scan"><div class="sys-stage" id="sys-stage">'
 +btns
 +'<aside class="hud" id="hud" aria-live="polite"></aside>'
 +'<div class="sys-hint mono">HOVER A PLANET <span class="arr">↓</span> SCROLL TO TRAVEL</div>'
-+'<div class="sys-count" id="sys-count"><b>'+pad(CENTER_IDX+1)+'</b><span> / 07</span></div>'
++'<div class="sys-count" id="sys-count"><b>'+pad(START_IDX+1)+'</b><span> / 07</span></div>'
 +'<div class="sys-prog" id="sys-prog"></div>'
 +'</div></section>';
 }
@@ -933,17 +937,44 @@ ctx.beginPath();ctx.arc(x,y,r,0,6.283);
 ctx.fillStyle='#070213';ctx.fill();
 ctx.restore();
 /* layered glass: deep violet body, lit from upper-left */
-var body=ctx.createRadialGradient(x-r*.42,y-r*.48,r*.08,x,y,r*1.14);
-body.addColorStop(0,'rgba(88,44,150,.96)');
-body.addColorStop(.38,'rgba(38,16,76,.97)');
-body.addColorStop(.78,'rgba(12,5,30,.98)');
-body.addColorStop(1,'rgba(4,1,12,.99)');
+var body=ctx.createRadialGradient(x-r*.42,y-r*.48,r*.08,x+r*.14,y+r*.18,r*1.22);
+body.addColorStop(0,'rgba(112,62,184,.97)');
+body.addColorStop(.34,'rgba(52,24,102,.97)');
+body.addColorStop(.72,'rgba(18,8,42,.98)');
+body.addColorStop(.92,'rgba(7,3,20,.99)');
+body.addColorStop(1,'rgba(3,1,10,.99)');
 ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fillStyle=body;ctx.fill();
 /* faint nebula wash inside the glass */
 var wash=ctx.createRadialGradient(x+r*.34,y+r*.42,0,x+r*.34,y+r*.42,r*.92);
 wash.addColorStop(0,rgba(base,.30));wash.addColorStop(1,rgba(base,0));
 ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.clip();
 ctx.fillStyle=wash;ctx.fillRect(x-r,y-r,r*2,r*2);
+/* nebula swirling slowly inside the glass, behind the logo */
+ctx.save();ctx.translate(x,y);ctx.rotate(t*.05);
+for(var sw=0;sw<5;sw++){
+var sa=sw/5*6.283,sx2=Math.cos(sa)*r*.42,sy2=Math.sin(sa)*r*.30;
+var sg2=ctx.createRadialGradient(sx2,sy2,0,sx2,sy2,r*.62);
+sg2.addColorStop(0,rgba(sw%2?hi:base,sw%2?.13:.20));
+sg2.addColorStop(1,rgba(base,0));
+ctx.fillStyle=sg2;ctx.fillRect(-r,-r,r*2,r*2);}
+ctx.restore();
+/* a soft core of light the logo floats in, so it reads blended in */
+var core=ctx.createRadialGradient(x,y+r*.04,0,x,y+r*.04,r*.78);
+core.addColorStop(0,rgba(mixRGB(base,[255,255,255],.45),active?.30:.22));
+core.addColorStop(.55,rgba(base,.12));
+core.addColorStop(1,rgba(base,0));
+ctx.fillStyle=core;ctx.fillRect(x-r,y-r,r*2,r*2);
+/* tiny stars suspended inside the sphere */
+for(var ist=0;ist<26;ist++){
+var ia=ist*2.39996+t*.03,ir=r*(.18+.72*((ist*37)%23)/23);
+var ix=x+Math.cos(ia)*ir,iy=y+Math.sin(ia)*ir*.92;
+var itw=reduced?.6:.35+.4*Math.sin(t*1.7+ist*1.93);
+ctx.fillStyle=rgba([255,244,255],Math.max(.08,itw));
+ctx.beginPath();ctx.arc(ix,iy,ist%5===0?1.7:1,0,6.283);ctx.fill();}
+/* lower inner reflection, like light pooling at the base */
+var pool=ctx.createRadialGradient(x,y+r*.86,0,x,y+r*.86,r*.85);
+pool.addColorStop(0,rgba(hi,.20));pool.addColorStop(1,rgba(hi,0));
+ctx.fillStyle=pool;ctx.fillRect(x-r,y-r,r*2,r*2);
 /* glass sheen sweeping slowly */
 var sheen=ctx.createLinearGradient(x-r+Math.sin(t*.22)*r*.5,y-r,x+r*.4,y+r*.55);
 sheen.addColorStop(0,'rgba(255,255,255,0)');
@@ -971,6 +1002,15 @@ rim.addColorStop(.72,rgba(base,.92));
 rim.addColorStop(1,rgba(mixRGB(base,[255,255,255],.35),.85));
 ctx.beginPath();ctx.arc(x,y,r,0,6.283);
 ctx.strokeStyle=rim;ctx.lineWidth=active?2.6:2;ctx.stroke();
+/* bright crescent where light catches the upper-left edge */
+ctx.save();
+ctx.shadowColor=rgba(hi,.9);ctx.shadowBlur=r*.12;
+ctx.strokeStyle='rgba(255,255,255,.92)';ctx.lineWidth=active?3:2.4;ctx.lineCap='round';
+ctx.beginPath();ctx.arc(x,y,r-1.2,Math.PI*1.02,Math.PI*1.52);ctx.stroke();
+ctx.restore();
+/* faint bounce light along the lower edge */
+ctx.strokeStyle=rgba(hi,.38);ctx.lineWidth=1.6;ctx.lineCap='round';
+ctx.beginPath();ctx.arc(x,y,r-2.2,Math.PI*.18,Math.PI*.62);ctx.stroke();
 /* rotating tick ring just outside the rim */
 ctx.save();ctx.translate(x,y);ctx.rotate(t*.07);
 for(var i=0;i<72;i++){
@@ -1157,21 +1197,21 @@ if(p.type==='ringed')drawRing(ctx,x,y,r,base,true);
 var sysTime=0,sysLoopToken=0;
 var ASTEROIDS=[];
 (function(){var rnd=seeded(31);
-for(var i=0;i<24;i++){
+for(var i=0;i<36;i++){
 var x=rnd(),y=rnd(),pts=[],n=7+Math.floor(rnd()*3);
 for(var j=0;j<n;j++)pts.push(.45+rnd()*.78);
-ASTEROIDS.push({x:x,y:y,r:5+rnd()*17,rot:rnd()*6.283,vr:(rnd()-.5)*.34,
+ASTEROIDS.push({x:x,y:y,r:4+rnd()*(i<6?30:17),rot:rnd()*6.283,vr:(rnd()-.5)*.34,
 vx:(rnd()-.5)*.0095-.0018,vy:(rnd()-.5)*.0052+.0009,pts:pts,depth:.3+rnd()*.7,shade:rnd()});
 }})();
 function initScan(){
 var myToken=++sysLoopToken;
-scanState=CENTER_IDX+1;scanLock=false;activeIdx=CENTER_IDX;armedIdx=-1;sysTime=0;
+scanState=START_IDX+1;scanLock=false;activeIdx=START_IDX;armedIdx=START_IDX;sysTime=0;
 cam={x:0,y:0,z:.92};camT={x:0,y:0,z:1.1};
 mousePar={x:0,y:0};mouseParT={x:0,y:0};hudPos.init=false;
-sysRGB=hexRGB(PLANETS[CENTER_IDX].c);sysTargetRGB=sysRGB.slice();
+sysRGB=hexRGB(PLANETS[START_IDX].c);sysTargetRGB=sysRGB.slice();
 setSysGeom();
 var stage=document.getElementById('sys-stage');if(!stage)return;
-setActive(CENTER_IDX,false);
+setActive(START_IDX,false,true);
 var btns=stage.querySelectorAll('.planet');
 var suppressClickUntil=0;
 btns.forEach(function(btn,i){
@@ -1187,8 +1227,8 @@ enterPlanet(i);
 });
 stage.addEventListener('mousemove',function(e){
 lastPointerType='mouse';
-mouseParT.x=(e.clientX/window.innerWidth-.5)*-26;
-mouseParT.y=(e.clientY/window.innerHeight-.5)*-16;
+mouseParT.x=(e.clientX/window.innerWidth-.5)*-40;
+mouseParT.y=(e.clientY/window.innerHeight-.5)*-24;
 });
 var ty=null,tx=null;
 stage.addEventListener('touchstart',function(e){
@@ -1201,7 +1241,7 @@ if(Math.abs(dy)>46&&Math.abs(dy)>Math.abs(dx)){suppressClickUntil=Date.now()+450
 else if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)){suppressClickUntil=Date.now()+450;scanStep(dx>0?1:-1)}
 ty=tx=null},{passive:true});
 var cv=document.getElementById('space'),ctx=cv.getContext('2d');
-var stars=[],bgCanvas=null,nebs=[],dust=[];
+var stars=[],bgCanvas=null,nebs=[],dust=[],clusters=[];
 function sizeCanvas(){
 var dpr=Math.min(1.3,window.devicePixelRatio||1),g=sysGeom;
 cv.width=g.W*dpr;cv.height=g.H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -1213,13 +1253,16 @@ bgrad.addColorStop(0,'#0B0518');bgrad.addColorStop(.55,'#050210');bgrad.addColor
 bc.fillStyle=bgrad;bc.fillRect(0,0,g.W,g.H);
 /* nebulae are drawn live each frame so the background flows */
 nebs=[
-{x:.14,y:.12,rad:6.4,c:[124,58,237],a:.24,ph:0,sp:.055,amp:.075},
-{x:.88,y:.18,rad:5.4,c:[34,211,238],a:.15,ph:1.7,sp:.042,amp:.06},
-{x:.84,y:.88,rad:6.1,c:[219,39,119],a:.15,ph:3.4,sp:.048,amp:.07},
-{x:.10,y:.90,rad:5.2,c:[59,130,246],a:.17,ph:5.1,sp:.06,amp:.065},
-{x:.52,y:.04,rad:4.6,c:[168,85,247],a:.13,ph:2.6,sp:.038,amp:.09},
-{x:.46,y:.98,rad:5.0,c:[45,212,191],a:.09,ph:4.2,sp:.05,amp:.08}];
-var count=Math.min(340,Math.round(g.W*g.H/5200)),rnd=seeded(97);
+{x:.14,y:.12,rad:6.8,c:[124,58,237],a:.32,ph:0,sp:.055,amp:.075},
+{x:.88,y:.18,rad:5.8,c:[34,211,238],a:.20,ph:1.7,sp:.042,amp:.06},
+{x:.84,y:.88,rad:6.5,c:[219,39,119],a:.20,ph:3.4,sp:.048,amp:.07},
+{x:.10,y:.90,rad:5.6,c:[59,130,246],a:.23,ph:5.1,sp:.06,amp:.065},
+{x:.52,y:.04,rad:5.0,c:[168,85,247],a:.18,ph:2.6,sp:.038,amp:.09},
+{x:.46,y:.98,rad:5.4,c:[45,212,191],a:.13,ph:4.2,sp:.05,amp:.08},
+{x:.30,y:.58,rad:4.4,c:[147,51,234],a:.16,ph:.9,sp:.047,amp:.085},
+{x:.72,y:.44,rad:4.2,c:[99,102,241],a:.15,ph:2.1,sp:.052,amp:.07},
+{x:.62,y:.78,rad:3.8,c:[217,70,239],a:.11,ph:5.8,sp:.044,amp:.09}];
+var count=Math.min(560,Math.round(g.W*g.H/3300)),rnd=seeded(97);
 stars=[];
 for(var i=0;i<count;i++){var dep=.2+rnd()*1.15;stars.push({
 x:rnd(),y:rnd(),r:rnd()*1.6+.4,a:rnd()*.7+.18,
@@ -1227,9 +1270,15 @@ ph:rnd()*6.283,cross:rnd()<.10,depth:dep,
 vx:-(.0016+dep*.0042),vy:(.0007+dep*.0016),
 warm:rnd()});}
 dust=[];
-for(var di=0;di<70;di++)dust.push({x:rnd(),y:rnd(),r:.8+rnd()*2.6,
-a:.05+rnd()*.16,ph:rnd()*6.283,depth:.3+rnd()*.9,
-vx:-(.004+rnd()*.009),vy:.0015+rnd()*.004});
+for(var di=0;di<120;di++)dust.push({x:rnd(),y:rnd(),r:.8+rnd()*3.1,
+a:.06+rnd()*.20,ph:rnd()*6.283,depth:.3+rnd()*1.1,
+vx:-(.004+rnd()*.011),vy:.0015+rnd()*.005});
+/* distant galaxy clusters: tight knots of faint stars */
+clusters=[];
+for(var ci=0;ci<7;ci++){var ccx=rnd(),ccy=rnd(),cpts=[];
+for(var cj=0;cj<26;cj++){var cang=rnd()*6.283,crd=Math.pow(rnd(),1.6)*.045;
+cpts.push({dx:Math.cos(cang)*crd,dy:Math.sin(cang)*crd*.62,r:.5+rnd()*1.1,a:.25+rnd()*.6,ph:rnd()*6.283})}
+clusters.push({x:ccx,y:ccy,pts:cpts,depth:.25+rnd()*.5,hue:rnd()})}
 }
 stage._sizeCanvas=sizeCanvas;
 sizeCanvas();
@@ -1242,7 +1291,7 @@ if(a.y<-.05)a.y=1.05;if(a.y>1.05)a.y=-.05;
 var g=sysGeom,sc=Math.max(.5,Math.min(1.05,Math.min(g.W,g.H)/860));
 var w={x:a.x*g.W,y:a.y*g.H},s=project(w),r=a.r*sc*cam.z;
 ctx.save();ctx.translate(s.x,s.y);ctx.rotate(a.rot);
-ctx.globalAlpha=.30+.36*a.depth;
+ctx.globalAlpha=.38+.44*a.depth;
 var rock=mixRGB([56,52,74],sysRGB,.16+a.shade*.12);
 var rg=ctx.createRadialGradient(-r*.4,-r*.45,r*.1,0,0,r*1.25);
 rg.addColorStop(0,rgba(mixRGB(rock,[255,255,255],.34),1));
@@ -1254,6 +1303,15 @@ var ang=j/a.pts.length*6.283,rr=r*a.pts[j];
 var px=Math.cos(ang)*rr,py=Math.sin(ang)*rr;
 if(j===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}
 ctx.closePath();ctx.fill();
+/* rim light from the system core catching the rock's edge */
+ctx.strokeStyle=rgba(mixRGB(sysRGB,[255,255,255],.55),.5);ctx.lineWidth=1.2;
+ctx.beginPath();
+for(var j2=0;j2<a.pts.length;j2++){
+var ang3=j2/a.pts.length*6.283,rr3=r*a.pts[j2];
+if(ang3>2.2&&ang3<5.4)continue;
+var px2=Math.cos(ang3)*rr3,py2=Math.sin(ang3)*rr3;
+if(j2===0)ctx.moveTo(px2,py2);else ctx.lineTo(px2,py2);}
+ctx.stroke();
 ctx.strokeStyle='rgba(2,1,8,.22)';ctx.lineWidth=1;
 for(var f=0;f<a.pts.length;f+=2){
 var ang2=f/a.pts.length*6.283,rr2=r*a.pts[f];
@@ -1268,16 +1326,35 @@ function drawSpace(dt){
 var g=sysGeom;
 ctx.clearRect(0,0,g.W,g.H);
 if(bgCanvas)ctx.drawImage(bgCanvas,0,0,g.W,g.H);
-/* flowing nebula clouds drifting across the deep */
+/* flowing nebula clouds: layered lobes drifting and breathing */
+ctx.save();ctx.globalCompositeOperation='screen';
 for(var ni=0;ni<nebs.length;ni++){var nb=nebs[ni];
-var nx=(nb.x+Math.sin(sysTime*nb.sp+nb.ph)*nb.amp)*g.W+mousePar.x*nb.rad*.16;
-var ny=(nb.y+Math.cos(sysTime*nb.sp*.82+nb.ph)*nb.amp*.72)*g.H+mousePar.y*nb.rad*.16;
-var nr=g.unit*nb.rad*(1+Math.sin(sysTime*.16+nb.ph)*.07);
-var ng=ctx.createRadialGradient(nx,ny,0,nx,ny,nr);
-ng.addColorStop(0,rgba(nb.c,nb.a));
-ng.addColorStop(.55,rgba(nb.c,nb.a*.42));
+var nx=(nb.x+Math.sin(sysTime*nb.sp+nb.ph)*nb.amp)*g.W+mousePar.x*nb.rad*.22;
+var ny=(nb.y+Math.cos(sysTime*nb.sp*.82+nb.ph)*nb.amp*.72)*g.H+mousePar.y*nb.rad*.22;
+var nr=g.unit*nb.rad*(1+Math.sin(sysTime*.16+nb.ph)*.08);
+for(var lobe=0;lobe<4;lobe++){
+var la=nb.ph+lobe*1.72+sysTime*nb.sp*.7;
+var lx2=nx+Math.cos(la)*nr*(lobe?.34:0),ly2=ny+Math.sin(la)*nr*(lobe?.24:0);
+var lr=nr*(lobe?.58:1);
+var ng=ctx.createRadialGradient(lx2,ly2,0,lx2,ly2,lr);
+ng.addColorStop(0,rgba(nb.c,nb.a*(lobe?.55:1)));
+ng.addColorStop(.45,rgba(nb.c,nb.a*(lobe?.26:.48)));
 ng.addColorStop(1,rgba(nb.c,0));
-ctx.fillStyle=ng;ctx.fillRect(nx-nr,ny-nr,nr*2,nr*2);}
+ctx.fillStyle=ng;ctx.fillRect(lx2-lr,ly2-lr,lr*2,lr*2);}}
+ctx.restore();
+/* wispy gas filaments curling through the deep */
+ctx.save();ctx.globalCompositeOperation='screen';ctx.lineCap='round';
+for(var fi=0;fi<5;fi++){
+var fph=fi*1.37,fy0=g.H*(.16+fi*.17)+Math.sin(sysTime*.07+fph)*g.unit*.5;
+ctx.strokeStyle=rgba(fi%2?[147,197,253]:[216,180,254],.022+.01*Math.sin(sysTime*.3+fph));
+ctx.lineWidth=g.unit*(.34+fi*.09);
+ctx.beginPath();
+ctx.moveTo(-g.W*.08,fy0);
+ctx.bezierCurveTo(g.W*.28,fy0-g.H*.14+Math.sin(sysTime*.09+fph)*30,
+g.W*.62,fy0+g.H*.12+Math.cos(sysTime*.08+fph)*30,
+g.W*1.08,fy0-g.H*.05);
+ctx.stroke();}
+ctx.restore();
 /* slow milky-way band sweeping behind the system */
 ctx.save();ctx.translate(g.cx+mousePar.x*.35,g.cy+mousePar.y*.35);
 ctx.rotate(-.52+Math.sin(sysTime*.018)*.035);
@@ -1298,12 +1375,28 @@ for(var i=0;i<stars.length;i++){var d=stars[i];
 if(!reduced){d.x+=d.vx*dt;d.y+=d.vy*dt;
 if(d.x<-.01){d.x=1.01;d.y=Math.random()}
 if(d.y>1.01){d.y=-.01;d.x=Math.random()}}
-var tw=reduced?1:.62+.38*Math.sin(sysTime*1.9+d.ph);
+var tw=reduced?1:.55+.45*Math.sin(sysTime*(1.4+d.depth)+d.ph);
 var sx=d.x*g.W+cam.x*d.depth*.55+mousePar.x*d.depth;
 var sy=d.y*g.H+cam.y*d.depth*.55+mousePar.y*d.depth;
-ctx.fillStyle=rgba(d.warm>.82?[255,226,190]:mixRGB(sysRGB,[255,255,255],.62),d.a*tw);
-if(d.cross){var cs=4+2.4*tw;ctx.fillRect(sx-cs,sy-.5,cs*2,1);ctx.fillRect(sx-.5,sy-cs,1,cs*2)}
-else{ctx.beginPath();ctx.arc(sx,sy,d.r,0,6.283);ctx.fill()}}
+var scol=d.warm>.86?[255,226,190]:d.warm>.68?[186,220,255]:d.warm>.5?[230,214,255]:mixRGB(sysRGB,[255,255,255],.68);
+if(d.r>1.55){var sgl=ctx.createRadialGradient(sx,sy,0,sx,sy,d.r*5.5);
+sgl.addColorStop(0,rgba(scol,.30*tw));sgl.addColorStop(1,rgba(scol,0));
+ctx.fillStyle=sgl;ctx.fillRect(sx-d.r*5.5,sy-d.r*5.5,d.r*11,d.r*11)}
+ctx.fillStyle=rgba(scol,Math.min(1,d.a*tw+.12));
+if(d.cross){var cs=4+2.8*tw;ctx.fillRect(sx-cs,sy-.5,cs*2,1);ctx.fillRect(sx-.5,sy-cs,1,cs*2);
+ctx.beginPath();ctx.arc(sx,sy,1.3,0,6.283);ctx.fill()}
+else{ctx.beginPath();ctx.arc(sx,sy,d.r*(0.75+d.depth*.3),0,6.283);ctx.fill()}}
+/* distant galaxy clusters drifting at their own depth */
+for(var cli=0;cli<clusters.length;cli++){var cl=clusters[cli];
+var clx=cl.x*g.W+mousePar.x*cl.depth,cly=cl.y*g.H+mousePar.y*cl.depth;
+var clc=cl.hue>.5?[196,181,253]:[165,220,252];
+var clg=ctx.createRadialGradient(clx,cly,0,clx,cly,g.unit*1.15);
+clg.addColorStop(0,rgba(clc,.10));clg.addColorStop(1,rgba(clc,0));
+ctx.fillStyle=clg;ctx.fillRect(clx-g.unit*1.15,cly-g.unit*1.15,g.unit*2.3,g.unit*2.3);
+for(var cpi=0;cpi<cl.pts.length;cpi++){var cp2=cl.pts[cpi];
+var ctw=reduced?.8:.6+.4*Math.sin(sysTime*1.6+cp2.ph);
+ctx.fillStyle=rgba(clc,cp2.a*ctw);
+ctx.beginPath();ctx.arc(clx+cp2.dx*g.W,cly+cp2.dy*g.H,cp2.r,0,6.283);ctx.fill()}}
 /* cosmic dust streaming past the camera */
 for(var dui=0;dui<dust.length;dui++){var du=dust[dui];
 if(!reduced){du.x+=du.vx*dt*du.depth;du.y+=du.vy*dt*du.depth;
@@ -1359,9 +1452,10 @@ ctx.restore();
 }
 /* an occasional shooting star */
 if(!reduced){
-var cycle=Math.floor(sysTime/5.2),phase=sysTime-cycle*5.2;
+for(var sh=0;sh<2;sh++){
+var cycle=Math.floor((sysTime+sh*2.1)/3.9),phase=(sysTime+sh*2.1)-cycle*3.9;
 if(phase<1.1){
-var seed=(cycle*2654435761)%1000/1000;
+var seed=((cycle+sh*37)*2654435761)%1000/1000;
 var sx0=g.W*(.15+seed*.6),sy0=g.H*(.05+seed*.18);
 var prog=phase/1.1,len=g.unit*2.4;
 var hx2=sx0+prog*g.W*.24,hy2=sy0+prog*g.H*.13;
@@ -1375,7 +1469,7 @@ ctx.beginPath();ctx.moveTo(hx2,hy2);ctx.lineTo(hx2-len*.83,hy2-len*.45);ctx.stro
 var hg=ctx.createRadialGradient(hx2,hy2,0,hx2,hy2,9);
 hg.addColorStop(0,rgba([255,255,255],.9*fade));hg.addColorStop(1,rgba(sysRGB,0));
 ctx.fillStyle=hg;ctx.fillRect(hx2-9,hy2-9,18,18);
-}}
+}}}
 }
 var hud=document.getElementById('hud'),hudSize={w:302,h:280};
 function layoutDOM(dt){
@@ -1398,9 +1492,22 @@ if(btn._bz!==bz){btn._bz=bz;btn.style.zIndex=bz}
 if(g.mobile){hud.style.transform='';hudPos.init=false;return}
 if(hudDirty){hudDirty=false;hudSize.w=hud.offsetWidth||302;hudSize.h=hud.offsetHeight||280}
 var ap=planetPos[activeIdx];
-var side=ap.x<g.W*.52?1:-1;
-var tx=side>0?ap.x+ap.r+38:ap.x-ap.r-38-hudSize.w;
-var ty=ap.y-hudSize.h*.32;
+/* place the HUD beside the planet, but never over the centre circle */
+var cands=[
+[ap.x+ap.r+38,ap.y-hudSize.h*.32],
+[ap.x-ap.r-38-hudSize.w,ap.y-hudSize.h*.32],
+[ap.x-hudSize.w/2,ap.y+ap.r+46],
+[ap.x-hudSize.w/2,ap.y-ap.r-46-hudSize.h]];
+var cen=planetPos[CENTER_IDX],best=0,bestScore=1e18;
+for(var ci2=0;ci2<cands.length;ci2++){
+var cx2=cands[ci2][0],cy2=cands[ci2][1];
+var ox=Math.max(0,Math.min(cx2+hudSize.w,cen.x+cen.r*1.25)-Math.max(cx2,cen.x-cen.r*1.25));
+var oy=Math.max(0,Math.min(cy2+hudSize.h,cen.y+cen.r*1.25)-Math.max(cy2,cen.y-cen.r*1.25));
+var out=Math.max(0,12-cx2)+Math.max(0,cx2+hudSize.w-(g.W-12))
++Math.max(0,66-cy2)+Math.max(0,cy2+hudSize.h-(g.H-52));
+var score=ox*oy*3+out*900+ci2*2600+(ap.x<g.W*.52&&ci2===1?9000:0)+(ap.x>=g.W*.52&&ci2===0?9000:0);
+if(score<bestScore){bestScore=score;best=ci2}}
+var tx=cands[best][0],ty=cands[best][1];
 tx=Math.max(12,Math.min(g.W-hudSize.w-12,tx));
 ty=Math.max(66,Math.min(g.H-hudSize.h-52,ty));
 if(!hudPos.init){hudPos.x=tx;hudPos.y=ty;hudPos.init=true}
