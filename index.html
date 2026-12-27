@@ -219,8 +219,8 @@ letter-spacing:.14em;line-height:1.6;color:color-mix(in srgb,var(--cat) 55%,#fff
 .hud .h-inside{font-size:.92rem;line-height:1.5;color:var(--ink2);margin:11px 0 4px}
 .hud .spec-rows{margin:10px 0 14px}
 .hud .spec-rows div{padding:4px 0;font-size:.82rem}
-.hud.swap .h-body{animation:hudIn .45s var(--ease) both}
-@keyframes hudIn{from{opacity:0;transform:translateY(9px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+.hud.swap .h-body{animation:hudIn .5s var(--ease) both;transform-origin:50% 30%}
+@keyframes hudIn{from{opacity:0;transform:translateY(7px) scale(.982);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 .h-enter{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border-radius:3px 14px 3px 14px;
 background:linear-gradient(100deg,color-mix(in srgb,var(--cat) 82%,#fff 18%),var(--cat) 45%,color-mix(in srgb,var(--cat) 78%,#000 22%));color:#04020c;border:none;cursor:pointer;
 font-family:'Orbitron',sans-serif;font-size:.68rem;font-weight:800;letter-spacing:.3em;text-indent:.3em;
@@ -814,10 +814,16 @@ var scanState=START_IDX+1,scanLock=false,activeIdx=START_IDX,armedIdx=START_IDX,
    mouseenters are ignored until the pointer really moves again */
 var hoverGuardUntil=0,pointerMovedAt=0,lastPointerXY=null;
 var sysGeom={W:0,H:0,cx:0,cy:0,unit:60,mobile:false};
-var cam={x:0,y:0,z:.92},camT={x:0,y:0,z:1.1};
+var cam={x:0,y:0,z:.92},camT={x:0,y:0,z:1.1},camV={x:0,y:0,z:0};
 var mousePar={x:0,y:0},mouseParT={x:0,y:0};
 var planetPos=PLANETS.map(function(){return {x:0,y:0,r:40,s:1}});
-var hudPos={x:0,y:0,init:false},hudAnchor={x:0,y:0},hudDirty=true;
+/* HUD motion state: a velocity-carrying spring, never a snap.
+   hudSide is sticky (hysteresis) so the panel does not flip sides
+   mid-orbit; hudTV is the target's own velocity, fed forward so
+   the panel rides the planet instead of trailing then catching up. */
+var hudPos={x:0,y:0,vx:0,vy:0,init:false},hudDirty=true;
+var hudSide=-1,hudSideFor=-1,hudPrevT=null,hudTV={x:0,y:0};
+var hudH={cur:0,target:0,anim:false},hudSheetY=0,hudSheetV=0;
 var sysRGB=[168,85,247],sysTargetRGB=[168,85,247];
 function hexRGB(h){var n=parseInt(h.slice(1),16);return [(n>>16)&255,(n>>8)&255,n&255]}
 function rgba(c,a){return 'rgba('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+','+a+')'}
@@ -887,7 +893,22 @@ sysTargetRGB=hexRGB(p.c);
 stage.querySelectorAll('.planet').forEach(function(b,j){
 b.classList.toggle('active',j===i)});
 var hud=document.getElementById('hud');
+/* capture the outgoing height so the box glides to the new
+   content height instead of jumping when the text swaps */
+var hudOldH=hud.offsetHeight;
 hud.innerHTML=hudHTML(i);hudDirty=true;
+if(hudOldH>0&&!reduced){
+var hBody=hud.querySelector('.h-body'),hCS=getComputedStyle(hud);
+var hudNewH=hBody.offsetHeight+parseFloat(hCS.paddingTop)+parseFloat(hCS.paddingBottom)
++parseFloat(hCS.borderTopWidth)+parseFloat(hCS.borderBottomWidth);
+if(Math.abs(hudNewH-hudOldH)>1){
+hudH.cur=hudOldH;hudH.target=hudNewH;hudH.anim=true;
+hud.style.height=hudOldH+'px';
+}else{hudH.anim=false;hud.style.height=''}
+/* a velocity nudge, not an offset snap: the sheet eases down a
+   few px and springs back with no single-frame jump */
+if(swap&&sysGeom.mobile)hudSheetV=240;
+}
 document.getElementById('h-enter').addEventListener('click',function(){enterPlanet(i)});
 if(swap&&!reduced){hud.classList.remove('swap');void hud.offsetWidth;hud.classList.add('swap')}
 document.getElementById('sys-count').innerHTML='<b>'+pad(i+1)+'</b><span> / 07</span>';
@@ -1144,8 +1165,11 @@ vx:(rnd()-.5)*.0095-.0018,vy:(rnd()-.5)*.0052+.0009,pts:pts,depth:.3+rnd()*.7,sh
 function initScan(){
 var myToken=++sysLoopToken;
 scanState=START_IDX+1;scanLock=false;activeIdx=START_IDX;armedIdx=START_IDX;sysTime=0;
-cam={x:0,y:0,z:.92};camT={x:0,y:0,z:1.1};
-mousePar={x:0,y:0};mouseParT={x:0,y:0};hudPos.init=false;
+cam={x:0,y:0,z:.92};camT={x:0,y:0,z:1.1};camV={x:0,y:0,z:0};
+mousePar={x:0,y:0};mouseParT={x:0,y:0};
+hudPos={x:0,y:0,vx:0,vy:0,init:false};
+hudSide=-1;hudSideFor=-1;hudPrevT=null;hudTV={x:0,y:0};
+hudH.anim=false;hudSheetY=0;hudSheetV=0;
 sysRGB=hexRGB(PLANETS[START_IDX].c);sysTargetRGB=sysRGB.slice();
 setSysGeom();
 var stage=document.getElementById('sys-stage');if(!stage)return;
@@ -1386,7 +1410,7 @@ hg.addColorStop(0,rgba([255,255,255],.9*fade));hg.addColorStop(1,rgba(sysRGB,0))
 ctx.fillStyle=hg;ctx.fillRect(hx2-9,hy2-9,18,18);
 }}}
 }
-var hud=document.getElementById('hud'),hudSize={w:302,h:280};
+var hud=document.getElementById('hud'),hudSize={w:302,h:280,tw:302,th:280,init:false};
 function layoutDOM(dt){
 var g=sysGeom;
 for(var i=0;i<PLANETS.length;i++){
@@ -1396,16 +1420,44 @@ planetPos[i].s+=(targetS-planetPos[i].s)*(1-Math.exp(-dt*5));
 var r=g.unit*PLANETS[i].r*cam.z*planetPos[i].s;
 planetPos[i].x=s.x;planetPos[i].y=s.y;planetPos[i].r=r;
 var btn=btns[i],d=Math.round(r*2),bw=Math.max(76,d+30),bh=d+40;
-var bx=Math.round(s.x-bw/2),by=Math.round(s.y-d/2);
+var bx=s.x-bw/2,by=s.y-d/2;
 if(btn._bw!==bw){btn._bw=bw;btn.style.width=bw+'px';btn.style.height=bh+'px';
 btn.style.setProperty('--d',d+'px')}
-if(btn._bx!==bx||btn._by!==by){btn._bx=bx;btn._by=by;
-btn.style.transform='translate('+bx+'px,'+by+'px)'}
+btn.style.transform='translate3d('+bx.toFixed(2)+'px,'+by.toFixed(2)+'px,0)';
 var bz=i===activeIdx?7:(PLANETS[i].center?5:6);
 if(btn._bz!==bz){btn._bz=bz;btn.style.zIndex=bz}
 }
-if(g.mobile){hud.style.transform='';hudPos.init=false;return}
-if(hudDirty){hudDirty=false;hudSize.w=hud.offsetWidth||302;hudSize.h=hud.offsetHeight||280}
+/* box height glides to the new content height (both modes),
+   so a content swap never snaps the panel's edge */
+if(hudH.anim){
+hudH.cur+=(hudH.target-hudH.cur)*(1-Math.exp(-dt*8));
+if(Math.abs(hudH.target-hudH.cur)<.6){hudH.anim=false;hud.style.height=''}
+else hud.style.height=hudH.cur.toFixed(2)+'px';
+}
+if(g.mobile){
+/* bottom sheet: height glide above + a soft settle, and record
+   where the sheet sits so crossing to desktop glides from here */
+var ssub=Math.max(1,Math.ceil(dt/(1/240))),ssh=dt/ssub;
+for(var ssi=0;ssi<ssub;ssi++){
+hudSheetV+=(-90*hudSheetY-19*hudSheetV)*ssh;
+hudSheetY+=hudSheetV*ssh;
+}
+if(Math.abs(hudSheetY)<.05&&Math.abs(hudSheetV)<2){hudSheetY=0;hudSheetV=0}
+hud.style.transform=hudSheetY?'translate3d(0,'+hudSheetY.toFixed(2)+'px,0)':'';
+hudPos.x=hud.offsetLeft;hudPos.y=hud.offsetTop;
+hudPos.vx=0;hudPos.vy=0;hudPos.init=true;
+hudSide=-1;hudPrevT=null;hudTV.x=0;hudTV.y=0;
+return;
+}
+if(hudDirty){hudDirty=false;
+hudSize.tw=hud.offsetWidth||302;
+hudSize.th=hudH.anim?hudH.target:(hud.offsetHeight||280);
+if(!hudSize.init){hudSize.w=hudSize.tw;hudSize.h=hudSize.th;hudSize.init=true}}
+/* smoothed size: the anchor point itself moves gradually when
+   the content height changes, instead of shifting in one frame */
+var sf=1-Math.exp(-dt*8);
+hudSize.w+=(hudSize.tw-hudSize.w)*sf;
+hudSize.h+=((hudH.anim?hudH.cur:hudSize.th)-hudSize.h)*sf;
 var ap=planetPos[activeIdx];
 /* place the HUD beside the planet, but never over the centre circle */
 var cands=[
@@ -1413,7 +1465,7 @@ var cands=[
 [ap.x-ap.r-38-hudSize.w,ap.y-hudSize.h*.32],
 [ap.x-hudSize.w/2,ap.y+ap.r+46],
 [ap.x-hudSize.w/2,ap.y-ap.r-46-hudSize.h]];
-var cen=planetPos[CENTER_IDX],best=0,bestScore=1e18;
+var cen=planetPos[CENTER_IDX],best=0,bestScore=1e18,scores=[],outs=[],overs=[];
 for(var ci2=0;ci2<cands.length;ci2++){
 var cx2=cands[ci2][0],cy2=cands[ci2][1];
 var ox=Math.max(0,Math.min(cx2+hudSize.w,cen.x+cen.r*1.25)-Math.max(cx2,cen.x-cen.r*1.25));
@@ -1421,28 +1473,68 @@ var oy=Math.max(0,Math.min(cy2+hudSize.h,cen.y+cen.r*1.25)-Math.max(cy2,cen.y-ce
 var out=Math.max(0,12-cx2)+Math.max(0,cx2+hudSize.w-(g.W-12))
 +Math.max(0,66-cy2)+Math.max(0,cy2+hudSize.h-(g.H-52));
 var score=ox*oy*3+out*900+ci2*2600+(ap.x<g.W*.52&&ci2===1?9000:0)+(ap.x>=g.W*.52&&ci2===0?9000:0);
+scores.push(score);outs.push(out);overs.push(ox*oy);
 if(score<bestScore){bestScore=score;best=ci2}}
-var tx=cands[best][0],ty=cands[best][1];
+/* sticky side: chosen fresh for each planet, then held while the
+   planet orbits and the camera travels — it only flips when the
+   current side is genuinely wrong (far out of frame or covering
+   the centre) and another side is clearly better. This is what
+   stops the panel parking, then teleporting to the other side. */
+if(hudSide<0||hudSideFor!==activeIdx){
+hudSide=best;hudSideFor=activeIdx;hudPrevT=null;
+}else if(best!==hudSide&&(outs[hudSide]>64||overs[hudSide]>7000)
+&&scores[best]<scores[hudSide]-18000){
+hudSide=best;hudPrevT=null;
+}
+var tx=cands[hudSide][0],ty=cands[hudSide][1];
 tx=Math.max(12,Math.min(g.W-hudSize.w-12,tx));
 ty=Math.max(66,Math.min(g.H-hudSize.h-52,ty));
-if(!hudPos.init){hudPos.x=tx;hudPos.y=ty;hudPos.init=true}
-var lf=1-Math.exp(-dt*7);
-hudPos.x+=(tx-hudPos.x)*lf;hudPos.y+=(ty-hudPos.y)*lf;
-var htx=Math.round(hudPos.x),hty=Math.round(hudPos.y);
-if(hud._hx!==htx||hud._hy!==hty){hud._hx=htx;hud._hy=hty;
-hud.style.transform='translate('+htx+'px,'+hty+'px)'}
+/* target velocity, smoothed and clamped, fed into the spring so
+   the panel moves WITH the planet during camera travel */
+if(hudPrevT&&dt>0){
+var rvx=Math.max(-420,Math.min(420,(tx-hudPrevT.x)/dt));
+var rvy=Math.max(-420,Math.min(420,(ty-hudPrevT.y)/dt));
+var vf=1-Math.exp(-dt*10);
+hudTV.x+=(rvx-hudTV.x)*vf;hudTV.y+=(rvy-hudTV.y)*vf;
+}else{hudTV.x=0;hudTV.y=0}
+hudPrevT={x:tx,y:ty};
+if(!hudPos.init){hudPos.x=tx;hudPos.y=ty;hudPos.vx=0;hudPos.vy=0;hudPos.init=true}
+/* critically damped spring with capped speed and acceleration:
+   switching planets glides across, velocity is continuous when
+   the target redirects, and no frame ever jumps */
+var sub=Math.max(1,Math.ceil(dt/(1/240))),sh=dt/sub;
+for(var si=0;si<sub;si++){
+var ax=90*(tx-hudPos.x)+19*(hudTV.x-hudPos.vx);
+var ay=90*(ty-hudPos.y)+19*(hudTV.y-hudPos.vy);
+ax=Math.max(-6500,Math.min(6500,ax));
+ay=Math.max(-6500,Math.min(6500,ay));
+hudPos.vx+=ax*sh;hudPos.vy+=ay*sh;
+var spd=Math.hypot(hudPos.vx,hudPos.vy);
+if(spd>820){hudPos.vx*=820/spd;hudPos.vy*=820/spd}
+hudPos.x+=hudPos.vx*sh;hudPos.y+=hudPos.vy*sh;
+}
+hud.style.transform='translate3d('+hudPos.x.toFixed(2)+'px,'+hudPos.y.toFixed(2)+'px,0)';
 }
 var prev=performance.now();
 (function loop(now){
 if(myToken!==sysLoopToken||!cv.isConnected)return;
 var dt=Math.min(.05,((now||performance.now())-prev)/1000);prev=now||performance.now();
 if(!reduced)sysTime+=dt;
-var cf=1-Math.exp(-dt*2.6);
-cam.x+=(camT.x-cam.x)*cf;cam.y+=(camT.y-cam.y)*cf;cam.z+=(camT.z-cam.z)*cf;
+/* camera is a critically damped spring too: travel eases in and
+   out with continuous velocity instead of lunging then crawling,
+   so the planets (and the HUD riding them) never lurch */
+var csub=Math.max(1,Math.ceil(dt/(1/240))),csh=dt/csub;
+for(var csi=0;csi<csub;csi++){
+camV.x+=(12*(camT.x-cam.x)-6.93*camV.x)*csh;
+camV.y+=(12*(camT.y-cam.y)-6.93*camV.y)*csh;
+camV.z+=(12*(camT.z-cam.z)-6.93*camV.z)*csh;
+cam.x+=camV.x*csh;cam.y+=camV.y*csh;cam.z+=camV.z*csh;
+}
 var driftX=reduced?0:Math.sin(sysTime*.13)*11+Math.sin(sysTime*.047)*7;
 var driftY=reduced?0:Math.cos(sysTime*.105)*7+Math.sin(sysTime*.061)*4;
-mousePar.x+=((mouseParT.x+driftX)-mousePar.x)*.045;
-mousePar.y+=((mouseParT.y+driftY)-mousePar.y)*.045;
+var pf=1-Math.exp(-dt*2.8);
+mousePar.x+=((mouseParT.x+driftX)-mousePar.x)*pf;
+mousePar.y+=((mouseParT.y+driftY)-mousePar.y)*pf;
 sysRGB=mixRGB(sysRGB,sysTargetRGB,1-Math.exp(-dt*3.4));
 layoutDOM(dt);
 drawSpace(dt);
