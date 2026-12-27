@@ -1024,10 +1024,8 @@ ctx.lineTo(Math.cos(a)*r2,Math.sin(a)*r2);ctx.stroke();}
 ctx.restore();
 /* dashed orbit ring counter-rotating, with two travelling nodes */
 ctx.save();ctx.translate(x,y);ctx.rotate(-t*.045);
-ctx.strokeStyle=rgba(base,active?.55:.36);ctx.lineWidth=1.1;
-ctx.setLineDash([r*.11,r*.075]);
+ctx.strokeStyle=rgba(base,active?.28:.16);ctx.lineWidth=1;
 ctx.beginPath();ctx.arc(0,0,r*1.225,0,6.283);ctx.stroke();
-ctx.setLineDash([]);
 for(var n=0;n<2;n++){
 var na=n*Math.PI+.7,nx=Math.cos(na)*r*1.225,ny=Math.sin(na)*r*1.225;
 var ng=ctx.createRadialGradient(nx,ny,0,nx,ny,r*.11);
@@ -1078,10 +1076,9 @@ function drawPlanetExtras(ctx,p,x,y,r,time,active,base,hi){
 var t=reduced?0:time;
 if(p.type==='banded'){ /* one moon on a tilted orbit */
 var a=t*.35+1.2,mx=x+Math.cos(a)*r*1.62,my=y+Math.sin(a)*r*.62-r*.18;
-ctx.strokeStyle=rgba(hi,.16);ctx.lineWidth=1;ctx.setLineDash([3,6]);
+ctx.strokeStyle=rgba(hi,.09);ctx.lineWidth=1;
 ctx.save();ctx.translate(x,y-r*.18);ctx.rotate(-.17);
 ctx.beginPath();ctx.ellipse(0,0,r*1.62,r*.62,0,0,6.283);ctx.stroke();ctx.restore();
-ctx.setLineDash([]);
 drawMoon(ctx,mx,my,r*.20,base,hi);
 }
 if(p.type==='crater'){ /* tiny companion rock */
@@ -1450,29 +1447,6 @@ ng.addColorStop(.45,rgba(nb.c,nb.a*(lobe?.26:.48)));
 ng.addColorStop(1,rgba(nb.c,0));
 ctx.fillStyle=ng;ctx.fillRect(lx2-lr,ly2-lr,lr*2,lr*2);}}
 ctx.restore();
-/* wispy gas filaments curling through the deep */
-ctx.save();ctx.globalCompositeOperation='screen';ctx.lineCap='round';
-for(var fi=0;fi<5;fi++){
-var fph=fi*1.37,fy0=g.H*(.16+fi*.17)+Math.sin(sysTime*.07+fph)*g.unit*.5;
-ctx.strokeStyle=rgba(fi%2?[147,197,253]:[216,180,254],.022+.01*Math.sin(sysTime*.3+fph));
-ctx.lineWidth=g.unit*(.34+fi*.09);
-ctx.beginPath();
-ctx.moveTo(-g.W*.08,fy0);
-ctx.bezierCurveTo(g.W*.28,fy0-g.H*.14+Math.sin(sysTime*.09+fph)*30,
-g.W*.62,fy0+g.H*.12+Math.cos(sysTime*.08+fph)*30,
-g.W*1.08,fy0-g.H*.05);
-ctx.stroke();}
-ctx.restore();
-/* slow milky-way band sweeping behind the system */
-ctx.save();ctx.translate(g.cx+mousePar.x*.35,g.cy+mousePar.y*.35);
-ctx.rotate(-.52+Math.sin(sysTime*.018)*.035);
-var mw=ctx.createLinearGradient(0,-g.unit*2.6,0,g.unit*2.6);
-mw.addColorStop(0,'rgba(205,180,255,0)');
-mw.addColorStop(.5,'rgba(205,180,255,.075)');
-mw.addColorStop(1,'rgba(205,180,255,0)');
-ctx.fillStyle=mw;
-ctx.fillRect(-g.W*.75,-g.unit*2.6,g.W*1.5,g.unit*5.2);
-ctx.restore();
 /* active planet tint breathing at the centre */
 var tint=ctx.createRadialGradient(g.cx,g.cy,0,g.cx,g.cy,g.unit*6.4);
 tint.addColorStop(0,rgba(sysRGB,.13));tint.addColorStop(1,rgba(sysRGB,0));
@@ -1524,13 +1498,8 @@ if(o.rx<1)continue; /* About sits in the centre — no orbit path */
 ctx.save();
 ctx.translate(g.cx+cam.x+mousePar.x,g.cy+cam.y+mousePar.y);
 ctx.rotate(ORBIT_PHI);ctx.scale(cam.z,cam.z);
-if(act){ctx.strokeStyle=rgba(hexRGB(PLANETS[oi].c),.16);
-ctx.lineWidth=5/cam.z;
-ctx.beginPath();ctx.ellipse(0,0,o.rx,o.ry,0,0,6.283);ctx.stroke();}
-ctx.strokeStyle=rgba(hexRGB(PLANETS[oi].c),act?.55:.16);
-ctx.lineWidth=(act?1.4:.85)/cam.z;
-ctx.setLineDash(act?[6/cam.z,8/cam.z]:[2.5/cam.z,9/cam.z]);
-ctx.lineDashOffset=reduced?0:-sysTime*(act?26:9)/cam.z;
+ctx.strokeStyle=rgba(hexRGB(PLANETS[oi].c),act?.20:.045);
+ctx.lineWidth=1/cam.z;
 ctx.beginPath();ctx.ellipse(0,0,o.rx,o.ry,0,0,6.283);ctx.stroke();
 ctx.restore();
 }
@@ -1550,10 +1519,8 @@ var hy=Math.max(hudPos.y,Math.min(hudPos.y+hudSize.h,ap.y));
 var dx=hx-ap.x,dy=hy-ap.y,dl=Math.max(1,Math.hypot(dx,dy));
 var ex=ap.x+dx/dl*(ap.r+16),ey=ap.y+dy/dl*(ap.r+16);
 ctx.save();
-ctx.strokeStyle=rgba(sysRGB,.65);ctx.lineWidth=1;
-ctx.setLineDash([4,5]);ctx.lineDashOffset=reduced?0:-sysTime*30;
+ctx.strokeStyle=rgba(sysRGB,.28);ctx.lineWidth=1;
 ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(hx,hy);ctx.stroke();
-ctx.setLineDash([]);
 ctx.fillStyle=rgba(mixRGB(sysRGB,[255,255,255],.5),.95);
 ctx.beginPath();ctx.arc(ex,ey,2.6,0,6.283);ctx.fill();
 ctx.restore();
