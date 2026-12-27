@@ -162,17 +162,15 @@ text-shadow:0 0 22px rgba(168,85,247,.8),0 2px 14px #000}
 -webkit-tap-highlight-color:transparent;will-change:transform}
 .planet::before{content:'';position:absolute;left:50%;top:calc(var(--d,80px)/2);
 width:calc(var(--d,80px) + 26px);height:calc(var(--d,80px) + 26px);border-radius:50%;
-border:2px dashed color-mix(in srgb,var(--pc) 78%,#fff 22%);
-box-shadow:0 0 34px color-mix(in srgb,var(--pc) 72%,transparent),0 0 10px color-mix(in srgb,var(--pc) 65%,transparent),inset 0 0 30px color-mix(in srgb,var(--pc) 30%,transparent);
+border:1px dashed color-mix(in srgb,var(--pc) 42%,transparent);
 opacity:0;transform:translate(-50%,-50%);transition:opacity .35s ease;pointer-events:none}
 .planet::after{content:'';position:absolute;left:50%;top:calc(var(--d,80px)/2);
 width:calc(var(--d,80px) + 42px);height:calc(var(--d,80px) + 42px);border-radius:50%;
-border:2px solid transparent;border-top-color:color-mix(in srgb,var(--pc) 82%,#fff 18%);
-border-bottom-color:color-mix(in srgb,var(--pc) 75%,transparent);
-filter:drop-shadow(0 0 7px var(--pc));
+border:1px solid transparent;border-top-color:color-mix(in srgb,var(--pc) 34%,transparent);
+border-bottom-color:color-mix(in srgb,var(--pc) 26%,transparent);
 opacity:0;transform:translate(-50%,-50%) rotate(-24deg);transition:opacity .35s ease;pointer-events:none}
-.planet.active::before,.planet:hover::before,.planet:focus-visible::before{opacity:1;animation:reticleSpin 14s linear infinite}
-.planet.active::after,.planet:hover::after,.planet:focus-visible::after{opacity:1;animation:reticleSpinR 9s linear infinite}
+.planet.active::before,.planet:hover::before,.planet:focus-visible::before{opacity:.75;animation:reticleSpin 14s linear infinite}
+.planet.active::after,.planet:hover::after,.planet:focus-visible::after{opacity:.75;animation:reticleSpinR 9s linear infinite}
 @keyframes reticleSpin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes reticleSpinR{from{transform:translate(-50%,-50%) rotate(-24deg)}to{transform:translate(-50%,-50%) rotate(-384deg)}}
 .planet:focus{outline:none}
@@ -1328,45 +1326,20 @@ ctx.beginPath();ctx.ellipse(-r*.22,-r*.1,r*.24,r*.17,.5,0,6.283);ctx.fill();
 ctx.beginPath();ctx.ellipse(r*.3,r*.34,r*.17,r*.12,-.4,0,6.283);ctx.fill();
 ctx.restore();
 }
-/* a connection line that only exists for the hovered / focused
-   planet: a soft glow under a bright core whose dashes flow
-   toward the planet, lit nodes at both ends and a pulse of
-   light travelling the line — clearly visible, never permanent */
+/* a faint connection line that only exists for the hovered /
+   focused planet — one light dashed thread, nothing more */
 function drawGlowLink(x1,y1,x2,y2,c1,c2){
-var pulse=reduced?1:.88+.12*Math.sin(sysTime*3.2);
 var grad=ctx.createLinearGradient(x1,y1,x2,y2);
-grad.addColorStop(0,rgba(c1,.95*pulse));
-grad.addColorStop(.5,rgba(mixRGB(mixRGB(c1,c2,.5),[255,255,255],.38),pulse));
-grad.addColorStop(1,rgba(c2,.98*pulse));
-ctx.save();ctx.globalCompositeOperation='screen';ctx.lineCap='round';
-ctx.strokeStyle=grad;
-var layers=[[10,.15,[]],[5,.34,[]],[2.4,.98,[11,8]]];
-for(var li=0;li<layers.length;li++){
-ctx.globalAlpha=layers[li][1]*pulse;ctx.lineWidth=layers[li][0];
-ctx.setLineDash(layers[li][2]);
-ctx.lineDashOffset=reduced?0:-sysTime*38;
-ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
-ctx.setLineDash([]);ctx.globalAlpha=1;
-/* lit nodes at both ends */
-var ends=[[x1,y1,c1],[x2,y2,c2]];
-for(var ei=0;ei<2;ei++){
-var ex=ends[ei][0],ey=ends[ei][1],ec=ends[ei][2];
-var eg=ctx.createRadialGradient(ex,ey,0,ex,ey,13);
-eg.addColorStop(0,rgba(mixRGB(ec,[255,255,255],.55),.95*pulse));
-eg.addColorStop(.4,rgba(ec,.55*pulse));eg.addColorStop(1,rgba(ec,0));
-ctx.fillStyle=eg;ctx.beginPath();ctx.arc(ex,ey,13,0,6.283);ctx.fill();
-ctx.strokeStyle=rgba(mixRGB(ec,[255,255,255],.45),.95);ctx.lineWidth=1.8;
-ctx.beginPath();ctx.arc(ex,ey,5.2,0,6.283);ctx.stroke();
-ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ex,ey,2.6,0,6.283);ctx.fill();}
-/* a pulse of light travelling toward the planet */
-var pt=reduced?.5:(sysTime*.22)%1;
-var px=x1+(x2-x1)*pt,py=y1+(y2-y1)*pt;
-var pf=Math.sin(Math.PI*pt);
-var pg=ctx.createRadialGradient(px,py,0,px,py,12);
-pg.addColorStop(0,rgba([255,255,255],.95*pf));
-pg.addColorStop(.4,rgba(mixRGB(c1,c2,pt),.6*pf));
-pg.addColorStop(1,rgba(c2,0));
-ctx.fillStyle=pg;ctx.beginPath();ctx.arc(px,py,12,0,6.283);ctx.fill();
+grad.addColorStop(0,rgba(c1,.30));
+grad.addColorStop(1,rgba(c2,.34));
+ctx.save();ctx.lineCap='round';
+ctx.strokeStyle=grad;ctx.lineWidth=1;
+ctx.setLineDash([3,6]);
+ctx.lineDashOffset=reduced?0:-sysTime*10;
+ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+ctx.setLineDash([]);
+ctx.fillStyle=rgba(c2,.55);
+ctx.beginPath();ctx.arc(x2,y2,1.6,0,6.283);ctx.fill();
 ctx.restore();
 }
 function drawSpace(dt){
@@ -1432,7 +1405,8 @@ var dug=ctx.createRadialGradient(dux,duy,0,dux,duy,du.r*3.2);
 dug.addColorStop(0,rgba(mixRGB(sysRGB,[255,255,255],.55),dua));
 dug.addColorStop(1,rgba(sysRGB,0));
 ctx.fillStyle=dug;ctx.fillRect(dux-du.r*3.2,duy-du.r*3.2,du.r*6.4,du.r*6.4);}
-/* orbit paths: whispered for all, lit for the active planet */
+/* orbit paths: whispered for all — the hovered planet's path
+   only a touch clearer, still light */
 var cp=Math.cos(ORBIT_PHI),sp=Math.sin(ORBIT_PHI);
 for(var oi=0;oi<PLANETS.length;oi++){
 var o=orbits[oi],act=oi===activeIdx;
@@ -1440,25 +1414,9 @@ if(o.rx<1)continue; /* About sits in the centre — no orbit path */
 ctx.save();
 ctx.translate(g.cx+cam.x+mousePar.x,g.cy+cam.y+mousePar.y);
 ctx.rotate(ORBIT_PHI);ctx.scale(cam.z,cam.z);
-if(act){
-/* the hovered planet's orbit lights up: glow, bright flowing
-   dashes and a white-hot thread, all in its own colour */
-var oc=hexRGB(PLANETS[oi].c);
-var opulse=reduced?1:.88+.12*Math.sin(sysTime*3.2);
-ctx.globalCompositeOperation='screen';ctx.lineCap='round';
-var olayers=[[7,.16,[]],[3.2,.42,[]],[1.7,.95,[12,9]]];
-for(var ol=0;ol<olayers.length;ol++){
-ctx.strokeStyle=rgba(ol===2?mixRGB(oc,[255,255,255],.35):oc,olayers[ol][1]*opulse);
-ctx.lineWidth=olayers[ol][0]/cam.z;
-ctx.setLineDash(olayers[ol][2].map(function(v){return v/cam.z}));
-ctx.lineDashOffset=reduced?0:-sysTime*40/cam.z;
-ctx.beginPath();ctx.ellipse(0,0,o.rx,o.ry,0,0,6.283);ctx.stroke();}
-ctx.setLineDash([]);
-}else{
-ctx.strokeStyle=rgba(hexRGB(PLANETS[oi].c),.022);
+ctx.strokeStyle=rgba(hexRGB(PLANETS[oi].c),act?.055:.022);
 ctx.lineWidth=1/cam.z;
 ctx.beginPath();ctx.ellipse(0,0,o.rx,o.ry,0,0,6.283);ctx.stroke();
-}
 ctx.restore();
 }
 /* asteroids drifting through */
