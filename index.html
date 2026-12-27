@@ -137,8 +137,9 @@ body:not(.home-mode) .brandmark .bn{display:none}
 
 /* ---------- home : the planet system ----------
    No hand, no orb. Seven coded planets — each category its own world,
-   with its own colour, size and surface — orbiting a small core in deep
-   space. Hover / tap / focus a planet and a space HUD menu opens beside
+   with its own colour, size and surface — in deep space, with About as
+   the large central planet and the other six orbiting around it.
+   Hover / tap / focus a planet and a space HUD menu opens beside
    it saying what is inside. Scroll travels planet to planet. */
 body.home-mode{overflow:hidden}
 body.home-mode #foot{display:none}
@@ -176,6 +177,7 @@ font-family:'Orbitron',sans-serif;font-size:.58rem;font-weight:700;letter-spacin
 color:rgba(237,230,250,.82);text-shadow:0 2px 12px #000,0 0 16px rgba(0,0,0,.9);transition:color .3s;pointer-events:none}
 .p-label b{color:var(--pc);font-weight:800;margin-right:7px}
 .planet.active .p-label,.planet:hover .p-label{color:#fff;text-shadow:0 0 18px var(--pc),0 2px 12px #000}
+.planet.center .p-label{font-size:.68rem;letter-spacing:.34em;text-indent:.34em;color:#fff;top:calc(var(--d,80px) + 20px)}
 
 /* the space HUD menu */
 .hud{position:absolute;z-index:10;left:0;top:0;width:min(302px,86vw);will-change:transform;
@@ -734,9 +736,10 @@ return '<nav class="sec-foot" aria-label="Section navigation">'+prevHtml
 /* ---------- home : the planet system ----------
    Seven categories, seven coded planets. Each world is drawn in code on
    one canvas — banded giant, cratered moon, storm world, ice planet,
-   volcanic rock, ocean world, ringed planet — orbiting a small core in
-   deep space (nebula, parallax stars, asteroids). Hover / tap / focus a
-   planet: a space HUD menu opens beside it saying what is inside.
+   volcanic rock, ocean world, ringed planet — in deep space (nebula,
+   parallax stars, asteroids). About is the large planet in the centre;
+   the other six orbit around it. Hover / tap / focus a planet: a space
+   HUD menu opens beside it saying what is inside.
    Scroll travels planet to planet, camera easing toward each world. */
 var PLANETS=[
 {id:'brand', short:'BRANDING', name:'Brand Identity', c:'#A855F7', type:'banded',  r:1.28,
@@ -758,18 +761,19 @@ var PLANETS=[
 {id:'posters', short:'POSTERS', name:'Posters', c:'#FB923C', type:'volcanic', r:.92,
  phrase:'Stories never filmed.', inside:'8 posters — sci-fi, horror, drama, comedy.',
  rows:[['Films','08 imagined'],['Mode','Self-initiated']],
- a:[.815,.685], m:[.270,.520], sp:.0009},
-{id:'about', short:'ABOUT', name:'About', c:'#60A5FA', type:'ocean', r:.80,
+ a:[.840,.725], m:[.270,.520], sp:.0009},
+{id:'about', short:'ABOUT', name:'About', c:'#60A5FA', type:'ocean', r:1.62, center:true,
  phrase:'The maker, briefly.', inside:'6+ years — Riyadh, Lavenir Almuteb Co.',
  rows:[['Base','Riyadh, Saudi Arabia'],['Experience','6 years']],
- a:[.575,.815], m:[.740,.580], sp:.0010},
+ a:[.500,.505], m:[.500,.420], sp:0},
 {id:'contact', short:'CONTACT', name:'Contact', c:'#A3E635', type:'ringed', r:1.00,
  phrase:'Begin with a word.', inside:'Email, WhatsApp and CV — open for projects.',
  rows:[['Channel','Email / WhatsApp'],['Status','Open for projects']],
  a:[.265,.790], m:[.380,.650], sp:.0007}
 ];
 var ORB_CATS=PLANETS.map(function(p){return {c:p.c}});
-var scanState=1,scanLock=false,activeIdx=0,armedIdx=-1,lastPointerType='';
+var CENTER_IDX=PLANETS.findIndex(function(p){return p.center});
+var scanState=CENTER_IDX+1,scanLock=false,activeIdx=CENTER_IDX,armedIdx=-1,lastPointerType='';
 var sysGeom={W:0,H:0,cx:0,cy:0,unit:60,mobile:false};
 var cam={x:0,y:0,z:.92},camT={x:0,y:0,z:1.1};
 var mousePar={x:0,y:0},mouseParT={x:0,y:0};
@@ -781,7 +785,7 @@ function rgba(c,a){return 'rgba('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+','+a+')'}
 function mixRGB(c,d,t){return [c[0]+(d[0]-c[0])*t,c[1]+(d[1]-c[1])*t,c[2]+(d[2]-c[2])*t]}
 function viewHome(){
 var btns=PLANETS.map(function(p,i){
-return '<button class="planet" data-i="'+i+'" style="--pc:'+p.c+'" aria-label="'+p.name+' — '+p.inside+'">'
+return '<button class="planet'+(p.center?' center':'')+'" data-i="'+i+'" style="--pc:'+p.c+'" aria-label="'+p.name+' — '+p.inside+'">'
 +'<span class="p-label"><b>'+pad(i+1)+'</b>'+p.short+'</span></button>'}).join('');
 return '<section id="scan"><div class="sys-stage" id="sys-stage">'
 +'<canvas id="space" aria-hidden="true"></canvas>'
@@ -790,7 +794,7 @@ return '<section id="scan"><div class="sys-stage" id="sys-stage">'
 +btns
 +'<aside class="hud" id="hud" aria-live="polite"></aside>'
 +'<div class="sys-hint mono">HOVER A PLANET <span class="arr">↓</span> SCROLL TO TRAVEL</div>'
-+'<div class="sys-count" id="sys-count"><b>01</b><span> / 07</span></div>'
++'<div class="sys-count" id="sys-count"><b>'+pad(CENTER_IDX+1)+'</b><span> / 07</span></div>'
 +'<div class="sys-prog" id="sys-prog"></div>'
 +'</div></section>';
 }
@@ -807,6 +811,7 @@ var an=mobile?p.m:p.a;
 var dx=an[0]*W-sysGeom.cx,dy=an[1]*H-sysGeom.cy;
 var u=dx*cp+dy*sp,v=-dx*sp+dy*cp;
 var rx=Math.sqrt(u*u+(v/.62)*(v/.62)),ry=rx*.62;
+if(rx<1)return {rx:0,ry:0,th0:0}; /* the centre planet stays put */
 return {rx:rx,ry:ry,th0:Math.atan2(v/ry,u/rx)};
 });
 if(stage._sizeCanvas)stage._sizeCanvas();
@@ -904,8 +909,10 @@ ag.addColorStop(.55,rgba(base,active?.15:.09));
 ag.addColorStop(1,rgba(base,0));
 ctx.fillStyle=ag;ctx.fillRect(x-r*1.75,y-r*1.75,r*3.5,r*3.5);
 if(p.type==='ringed')drawRing(ctx,x,y,r,base,false);
-/* light falls from the core */
-var lx=sysGeom.cx-x,ly=sysGeom.cy-y,ll=Math.max(1,Math.hypot(lx,ly));lx/=ll;ly/=ll;
+/* light falls from the centre; the centre planet is lit from above-left */
+var lx=sysGeom.cx-x,ly=sysGeom.cy-y,ll=Math.hypot(lx,ly);
+if(ll<1){lx=-.5;ly=-.86;ll=1}
+lx/=ll;ly/=ll;
 var bg=ctx.createRadialGradient(x+lx*r*.55,y+ly*r*.55,r*.08,x,y,r*1.12);
 bg.addColorStop(0,rgba(mixRGB(base,[255,255,255],.38),1));
 bg.addColorStop(.45,rgba(base,1));
@@ -1056,13 +1063,13 @@ vx:(rnd()-.5)*.0028,vy:(rnd()-.5)*.0018,pts:pts,depth:.3+rnd()*.7,shade:rnd()});
 }})();
 function initScan(){
 var myToken=++sysLoopToken;
-scanState=1;scanLock=false;activeIdx=0;armedIdx=-1;sysTime=0;
+scanState=CENTER_IDX+1;scanLock=false;activeIdx=CENTER_IDX;armedIdx=-1;sysTime=0;
 cam={x:0,y:0,z:.92};camT={x:0,y:0,z:1.1};
 mousePar={x:0,y:0};mouseParT={x:0,y:0};hudPos.init=false;
-sysRGB=hexRGB(PLANETS[0].c);sysTargetRGB=sysRGB.slice();
+sysRGB=hexRGB(PLANETS[CENTER_IDX].c);sysTargetRGB=sysRGB.slice();
 setSysGeom();
 var stage=document.getElementById('sys-stage');if(!stage)return;
-setActive(0,false);
+setActive(CENTER_IDX,false);
 var btns=stage.querySelectorAll('.planet');
 var suppressClickUntil=0;
 btns.forEach(function(btn,i){
@@ -1154,7 +1161,7 @@ function drawSpace(dt){
 var g=sysGeom;
 ctx.clearRect(0,0,g.W,g.H);
 if(bgCanvas)ctx.drawImage(bgCanvas,0,0,g.W,g.H);
-/* active planet tint breathing at the core */
+/* active planet tint breathing at the centre */
 var tint=ctx.createRadialGradient(g.cx,g.cy,0,g.cx,g.cy,g.unit*6.4);
 tint.addColorStop(0,rgba(sysRGB,.13));tint.addColorStop(1,rgba(sysRGB,0));
 ctx.fillStyle=tint;
@@ -1171,6 +1178,7 @@ else{ctx.beginPath();ctx.arc(sx,sy,d.r,0,6.283);ctx.fill()}}
 var cp=Math.cos(ORBIT_PHI),sp=Math.sin(ORBIT_PHI);
 for(var oi=0;oi<PLANETS.length;oi++){
 var o=orbits[oi],act=oi===activeIdx;
+if(o.rx<1)continue; /* About sits in the centre — no orbit path */
 ctx.save();
 ctx.translate(g.cx+cam.x+mousePar.x,g.cy+cam.y+mousePar.y);
 ctx.rotate(ORBIT_PHI);ctx.scale(cam.z,cam.z);
@@ -1180,28 +1188,7 @@ if(act)ctx.setLineDash([5/cam.z,7/cam.z]);
 ctx.beginPath();ctx.ellipse(0,0,o.rx,o.ry,0,0,6.283);ctx.stroke();
 ctx.restore();
 }
-/* the core */
-var core=project({x:g.cx,y:g.cy}),cr=g.unit*.34*cam.z;
-var corona=ctx.createRadialGradient(core.x,core.y,0,core.x,core.y,cr*4.6);
-corona.addColorStop(0,rgba(mixRGB(sysRGB,[255,255,255],.55),.55));
-corona.addColorStop(.3,rgba(sysRGB,.22));
-corona.addColorStop(1,rgba(sysRGB,0));
-ctx.fillStyle=corona;
-ctx.beginPath();ctx.arc(core.x,core.y,cr*4.6,0,6.283);ctx.fill();
-var cg=ctx.createRadialGradient(core.x-cr*.3,core.y-cr*.35,cr*.1,core.x,core.y,cr*1.1);
-cg.addColorStop(0,'#FFFFFF');
-cg.addColorStop(.55,rgba(mixRGB(sysRGB,[255,255,255],.45),1));
-cg.addColorStop(1,rgba(mixRGB(sysRGB,[20,6,44],.55),1));
-ctx.save();
-ctx.shadowColor=rgba(sysRGB,1);ctx.shadowBlur=cr*.8;
-ctx.fillStyle=cg;
-ctx.beginPath();ctx.arc(core.x,core.y,cr,0,6.283);ctx.fill();
-ctx.restore();
-ctx.fillStyle='rgba(24,6,48,.88)';
-ctx.font='800 '+Math.max(10,cr*.62)+'px Orbitron, sans-serif';
-ctx.textAlign='center';ctx.textBaseline='middle';
-ctx.fillText('MH',core.x,core.y+1);
-/* asteroids drifting through */
+/* asteroids drifting through (the centre is the About planet itself) */
 for(var ai=0;ai<ASTEROIDS.length;ai++)drawAsteroid(ASTEROIDS[ai],dt);
 /* planets, far side of the disc first */
 var order=PLANETS.map(function(p,i){return i}).sort(function(a,b){
@@ -1256,7 +1243,7 @@ if(btn._bw!==bw){btn._bw=bw;btn.style.width=bw+'px';btn.style.height=bh+'px';
 btn.style.setProperty('--d',d+'px')}
 if(btn._bx!==bx||btn._by!==by){btn._bx=bx;btn._by=by;
 btn.style.transform='translate('+bx+'px,'+by+'px)'}
-var bz=i===activeIdx?7:6;
+var bz=i===activeIdx?7:(PLANETS[i].center?5:6);
 if(btn._bz!==bz){btn._bz=bz;btn.style.zIndex=bz}
 }
 if(g.mobile){hud.style.transform='';hudPos.init=false;return}
