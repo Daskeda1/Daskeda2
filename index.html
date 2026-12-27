@@ -375,60 +375,70 @@ background:linear-gradient(90deg,transparent,var(--page),transparent)}
 .next-proj:hover .np-t{text-shadow:0 0 38px color-mix(in srgb,var(--page) 75%,transparent)}
 .next-proj .np-img{width:190px;height:118px;object-fit:cover;border-radius:16px;border:1px solid color-mix(in srgb,var(--page) 45%,transparent)}
 
-/* logo wall / social / layout / posters */
+/* logo wall: two colours only per card — click swaps them.
+   --a is the background, --b the logo ink; .swapped inverts both
+   with a smooth crossfade. Pairs come from LOGO_PAIRS. */
 .logo-wall{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.logo-wall figure{border-radius:20px;overflow:hidden;cursor:pointer;position:relative;background:#F9F2FD;aspect-ratio:4/3;
+.logo-wall figure{border-radius:20px;overflow:hidden;cursor:pointer;position:relative;background:var(--a);aspect-ratio:4/3;
 display:flex;align-items:center;justify-content:center;
-border:1px solid rgba(205,154,239,.22);transition:border-color .25s,transform .35s var(--ease),box-shadow .35s,background .35s}
-.logo-wall figure:hover,.logo-wall figure.open{border-color:color-mix(in srgb,var(--page) 75%,transparent);transform:translateY(-4px);
-box-shadow:0 22px 52px rgba(0,0,0,.58),0 0 36px color-mix(in srgb,var(--page) 30%,transparent)}
-.logo-wall img{max-width:72%;max-height:68%;object-fit:contain;filter:drop-shadow(0 6px 18px rgba(20,5,40,.18));transition:filter .45s}
-/* Recolour layer: the logo's own alpha as a mask, painted in --ink
-   (set by setLogoBg from the chosen background). The box matches the
-   img's max-width/max-height box, so mask-size:contain lands exactly
-   on the artwork. Slight translucency lets the original tones ghost
-   through — a duotone version of the mark, not a flat silhouette. */
+border:1px solid rgba(205,154,239,.22);transition:border-color .25s,transform .35s var(--ease),box-shadow .35s,background-color .55s}
+.logo-wall figure.swapped{background:var(--b)}
+.logo-wall figure:hover,.logo-wall figure:focus-visible{border-color:color-mix(in srgb,var(--page) 75%,transparent);transform:translateY(-4px);
+box-shadow:0 22px 52px rgba(0,0,0,.58),0 0 36px color-mix(in srgb,var(--page) 30%,transparent);outline:none}
+.logo-wall img{max-width:72%;max-height:68%;object-fit:contain;opacity:0}
+/* Logo ink layer: the cutout alpha as a mask, painted in the
+   card's second colour. Box matches the img max box exactly. */
 .logo-wall figure::after{content:'';position:absolute;left:14%;right:14%;top:16%;bottom:16%;z-index:1;pointer-events:none;
-background:var(--ink,transparent);opacity:0;transition:opacity .45s,background-color .45s;
+background:var(--b);transition:background-color .55s;
 -webkit-mask-image:var(--logo);mask-image:var(--logo);
 -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
 -webkit-mask-position:center;mask-position:center;
 -webkit-mask-size:contain;mask-size:contain}
-.logo-wall figure.recolored::after{opacity:.97}
-.logo-wall figure.recolored img{filter:drop-shadow(0 8px 22px var(--logo-shadow,rgba(20,5,40,.28)))}
-.logo-picker{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;
-padding:10px 12px;border-radius:16px;background:rgba(8,3,20,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-border:1px solid rgba(205,154,239,.35);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .25s,transform .3s var(--ease);z-index:3}
-.logo-wall figure:hover .logo-picker,.logo-wall figure.open .logo-picker,.logo-wall figure:focus-within .logo-picker{opacity:1;transform:none;pointer-events:auto}
-.logo-picker .lp-label{font-family:var(--mono);font-size:.54rem;letter-spacing:.18em;color:#D9C8F5;text-transform:uppercase;margin-inline-end:2px}
-/* Hue slider: drag through the spectrum, background follows live */
-.logo-picker .lp-slider{-webkit-appearance:none;appearance:none;flex:1 1 150px;min-width:110px;height:14px;border-radius:999px;cursor:pointer;outline:none;
-background:linear-gradient(90deg,#f00,#ff8000,#ff0,#80ff00,#0f0,#00ff80,#0ff,#0080ff,#00f,#8000ff,#f0f,#ff0080,#f00);
-box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 2px 10px rgba(0,0,0,.45)}
-.logo-picker .lp-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;
-background:var(--thumb,#6C00C8);border:3px solid #fff;box-shadow:0 2px 12px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.25);cursor:grab;transition:transform .15s}
-.logo-picker .lp-slider::-webkit-slider-thumb:hover{transform:scale(1.15)}
-.logo-picker .lp-slider:active::-webkit-slider-thumb{cursor:grabbing;transform:scale(1.2)}
-.logo-picker .lp-slider::-moz-range-track{height:14px;border-radius:999px;
-background:linear-gradient(90deg,#f00,#ff8000,#ff0,#80ff00,#0f0,#00ff80,#0ff,#0080ff,#00f,#8000ff,#f0f,#ff0080,#f00)}
-.logo-picker .lp-slider::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--thumb,#6C00C8);
-border:3px solid #fff;box-shadow:0 2px 12px rgba(0,0,0,.55);cursor:grab}
-.logo-picker .lp-slider:focus-visible{box-shadow:0 0 0 2px #fff,inset 0 0 0 1px rgba(255,255,255,.35)}
-/* Colour-triangle indicator: background hue + its two triadic partners,
-   the chosen logo colour ringed */
-.logo-picker .lp-triad{display:inline-flex;align-items:center;gap:5px;flex:none}
-.logo-picker .lp-triad b{font-family:var(--mono);font-size:.62rem;font-weight:400;color:#D9C8F5}
-.logo-picker .lp-triad i{width:13px;height:13px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);transition:background .2s,transform .2s,border-color .2s}
-.logo-picker .lp-triad i.on{border-color:#fff;transform:scale(1.3);box-shadow:0 0 10px rgba(255,255,255,.55)}
-/* While dragging, colours track the thumb instead of trailing it */
-.logo-wall figure.sliding{transition:border-color .25s,transform .35s var(--ease),box-shadow .35s,background .07s linear}
-.logo-wall figure.sliding::after{transition:opacity .2s,background-color .07s linear}
-.logo-picker .lp-custom{width:26px;height:26px;border-radius:50%;overflow:hidden;border:2px dashed rgba(255,255,255,.7);cursor:pointer;flex:none;position:relative;
-background:conic-gradient(#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}
-.logo-picker .lp-custom input{position:absolute;inset:-8px;width:60px;height:60px;opacity:0;cursor:pointer}
-.logo-picker .lp-btn{height:26px;min-width:26px;padding:0 9px;border-radius:999px;border:1px solid rgba(205,154,239,.55);background:transparent;color:#fff;
-font-family:var(--mono);font-size:.56rem;letter-spacing:.12em;cursor:pointer;transition:.2s}
-.logo-picker .lp-btn:hover{background:var(--page);color:#04020c;border-color:var(--page)}
+.logo-wall figure.swapped::after{background:var(--a)}
+.swap-hint{position:absolute;left:50%;bottom:14px;transform:translate(-50%,8px);z-index:3;pointer-events:none;
+padding:7px 16px;border-radius:999px;background:var(--b);color:var(--a);
+font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;
+opacity:0;transition:opacity .25s,transform .3s var(--ease),background-color .55s,color .55s}
+.logo-wall figure.swapped .swap-hint{background:var(--a);color:var(--b)}
+.logo-wall figure:hover .swap-hint,.logo-wall figure:focus-visible .swap-hint{opacity:1;transform:translate(-50%,0)}
+@media(hover:none){.swap-hint{opacity:.94;transform:translate(-50%,0)}}
+.logo-view{position:absolute;top:12px;inset-inline-end:12px;z-index:3;height:28px;padding:0 13px;border-radius:999px;
+border:none;cursor:pointer;background:var(--b);color:var(--a);
+font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;transition:background-color .55s,color .55s,transform .2s}
+.logo-wall figure.swapped .logo-view{background:var(--a);color:var(--b)}
+.logo-view:hover{transform:scale(1.07)}
+/* Refresh slider below a set: press it, the knob slides across
+   and another random set swaps in */
+.refresh-bar{max-width:620px;margin:38px auto 6px;text-align:center}
+.refresh-bar .lr-btn{position:relative;width:100%;height:66px;border-radius:999px;cursor:pointer;
+background:rgba(10,4,26,.78);border:1px solid color-mix(in srgb,var(--page) 55%,transparent);
+color:#fff;font-family:var(--mono);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;
+box-shadow:0 18px 44px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.06);transition:border-color .25s,box-shadow .25s}
+.refresh-bar .lr-btn:hover{border-color:var(--page);box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 34px color-mix(in srgb,var(--page) 38%,transparent)}
+.refresh-bar .lr-knob{position:absolute;top:6px;left:6px;width:52px;height:52px;border-radius:50%;
+display:flex;align-items:center;justify-content:center;font-size:1.35rem;line-height:1;color:#0A041A;
+background:linear-gradient(135deg,#FFD166,#22D3EE);box-shadow:0 8px 22px rgba(0,0,0,.5);
+transition:left .55s var(--ease),transform .55s var(--ease)}
+.refresh-bar.go .lr-knob{left:calc(100% - 58px);transform:rotate(360deg)}
+.refresh-bar .lr-meta{margin-top:14px;font-family:var(--mono);font-size:.58rem;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+.swap-in{animation:swapIn .6s var(--ease) both;animation-delay:calc(var(--d,0)*55ms)}
+@keyframes swapIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+/* image switcher below a brand / profile: arrows + thumbnails */
+.img-switch{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.sw-btn{width:44px;height:44px;flex:none;border-radius:50%;cursor:pointer;font-size:1rem;
+background:rgba(10,4,26,.78);color:#fff;border:1px solid color-mix(in srgb,var(--page) 55%,transparent);transition:.2s}
+.sw-btn:hover{background:var(--page);color:#04020c}
+.sw-thumbs{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.sw-thumb{width:72px;height:46px;padding:0;border-radius:10px;overflow:hidden;cursor:pointer;background:#0A0518;
+border:2px solid transparent;opacity:.55;transition:.2s}
+.sw-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.sw-thumb:hover{opacity:.9}
+.sw-thumb.on{opacity:1;border-color:var(--page);box-shadow:0 0 18px color-mix(in srgb,var(--page) 45%,transparent)}
+.sw-count{font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;color:var(--muted)}
+.main-img{animation:imgIn .45s var(--ease)}
+@keyframes imgIn{from{opacity:.25;transform:scale(1.015)}to{opacity:1;transform:none}}
+.profile-img img{object-fit:contain;background:#0A0518}
+@media(max-width:680px){.sw-thumb{width:54px;height:36px}.sw-btn{width:40px;height:40px}}
 .cols{columns:3;column-gap:16px}
 .cols figure{break-inside:avoid;margin-bottom:16px;border-radius:18px;overflow:hidden;cursor:pointer;position:relative;background:#0A0518;
 border:1px solid rgba(205,154,239,.16);transition:border-color .25s,box-shadow .35s}
@@ -673,6 +683,19 @@ box-shadow:0 40px 110px rgba(0,0,0,.75),0 0 60px color-mix(in srgb,var(--page) 2
 <script src="assets-6.js"></script>
 <script src="assets-7.js"></script>
 <script src="assets-8.js"></script>
+<script src="assets-9.js"></script>
+<script src="assets-10.js"></script>
+<script src="assets-11.js"></script>
+<script src="assets-12.js"></script>
+<script src="assets-13.js"></script>
+<script src="assets-14.js"></script>
+<script src="assets-15.js"></script>
+<script src="assets-16.js"></script>
+<script src="assets-17.js"></script>
+<script src="assets-18.js"></script>
+<script src="assets-19.js"></script>
+<script src="assets-20.js"></script>
+<script src="assets-21.js"></script>
 <script>
 
 var PROJECTS=[
@@ -691,17 +714,78 @@ var PROJECTS=[
 ];
 var POSTERS=[[A[52],'The Last Echo','Sci-Fi / Thriller'],[A[53],'Guardian of Legends','Fantasy / Adventure'],[A[54],'The Silent Melody','Horror'],[A[55],'My Next Job: Ghost','Comedy'],[A[56],'Shifting Sands','Drama / Historical'],[A[57],'The Red Cargo','Action'],[A[58],'City of Mirrors','Mystery'],[A[59],'Cairo Timing','Romance']];
 var SOCIAL_GROUPS=[
-['Real Estate',[A[60],A[61],A[62],A[63],A[64],A[65],A[66],A[67],A[68],A[69],A[70]]],
-['Medical',[A[71],A[72],A[73],A[74]]],
-['Hospitality',[A[75],A[76],A[77],A[78]]],
-['Food & Drink',[A[79],A[80],A[81],A[82],A[83],A[84]]],
-['Campaigns',[A[85],A[86],A[87],A[88],A[89]]]];
+['Real Estate',[A[60],A[61],A[62],A[63],
+A[64],A[65],A[66],A[67],
+A[68],A[69],A[70],A[71],
+A[72],A[73],A[74],A[75],
+A[76],A[77],A[78],A[79],
+A[80],A[81],A[82],A[83],
+A[84],A[85],A[86],A[87],
+A[88],A[89],A[90],A[91],
+A[92],A[93],A[94],A[95],
+A[96],A[97],A[98],A[99],
+A[100],A[101],A[102],A[103],
+A[104],A[105],A[106],A[107]]],
+['Medical',[A[108],A[109],A[110],A[111],
+A[112],A[113],A[114],A[115],
+A[116],A[117]]],
+['Hospitality',[A[118],A[119],A[120],A[121],
+A[122],A[123],A[124]]],
+['Food & Drink',[A[125],A[126],A[127],A[128],
+A[129],A[130],A[131],A[132],
+A[133],A[134],A[135],A[136]]],
+['Campaigns',[A[137],A[138],A[139],A[140],
+A[141],A[142],A[143],A[144],
+A[145],A[146],A[147],A[148],
+A[149],A[150],A[151],A[152],
+A[153],A[154]]]];
 var SOCIAL_IMGS=SOCIAL_GROUPS.reduce(function(a,g){return a.concat(g[1])},[]);
-var LAYOUT_IMGS=[A[90],A[91],A[92],A[93],A[94],A[95],A[96],A[97],A[98],A[99],A[100],A[101],A[102],A[103]];
-var LOGO_IMGS=[A[104],A[105],A[106],A[107],A[108],A[109],A[110],A[111],A[112],A[113]];
-var PORTRAIT=A[114];
+var SOCIAL_CAT={};SOCIAL_GROUPS.forEach(function(g){g[1].forEach(function(src){SOCIAL_CAT[src]=g[0]})});
+/* Thirteen company profiles, each with its own pages */
+var PROFILE_GROUPS=[
+{name:'Lavenir Almuteb 26',imgs:[A[155],A[156],A[157],A[158],
+A[159],A[160],A[161],A[162],
+A[163],A[164],A[165]]},
+{name:'SRV',imgs:[A[166],A[167],A[168],A[169],
+A[170],A[171]]},
+{name:'Regent Creative',imgs:[A[172],A[173],A[174],A[175],
+A[176]]},
+{name:'Rahi',imgs:[A[177],A[178],A[179],A[180],
+A[181]]},
+{name:'Lavenir Almuteb',imgs:[A[182],A[183],A[184],A[185],
+A[186]]},
+{name:'Beyond Standards',imgs:[A[187],A[188],A[189],A[190],
+A[191]]},
+{name:'Tafrat Al-Bunyan',imgs:[A[192],A[193],A[194],A[195],
+A[196]]},
+{name:'Company Profile',imgs:[A[197],A[198],A[199],A[200],
+A[201]]},
+{name:'Almuteb',imgs:[A[202],A[203],A[204],A[205],
+A[206]]},
+{name:'Company Profile',imgs:[A[207],A[208],A[209],A[210],
+A[211]]},
+{name:'Malaz Fakher',imgs:[A[212],A[213],A[214],A[215],
+A[216]]},
+{name:'Rahi',imgs:[A[217],A[218],A[219],A[220],
+A[221]]},
+{name:'Qmm',imgs:[A[222],A[223],A[224],A[225],
+A[226]]}];
+/* All fifty-one transparent logo cutouts; ten show at a time */
+var LOGO_POOL=[A[227],A[228],A[229],A[230],A[231],
+A[232],A[233],A[234],A[235],A[236],
+A[237],A[238],A[239],A[240],A[241],
+A[242],A[243],A[244],A[245],A[246],
+A[247],A[248],A[249],A[250],A[251],
+A[252],A[253],A[254],A[255],A[256],
+A[257],A[258],A[259],A[260],A[261],
+A[262],A[263],A[264],A[265],A[266],
+A[267],A[268],A[269],A[270],A[271],
+A[272],A[273],A[274],A[275],A[276],
+A[277]];
+var LOGO_CURRENT=[],logoSetNo=0;
+var PORTRAIT=A[278];
 var POSTER_IMGS=POSTERS.map(function(p){return p[0]});
-var CV=A[115];
+var CV=A[279];
 var lang='en'; /* English only */
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function pad(n){return (n<10?'0':'')+n}
@@ -743,13 +827,13 @@ posters:[['Genres','Sci-fi · Horror · Drama · Comedy'],['Mode','Self-initiate
 about:[['Base','Riyadh, Saudi Arabia'],['Experience','6 years'],['Now','Lavenir Almuteb Co.']],
 contact:[['Channel','Email / WhatsApp'],['Status','Open for projects'],['Base','Riyadh — working everywhere']]},
 home:'Home',all:'All',realEstate:'Real Estate',hospitality:'Hospitality',food:'F&B',other:'Fashion & Tech',
-brandH:'A name, <em>before it’s spoken.</em>',brandLede:'Identities from Riyadh to Abu Dhabi.',
+brandH:'A name, <em>before it’s spoken.</em>',brandLede:'Three at a time — switch the images below each one, refresh for three more.',
 sector:'Sector',location:'Location',year:'Year',deliverables:'Deliverables',identitySystem:'Identity system',files:'Files',
 viewProject:'View project',backToBrand:'All brand projects',theWork:'The work',nextProject:'Next project',caseFile:'CASE FILE',
-logosH:'One mark. <em>A thousand echoes.</em>',logosLede:'Hover a mark — slide through the spectrum, and the mark picks its best colour from the triangle.',
-socialH:'Stories that <em>stop thumbs.</em>',socialLede:'Made for the feed.',
-layoutH:'Paper that <em>carries weight.</em>',layoutLede:'Company profiles, bound with intent.',
-postersH:'Films that <em>never existed.</em>',postersLede:'Posters. No premieres.',
+logosH:'One mark. <em>A thousand echoes.</em>',logosLede:'Two colours per mark — click a logo to swap them. Refresh for ten more.',
+socialH:'Stories that <em>stop thumbs.</em>',socialLede:'Twelve at a time — refresh below for another set.',
+layoutH:'Paper that <em>carries weight.</em>',layoutLede:'Three profiles at a time — switch the pages below each one, refresh for three more.',
+postersH:'Films that <em>never existed.</em>',postersLede:'Four at a time — refresh below for another set.',
 quotes:['Weight, <em>in paper.</em>','A story, <em>bound.</em>','Turn. <em>Believe.</em>','Quiet pages. <em>Loud rooms.</em>'],
 spread:'SPREAD',profileFile:'COMPANY PROFILE',
 aboutH:'The maker, <em>briefly.</em>',
@@ -807,23 +891,23 @@ return '<nav class="sec-foot" aria-label="Section navigation">'+prevHtml
    is inside. Scroll travels planet to planet, camera easing toward
    each world. */
 var PLANETS=[
-{id:'brand', short:'BRANDING', name:'Brand Identity', c:'#A855F7', type:'sphere', tex:A[116], tint:.30, rot0:180, rotSp:6, r:1.36,
+{id:'brand', short:'BRANDING', name:'Brand Identity', c:'#A855F7', type:'sphere', tex:A[280], tint:.30, rot0:180, rotSp:6, r:1.36,
  phrase:'Before a name is spoken.', inside:'Riyadh, Madinah, Mecca, Abu Dhabi.',
  rows:[['Sectors','Real estate · Hotels · F&B · Tech']],
  a:[.180,.310], m:[.270,.150], sp:.0008},
-{id:'logos', short:'LOGOS', name:'Logos', c:'#22D3EE', type:'sphere', tex:A[117], tint:.16, rot0:420, rotSp:2.4, r:.68,
+{id:'logos', short:'LOGOS', name:'Logos', c:'#22D3EE', type:'sphere', tex:A[281], tint:.16, rot0:420, rotSp:2.4, r:.68,
  phrase:'One sign, remembered.', inside:'Latin, Arabic, monogram.',
  rows:[['Method','Drawn from the name']],
  a:[.505,.150], m:[.740,.215], sp:.0011},
-{id:'social', short:'SOCIAL', name:'Social Media', c:'#F472B6', type:'sphere', tex:A[118], tint:.26, rot0:90, rotSp:5, r:.94,
+{id:'social', short:'SOCIAL', name:'Social Media', c:'#F472B6', type:'sphere', tex:A[282], tint:.26, rot0:90, rotSp:5, r:.94,
  phrase:'A pause in the scroll.', inside:'Feed and campaign visuals.',
  rows:[['Sectors','Real estate · Hotels · Medical · F&B']],
  a:[.685,.195], m:[.280,.330], sp:.0010},
-{id:'layout', short:'PROFILES', name:'Profiles', c:'#2EE6A8', type:'sphere', tex:A[119], tint:.15, rot0:300, rotSp:3.4, r:.84,
+{id:'layout', short:'PROFILES', name:'Profiles', c:'#2EE6A8', type:'sphere', tex:A[283], tint:.15, rot0:300, rotSp:3.4, r:.84,
  phrase:'Weight you can hold.', inside:'Company profiles, editorial systems.',
  rows:[['Focus','Real-estate company profiles']],
  a:[.850,.345], m:[.750,.415], sp:.0007},
-{id:'posters', short:'POSTERS', name:'Posters', c:'#FF6B2C', type:'sphere', tex:A[120], tint:.13, rot0:560, rotSp:3, r:.90,
+{id:'posters', short:'POSTERS', name:'Posters', c:'#FF6B2C', type:'sphere', tex:A[284], tint:.13, rot0:560, rotSp:3, r:.90,
  phrase:'Stories never filmed.', inside:'Sci-fi, horror, drama, comedy.',
  rows:[['Mode','Self-initiated']],
  a:[.840,.725], m:[.270,.520], sp:.0009},
@@ -831,7 +915,7 @@ var PLANETS=[
  phrase:'The maker, briefly.', inside:'6+ years — Riyadh, Lavenir Almuteb Co.',
  rows:[['Base','Riyadh, Saudi Arabia'],['Experience','6 years']],
  a:[.500,.505], m:[.500,.420], sp:0},
-{id:'contact', short:'CONTACT', name:'Contact', c:'#FBBF24', type:'ringed', tex:A[121], tint:.10, rot0:240, rotSp:5, r:.98,
+{id:'contact', short:'CONTACT', name:'Contact', c:'#FBBF24', type:'ringed', tex:A[285], tint:.10, rot0:240, rotSp:5, r:.98,
  phrase:'Begin with a word.', inside:'Email, WhatsApp and CV — open for projects.',
  rows:[['Channel','Email / WhatsApp'],['Status','Open for projects']],
  a:[.265,.790], m:[.380,.650], sp:.0007}
@@ -1669,31 +1753,75 @@ setActive(activeIdx,false,true);
 
 
 /* ---------- brand archive + case ---------- */
-function viewBrand(){
-var cats=['all','realEstate','hospitality','food','other'];
-var filters='<div class="filters">'+cats.map(function(c){
-return '<button class="'+(brandFilter===c?'on':'')+'" onclick="setFilter(\''+c+'\')">'+t(c)+'</button>'}).join('')+'</div>';
-var list=PROJECTS.map(function(p,i){return {p:p,i:i}}).filter(function(x){return brandFilter==='all'||sectorCat(x.p)===brandFilter});
-var sectorOrder=['realEstate','hospitality','food','other'];
-if(brandFilter==='all')list.sort(function(a,b){return sectorOrder.indexOf(sectorCat(a.p))-sectorOrder.indexOf(sectorCat(b.p))||a.i-b.i});
-var lastSector='';
-var rows=list.map(function(x,k){var p=x.p,flip=k%2===1;
-var groupHead='';
-if(brandFilter==='all'&&sectorCat(p)!==lastSector){lastSector=sectorCat(p);
-groupHead='<div class="group-head rv"><h2 class="disp">'+t(lastSector)+'</h2><span class="g-line"></span></div>'}
+/* ---------- sets + refresh (brand / logos / social / profiles / posters) ---------- */
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pickSet(pool,current,n){
+var rest=pool.filter(function(x){return current.indexOf(x)<0});
+return shuffle(rest.slice()).slice(0,n)}
+function refreshBar(kind,label,meta){
+return '<div class="refresh-bar rv"><button type="button" class="lr-btn" onclick="refreshSet(\''+kind+'\',this)" aria-label="Refresh — '+label+'">'
++'<span class="lr-knob" aria-hidden="true">&#8635;</span>Refresh — '+label+'</button>'
++'<div class="lr-meta" id="'+kind+'-meta">'+meta+'</div></div>'}
+function setMeta(kind){
+if(kind==='brand')return 'Set '+pad(brandSetNo)+' — 3 of '+PROJECTS.length+' brands · random every press';
+if(kind==='logos')return 'Set '+pad(logoSetNo)+' — 10 of '+LOGO_POOL.length+' logos · random every press';
+if(kind==='social')return 'Set '+pad(socialSetNo)+' — 12 of '+SOCIAL_IMGS.length+' designs · random every press';
+if(kind==='layout')return 'Set '+pad(profileSetNo)+' — 3 of '+PROFILE_GROUPS.length+' profiles · random every press';
+return 'Set '+pad(posterSetNo)+' — 4 of '+POSTERS.length+' posters · random every press'}
+function refreshSet(kind,btn){
+var html='';
+if(kind==='brand'){BRAND_CURRENT=pickSet(PROJECTS.map(function(p){return p.id}),BRAND_CURRENT,3);brandSetNo++;html=brandCards(true)}
+else if(kind==='logos'){LOGO_CURRENT=pickSet(LOGO_POOL,LOGO_CURRENT,10);logoSetNo++;html=logoCards(true)}
+else if(kind==='social'){SOCIAL_CURRENT=pickSet(SOCIAL_IMGS,SOCIAL_CURRENT,12);socialSetNo++;html=socialCards(true)}
+else if(kind==='layout'){PROFILE_CURRENT=pickSet(PROFILE_GROUPS.map(function(g,i){return i}),PROFILE_CURRENT,3);profileSetNo++;html=profileCards(true)}
+else{POSTER_CURRENT=pickSet(POSTERS.map(function(p,i){return i}),POSTER_CURRENT,4);posterSetNo++;html=posterCards(true)}
+var box=document.getElementById(kind+'-list');
+if(box)box.innerHTML=html;
+var meta=document.getElementById(kind+'-meta');
+if(meta)meta.textContent=setMeta(kind);
+var wrap=btn.closest('.refresh-bar');
+if(wrap)wrap.classList.toggle('go');
+if(box){var y=box.getBoundingClientRect().top+window.scrollY-84;
+window.scrollTo({top:y,behavior:reduced?'auto':'smooth'})}}
+/* image switcher under a brand / profile card */
+function cardImgs(card){
+if(card.getAttribute('data-kind')==='brand'){
+var p=PROJECTS.find(function(x){return x.id===card.getAttribute('data-key')});return p?p.imgs:[]}
+return PROFILE_GROUPS[+card.getAttribute('data-key')].imgs}
+function setImg(card,j){
+var imgs=cardImgs(card);if(!imgs.length)return;
+j=(j+imgs.length)%imgs.length;card.setAttribute('data-idx',j);
+var img=card.querySelector('.main-img');
+img.src=imgs[j];img.style.animation='none';void img.offsetWidth;img.style.animation='';
+var count=card.querySelector('.sw-count');if(count)count.textContent=(j+1)+' / '+imgs.length;
+card.querySelectorAll('.sw-thumb').forEach(function(th,k){th.classList.toggle('on',k===j)})}
+function stepImg(btn,d){var card=btn.closest('[data-kind]');setImg(card,+card.getAttribute('data-idx')+d)}
+function thumbImg(btn,j){setImg(btn.closest('[data-kind]'),j)}
+function imgSwitcher(imgs,name){
+var thumbs=imgs.map(function(src,j){
+return '<button type="button" class="sw-thumb'+(j===0?' on':'')+'" onclick="thumbImg(this,'+j+')" aria-label="'+name+' image '+(j+1)+'"><img src="'+src+'" alt="" loading="lazy"></button>'}).join('');
+return '<div class="img-switch"><button type="button" class="sw-btn" onclick="stepImg(this,-1)" aria-label="Previous image">&#8592;</button>'
++'<div class="sw-thumbs">'+thumbs+'</div><span class="sw-count">1 / '+imgs.length+'</span>'
++'<button type="button" class="sw-btn" onclick="stepImg(this,1)" aria-label="Next image">&#8594;</button></div>'}
 
-var strip=p.imgs.slice(1).map(function(src,j){
-return '<figure onclick="openLB(\''+p.id+'\','+(j+1)+')" data-cursor="'+t('cursorView')+'"><img src="'+src+'" alt="'+pname(p)+'" loading="lazy"></figure>'}).join('');
-return groupHead+'<article class="arch-row rv"><div class="arch-head">'
-+'<h2 class="disp"><a href="#/project/'+p.id+'" data-cursor="'+t('cursorOpen')+'">'+pname(p)+'</a></h2>'
+/* ---------- brand: three at a time ---------- */
+var BRAND_CURRENT=[],brandSetNo=0;
+function brandCards(swap){
+return BRAND_CURRENT.map(function(id,k){
+var p=PROJECTS.find(function(x){return x.id===id});var flip=k%2===1;
+return '<article class="arch-row '+(swap?'swap-in':'rv')+'" data-kind="brand" data-key="'+p.id+'" data-idx="0" style="--d:'+k+'">'
++'<div class="arch-head"><h2 class="disp"><a href="#/project/'+p.id+'" data-cursor="'+t('cursorOpen')+'">'+pname(p)+'</a></h2>'
 +'<span class="yr mono">'+p.year+' — '+pcity(p)+'</span></div>'
 +'<div class="arch-body'+(flip?' flip':'')+'">'
-+'<a class="arch-img" href="#/project/'+p.id+'" data-cursor="'+t('cursorOpen')+'"><img src="'+p.imgs[0]+'" alt="'+pname(p)+' brand identity" '+(k>1?'loading="lazy"':'')+'><span class="tag">'+psector(p)+'</span></a>'
++'<a class="arch-img" href="#/project/'+p.id+'" data-cursor="'+t('cursorOpen')+'"><img class="main-img" src="'+p.imgs[0]+'" alt="'+pname(p)+' brand identity"><span class="tag">'+psector(p)+'</span></a>'
 +'<div class="arch-meta">'+specRows([[t('sector'),psector(p)],[t('location'),pcity(p)],[t('year'),p.year]])
-+'<p>'+pdesc(p)+'</p><a class="btn" href="#/project/'+p.id+'">'+t('viewProject')+' '+(lang==='ar'?'←':'→')+'</a></div></div>'
-+(strip?'<div class="filmstrip">'+strip+'</div>':'')+'</article>'}).join('');
-return '<div class="page"><div class="wrap">'+pageHead('brand',t('brandH'),t('brandLede'))+filters+rows+sectionFoot('brand')+'</div></div>';
-}
++'<p>'+pdesc(p)+'</p><a class="btn" href="#/project/'+p.id+'">'+t('viewProject')+' &#8594;</a></div></div>'
++imgSwitcher(p.imgs,pname(p))+'</article>'}).join('')}
+function viewBrand(){
+if(!BRAND_CURRENT.length){BRAND_CURRENT=PROJECTS.slice(0,3).map(function(p){return p.id});brandSetNo=1}
+return '<div class="page"><div class="wrap">'+pageHead('brand',t('brandH'),t('brandLede'))
++'<div id="brand-list">'+brandCards(false)+'</div>'
++refreshBar('brand','3 more brands',setMeta('brand'))+sectionFoot('brand')+'</div></div>'}
 function viewProject(id){
 var i=PROJECTS.findIndex(function(p){return p.id===id});if(i<0)i=0;
 var p=PROJECTS[i],next=PROJECTS[(i+1)%PROJECTS.length],prevP=PROJECTS[(i+PROJECTS.length-1)%PROJECTS.length];
@@ -1714,135 +1842,80 @@ return '<div class="page"><div class="wrap">'
 +'</div></div>';
 }
 
-/* ---------- logos / social / layout / posters ---------- */
-/* Colour triangle (triadic harmony): the background hue's partners
-   sit 120° and 240° away on the wheel. The logo always takes a
-   VIVID partner colour — saturation stays at 90–97% and lightness
-   inside 30–66%, so the mark is never near-white, near-black or
-   washed pastel; lightness moves only as far as contrast needs.
-   Candidates are scored on real WCAG contrast (capped, so the
-   most luminous partner does not win everywhere) plus a beauty
-   bias toward the families that read premium as ink (gold,
-   teal, blue-violet, coral). */
-function hslRgb(h,s,l){h=((h%360)+360)%360;s/=100;l/=100;
-var c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2,r,g,b;
-if(h<60){r=c;g=x;b=0}else if(h<120){r=x;g=c;b=0}else if(h<180){r=0;g=c;b=x}
-else if(h<240){r=0;g=x;b=c}else if(h<300){r=x;g=0;b=c}else{r=c;g=0;b=x}
-return[Math.round((r+m)*255),Math.round((g+m)*255),Math.round((b+m)*255)];}
-function rgbHsl(r,g,b){r/=255;g/=255;b/=255;
-var mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn,h=0;
-if(d){if(mx===r)h=60*(((g-b)/d)%6);else if(mx===g)h=60*((b-r)/d+2);else h=60*((r-g)/d+4)}
-if(h<0)h+=360;
-return[h,d?d/(1-Math.abs(2*l-1))*100:0,l*100];}
-function lum(rgb){function lin(c){c/=255;return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4)}
-return .2126*lin(rgb[0])+.7152*lin(rgb[1])+.0722*lin(rgb[2]);}
-function angDiff(a,b){var d=Math.abs(a-b)%360;return d>180?360-d:d;}
-function beautyBonus(h){var bumps=[[42,.65,30],[185,.55,28],[252,.6,30],[355,.45,24],[320,.3,22]],s=0;
-for(var i=0;i<bumps.length;i++){var d=angDiff(h,bumps[i][0]);s+=bumps[i][1]*Math.exp(-(d*d)/(2*bumps[i][2]*bumps[i][2]));}
-return s;}
-/* Background for a slider hue: lightness eased per hue so yellows go
-   golden instead of neon and blues stay rich, not washed. */
-function bgForHue(h){
-var l=47-9*Math.exp(-Math.pow(angDiff(h,58)/38,2))+4*Math.exp(-Math.pow(angDiff(h,240)/48,2));
-var s=76-8*Math.exp(-Math.pow(angDiff(h,58)/40,2));
-return{h:h,s:s,l:l,rgb:hslRgb(h,s,l)};}
-function triadInk(bgHue,bgRgb){
-var bgL=lum(bgRgb),best=null;
-[120,240].forEach(function(off){
-var h=(bgHue+off)%360;
-/* vivid only: lightness 30–66% (deep jewel to bright coral/mint),
-   saturation 90–97% — never a near-white or near-black mark */
-[30,36,42,48,54,60,66].forEach(function(l){
-var s=(l<=42||l>=66)?97:90;
-var rgb=hslRgb(h,s,l),L=lum(rgb);
-var cr=(Math.max(L,bgL)+.05)/(Math.min(L,bgL)+.05);
-/* contrast counts up to legible, then beauty decides — otherwise
-   the highest-luminance partner (mint) wins on every background.
-   Mid lightness is preferred: the richest, most saturated read. */
-var vivid=.6-Math.abs(l-55)*.03;
-var score=Math.min(cr,3)*.85-(cr<2.5?(2.5-cr)*2.4:0)+vivid+beautyBonus(h)*2;
-if(!best||score>best.score)best={score:score,hue:h,rgb:rgb,off:off};});});
-return best;}
-function applyLogoBg(f,bgCss,bgHue,bgRgb){
-f.style.background=bgCss;
-var k=triadInk(bgHue,bgRgb),c=k.rgb;
-f.style.setProperty('--ink','rgb('+c[0]+','+c[1]+','+c[2]+')');
-f.style.setProperty('--logo-shadow','rgba('+c[0]+','+c[1]+','+c[2]+',.38)');
-f.classList.add('recolored');
-var dots=f.querySelectorAll('.lp-triad i');
-if(dots.length===3){
-dots[0].style.background='hsl('+Math.round(bgHue)+' 76% 50%)';
-dots[1].style.background='hsl('+Math.round((bgHue+120)%360)+' 90% 54%)';
-dots[2].style.background='hsl('+Math.round((bgHue+240)%360)+' 90% 54%)';
-dots[1].classList.toggle('on',k.off===120);
-dots[2].classList.toggle('on',k.off===240);}}
-function rgbHex(rgb){return '#'+rgb.map(function(c){return ('0'+c.toString(16)).slice(-2)}).join('');}
-function setLogoHue(el){
-var f=el.closest('figure');if(!f)return;
-var bg=bgForHue(+el.value);
-f.classList.add('sliding');
-el.style.setProperty('--thumb','hsl('+el.value+' 76% 50%)');
-applyLogoBg(f,'hsl('+bg.h+' '+bg.s.toFixed(1)+'% '+bg.l.toFixed(1)+'%)',bg.h,bg.rgb);
-var custom=f.querySelector('.lp-custom input');if(custom)custom.value=rgbHex(bg.rgb);}
-function endLogoSlide(el){var f=el.closest('figure');if(f)f.classList.remove('sliding');}
-function setLogoBg(el,color){ /* custom picker: any exact colour */
-var f=el.closest('figure');if(!f)return;
-var n=parseInt(color.slice(1),16),rgb=[(n>>16)&255,(n>>8)&255,n&255];
-var hsl=rgbHsl(rgb[0],rgb[1],rgb[2]);
-var slider=f.querySelector('.lp-slider');
-/* near-grey backgrounds have no hue of their own — keep the
-   slider's hue as the triangle's anchor */
-var anchor=hsl[1]<8&&slider?+slider.value:hsl[0];
-if(slider&&hsl[1]>=8){slider.value=Math.round(hsl[0]);
-slider.style.setProperty('--thumb','hsl('+Math.round(hsl[0])+' 76% 50%)');}
-applyLogoBg(f,color,anchor,rgb);}
-function resetLogoBg(el){
-var f=el.closest('figure');if(!f)return;
-f.style.background='';
-f.classList.remove('recolored'); /* --ink stays set so the tint fades out in its own colour */
-var slider=f.querySelector('.lp-slider');
-if(slider){slider.value=270;slider.style.setProperty('--thumb','#6C00C8');}
-var custom=f.querySelector('.lp-custom input');if(custom)custom.value='#6C00C8';
-var dots=f.querySelectorAll('.lp-triad i');
-if(dots.length===3){dots[0].style.background='hsl(270 76% 50%)';
-dots[1].style.background='hsl(30 90% 54%)';dots[2].style.background='hsl(150 90% 54%)';
-dots[1].classList.add('on');dots[2].classList.remove('on');}}
-function viewLogos(){
-var wall='<div class="logo-wall">'+LOGO_IMGS.map(function(src,i){
-return '<figure class="rv" tabindex="0" style="--logo:url('+src+')" onclick="this.classList.toggle(\'open\')">'
+/* ---------- logos: two colours, click to swap ---------- */
+/* Six curated pairs only; each card holds exactly two colours and
+   a click swaps background and logo ink (contrast 4.8:1 to 10.3:1). */
+var LOGO_PAIRS=[
+{bg:'#5B00B8',ink:'#FFD166'},
+{bg:'#065F5B',ink:'#FFC53D'},
+{bg:'#B3122F',ink:'#FFE66D'},
+{bg:'#1E3A8A',ink:'#FFA62B'},
+{bg:'#14101F',ink:'#22D3EE'},
+{bg:'#F4D35E',ink:'#5500AF'}];
+function logoCards(swap){
+var off=Math.floor(Math.random()*LOGO_PAIRS.length);
+return LOGO_CURRENT.map(function(src,i){
+var pair=LOGO_PAIRS[(i+off)%LOGO_PAIRS.length];
+var swapped=Math.random()<0.5?' swapped':'';
+return '<figure class="'+(swap?'swap-in':'rv')+swapped+'" tabindex="0" role="button" aria-label="Logo design — click to swap its two colours" '
++'style="--logo:url('+src+');--a:'+pair.bg+';--b:'+pair.ink+';--d:'+i+'" '
++'onclick="this.classList.toggle(\'swapped\')" '
++'onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();this.classList.toggle(\'swapped\')}">'
 +'<img src="'+src+'" alt="Logo design by Mohamed Hassan" loading="lazy">'
-+'<div class="logo-picker" onclick="event.stopPropagation()"><span class="lp-label">Background</span>'
-+'<input type="range" class="lp-slider" min="0" max="360" step="1" value="270" aria-label="Background colour" '
-+'oninput="setLogoHue(this)" onchange="endLogoSlide(this)">'
-+'<span class="lp-triad" title="Colour triangle — the logo takes the best partner"><b>△</b>'
-+'<i style="background:hsl(270 76% 50%)"></i><i class="on" style="background:hsl(30 90% 54%)"></i><i style="background:hsl(150 90% 54%)"></i></span>'
-+'<label class="lp-custom" title="Any colour"><input type="color" value="#6C00C8" oninput="setLogoBg(this,this.value)" aria-label="Custom background colour"></label>'
-+'<button type="button" class="lp-btn" onclick="resetLogoBg(this)">RESET</button>'
-+'<button type="button" class="lp-btn" aria-label="View larger" onclick="openLBList(\'logos\','+i+')">VIEW</button>'
-+'</div></figure>'}).join('')+'</div>';
-return '<div class="page"><div class="wrap">'+pageHead('logos',t('logosH'),t('logosLede'))+wall+sectionFoot('logos')+'</div></div>';
-}
++'<span class="swap-hint">&#8646; Swap colours</span>'
++'<button type="button" class="logo-view" aria-label="View larger" onclick="event.stopPropagation();openLBList(\'logos\','+i+')">VIEW</button>'
++'</figure>'}).join('')}
+function viewLogos(){
+if(!LOGO_CURRENT.length){LOGO_CURRENT=pickSet(LOGO_POOL,[],10);logoSetNo=1}
+return '<div class="page"><div class="wrap">'+pageHead('logos',t('logosH'),t('logosLede'))
++'<div class="logo-wall" id="logos-list">'+logoCards(false)+'</div>'
++refreshBar('logos','10 more logos',setMeta('logos'))+sectionFoot('logos')+'</div></div>'}
+
+/* ---------- social: a set of twelve, refresh for another ---------- */
+var SOCIAL_CURRENT=[],socialSetNo=0;
+function socialCards(swap){
+return SOCIAL_CURRENT.map(function(src,i){
+return '<figure class="'+(swap?'swap-in':'rv')+'" style="--d:'+i+'" onclick="openLBList(\'social\','+i+')" data-cursor="'+t('cursorView')+'">'
++'<img src="'+src+'" alt="Social media design by Mohamed Hassan" loading="lazy">'
++'<figcaption>'+SOCIAL_CAT[src]+'</figcaption></figure>'}).join('')}
 function viewSocial(){
-var base=0,html=SOCIAL_GROUPS.map(function(g){
-var figs=g[1].map(function(src,j){var i=base+j;
-return '<figure class="rv" onclick="openLBList(\'social\','+i+')" data-cursor="'+t('cursorView')+'"><img src="'+src+'" alt="Social media design by Mohamed Hassan" loading="lazy"></figure>'}).join('');
-base+=g[1].length;
-return '<div class="group-head rv"><h2 class="disp">'+g[0]+'</h2><span class="g-line"></span></div><div class="cols">'+figs+'</div>'}).join('');
-return '<div class="page"><div class="wrap">'+pageHead('social',t('socialH'),t('socialLede'))+html+sectionFoot('social')+'</div></div>';
-}
+if(!SOCIAL_CURRENT.length){SOCIAL_CURRENT=pickSet(SOCIAL_IMGS,[],12);socialSetNo=1}
+return '<div class="page"><div class="wrap">'+pageHead('social',t('socialH'),t('socialLede'))
++'<div class="cols" id="social-list">'+socialCards(false)+'</div>'
++refreshBar('social','12 more designs',setMeta('social'))+sectionFoot('social')+'</div></div>'}
+
+/* ---------- profiles: three at a time, like brand ---------- */
+var PROFILE_CURRENT=[],profileSetNo=0;
+function profileCards(swap){
+return PROFILE_CURRENT.map(function(gi,k){
+var g=PROFILE_GROUPS[gi];var flip=k%2===1;
+return '<article class="arch-row '+(swap?'swap-in':'rv')+'" data-kind="layout" data-key="'+gi+'" data-idx="0" style="--d:'+k+'">'
++'<div class="arch-head"><h2 class="disp">'+g.name+'</h2>'
++'<span class="yr mono">'+t('profileFile')+'</span></div>'
++'<div class="arch-body'+(flip?' flip':'')+'">'
++'<a class="arch-img profile-img" href="javascript:void(0)" onclick="openLBProfile(this)" data-cursor="'+t('cursorView')+'"><img class="main-img" src="'+g.imgs[0]+'" alt="'+g.name+' company profile"><span class="tag">'+t('profileFile')+'</span></a>'
++'<div class="arch-meta">'+specRows([[t('files'),t('profileFile')],[t('sector'),t('realEstate')]])
++'</div></div>'
++imgSwitcher(g.imgs,g.name)+'</article>'}).join('')}
 function viewLayout(){
-var html=LAYOUT_IMGS.map(function(src,i){
-return '<article class="spread rv'+(i%2?' flip':'')+'"><div class="sp-img" onclick="openLBList(\'layout\','+i+')" data-cursor="'+t('cursorView')+'"><img src="'+src+'" alt="Company profile design" loading="lazy"></div>'
-+'<div class="sp-meta">'+specRows([[t('files'),t('profileFile')],[t('sector'),t('realEstate')]])
-+'</div></article>'}).join('');
-return '<div class="page"><div class="wrap">'+pageHead('layout',t('layoutH'),t('layoutLede'))+html+sectionFoot('layout')+'</div></div>';
-}
+if(!PROFILE_CURRENT.length){PROFILE_CURRENT=[0,1,2];profileSetNo=1}
+return '<div class="page"><div class="wrap">'+pageHead('layout',t('layoutH'),t('layoutLede'))
++'<div id="layout-list">'+profileCards(false)+'</div>'
++refreshBar('layout','3 more profiles',setMeta('layout'))+sectionFoot('layout')+'</div></div>'}
+
+/* ---------- posters: a set of four, refresh for another ---------- */
+var POSTER_CURRENT=[],posterSetNo=0;
+function posterCards(swap){
+return POSTER_CURRENT.map(function(pi,i){
+var p=POSTERS[pi];
+return '<figure class="'+(swap?'swap-in':'rv')+'" style="--d:'+i+'" onclick="openLBList(\'posters\','+i+')" data-cursor="'+t('cursorView')+'">'
++'<div class="pf"><img src="'+p[0]+'" alt="'+p[1]+' movie poster" loading="lazy"></div>'
++'<figcaption><b>'+p[1]+'</b><span>'+p[2]+'</span></figcaption></figure>'}).join('')}
 function viewPosters(){
-var grid=POSTERS.map(function(p,i){
-return '<figure class="rv" onclick="openLBList(\'posters\','+i+')" data-cursor="'+t('cursorView')+'"><div class="pf"><img src="'+p[0]+'" alt="'+p[1]+' movie poster" loading="lazy"></div>'
-+'<figcaption><b>'+p[1]+'</b><span>'+p[2]+'</span></figcaption></figure>'}).join('');
-return '<div class="page"><div class="wrap">'+pageHead('posters',t('postersH'),t('postersLede'))+'<div class="poster-grid">'+grid+'</div>'+sectionFoot('posters')+'</div></div>';
-}
+if(!POSTER_CURRENT.length){POSTER_CURRENT=[0,1,2,3];posterSetNo=1}
+return '<div class="page"><div class="wrap">'+pageHead('posters',t('postersH'),t('postersLede'))
++'<div class="poster-grid" id="posters-list">'+posterCards(false)+'</div>'
++refreshBar('posters','4 more posters',setMeta('posters'))+sectionFoot('posters')+'</div></div>'}
 
 /* ---------- about / contact ---------- */
 function viewAbout(){
@@ -1934,12 +2007,16 @@ if(io)io.observe(el);else el.classList.add('in')});
 /* ---------- lightbox ---------- */
 var lbList=[],lbIdx=0,lbCaps=[];
 function openLBList(kind,i){
-if(kind==='logos'){lbList=LOGO_IMGS;lbCaps=LOGO_IMGS.map(function(){return 'Logo design'})}
-else if(kind==='social'){lbList=SOCIAL_IMGS;lbCaps=SOCIAL_IMGS.map(function(){return 'Social media design'})}
-else if(kind==='layout'){lbList=LAYOUT_IMGS;lbCaps=LAYOUT_IMGS.map(function(){return 'Company profile'})}
-else{lbList=POSTER_IMGS;lbCaps=POSTERS.map(function(p,j){return p[1]})}
+if(kind==='logos'){lbList=LOGO_CURRENT;lbCaps=LOGO_CURRENT.map(function(){return 'Logo design'})}
+else if(kind==='social'){lbList=SOCIAL_CURRENT;lbCaps=SOCIAL_CURRENT.map(function(src){return SOCIAL_CAT[src]+' — social media design'})}
+else if(kind==='layout'){lbList=[];lbCaps=[]}
+else{lbList=POSTER_CURRENT.map(function(pi){return POSTERS[pi][0]});lbCaps=POSTER_CURRENT.map(function(pi){return POSTERS[pi][1]})}
 lbIdx=i;document.getElementById('lb-img').classList.toggle('lb-logo',kind==='logos');showLB();
 }
+function openLBProfile(el){
+var card=el.closest('[data-kind]');var g=PROFILE_GROUPS[+card.getAttribute('data-key')];
+lbList=g.imgs;lbCaps=g.imgs.map(function(){return g.name+' — company profile'});
+lbIdx=+card.getAttribute('data-idx');document.getElementById('lb-img').classList.remove('lb-logo');showLB()}
 function openLB(pid,i){var p=PROJECTS.find(function(x){return x.id===pid});
 lbList=p.imgs;lbCaps=p.imgs.map(function(){return pname(p)});document.getElementById('lb-img').classList.remove('lb-logo');
 lbIdx=i;showLB()}
