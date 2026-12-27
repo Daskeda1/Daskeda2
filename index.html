@@ -401,8 +401,28 @@ padding:10px 12px;border-radius:16px;background:rgba(8,3,20,.82);backdrop-filter
 border:1px solid rgba(205,154,239,.35);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .25s,transform .3s var(--ease);z-index:3}
 .logo-wall figure:hover .logo-picker,.logo-wall figure.open .logo-picker,.logo-wall figure:focus-within .logo-picker{opacity:1;transform:none;pointer-events:auto}
 .logo-picker .lp-label{font-family:var(--mono);font-size:.54rem;letter-spacing:.18em;color:#D9C8F5;text-transform:uppercase;margin-inline-end:2px}
-.logo-picker .sw{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.55);cursor:pointer;padding:0;transition:transform .15s,border-color .15s;flex:none}
-.logo-picker .sw:hover{transform:scale(1.18);border-color:#fff}
+/* Hue slider: drag through the spectrum, background follows live */
+.logo-picker .lp-slider{-webkit-appearance:none;appearance:none;flex:1 1 150px;min-width:110px;height:14px;border-radius:999px;cursor:pointer;outline:none;
+background:linear-gradient(90deg,#f00,#ff8000,#ff0,#80ff00,#0f0,#00ff80,#0ff,#0080ff,#00f,#8000ff,#f0f,#ff0080,#f00);
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 2px 10px rgba(0,0,0,.45)}
+.logo-picker .lp-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;
+background:var(--thumb,#6C00C8);border:3px solid #fff;box-shadow:0 2px 12px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.25);cursor:grab;transition:transform .15s}
+.logo-picker .lp-slider::-webkit-slider-thumb:hover{transform:scale(1.15)}
+.logo-picker .lp-slider:active::-webkit-slider-thumb{cursor:grabbing;transform:scale(1.2)}
+.logo-picker .lp-slider::-moz-range-track{height:14px;border-radius:999px;
+background:linear-gradient(90deg,#f00,#ff8000,#ff0,#80ff00,#0f0,#00ff80,#0ff,#0080ff,#00f,#8000ff,#f0f,#ff0080,#f00)}
+.logo-picker .lp-slider::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--thumb,#6C00C8);
+border:3px solid #fff;box-shadow:0 2px 12px rgba(0,0,0,.55);cursor:grab}
+.logo-picker .lp-slider:focus-visible{box-shadow:0 0 0 2px #fff,inset 0 0 0 1px rgba(255,255,255,.35)}
+/* Colour-triangle indicator: background hue + its two triadic partners,
+   the chosen logo colour ringed */
+.logo-picker .lp-triad{display:inline-flex;align-items:center;gap:5px;flex:none}
+.logo-picker .lp-triad b{font-family:var(--mono);font-size:.62rem;font-weight:400;color:#D9C8F5}
+.logo-picker .lp-triad i{width:13px;height:13px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);transition:background .2s,transform .2s,border-color .2s}
+.logo-picker .lp-triad i.on{border-color:#fff;transform:scale(1.3);box-shadow:0 0 10px rgba(255,255,255,.55)}
+/* While dragging, colours track the thumb instead of trailing it */
+.logo-wall figure.sliding{transition:border-color .25s,transform .35s var(--ease),box-shadow .35s,background .07s linear}
+.logo-wall figure.sliding::after{transition:opacity .2s,background-color .07s linear}
 .logo-picker .lp-custom{width:26px;height:26px;border-radius:50%;overflow:hidden;border:2px dashed rgba(255,255,255,.7);cursor:pointer;flex:none;position:relative;
 background:conic-gradient(#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}
 .logo-picker .lp-custom input{position:absolute;inset:-8px;width:60px;height:60px;opacity:0;cursor:pointer}
@@ -726,7 +746,7 @@ home:'Home',all:'All',realEstate:'Real Estate',hospitality:'Hospitality',food:'F
 brandH:'A name, <em>before it’s spoken.</em>',brandLede:'Identities from Riyadh to Abu Dhabi.',
 sector:'Sector',location:'Location',year:'Year',deliverables:'Deliverables',identitySystem:'Identity system',files:'Files',
 viewProject:'View project',backToBrand:'All brand projects',theWork:'The work',nextProject:'Next project',caseFile:'CASE FILE',
-logosH:'One mark. <em>A thousand echoes.</em>',logosLede:'Hover a mark — paint its background any colour, and the mark recolours to match.',
+logosH:'One mark. <em>A thousand echoes.</em>',logosLede:'Hover a mark — slide through the spectrum, and the mark picks its best colour from the triangle.',
 socialH:'Stories that <em>stop thumbs.</em>',socialLede:'Made for the feed.',
 layoutH:'Paper that <em>carries weight.</em>',layoutLede:'Company profiles, bound with intent.',
 postersH:'Films that <em>never existed.</em>',postersLede:'Posters. No premieres.',
@@ -1695,39 +1715,99 @@ return '<div class="page"><div class="wrap">'
 }
 
 /* ---------- logos / social / layout / posters ---------- */
-var LOGO_SWATCHES=['#F9F2FD','#FFFFFF','#0A0518','#6C00C8','#22D3EE','#0E7C6B','#C69A4A','#C0392B','#1D4ED8','#F2C94C'];
-/* Pick the logo ink for a background: whichever of white / black
-   contrasts more (WCAG relative luminance), then tint that ink with
-   a little of the background hue so the mark harmonises with it —
-   lavender-white on purple, deep teal-black on cyan, and so on. */
-function logoInk(hex){
-var n=parseInt(hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;
-function lin(c){c/=255;return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4)}
-var L=.2126*lin(r)+.7152*lin(g)+.0722*lin(b);
-var light=(1.05/(L+.05))>=((L+.05)/.05);
-var t=light?.90:.88,base=light?255:0;
-var ir=Math.round(base*t+r*(1-t)),ig=Math.round(base*t+g*(1-t)),ib=Math.round(base*t+b*(1-t));
-return{ink:'rgb('+ir+','+ig+','+ib+')',shadow:'rgba('+ir+','+ig+','+ib+',.38)'};
-}
-function setLogoBg(el,color){
-var f=el.closest('figure');if(!f)return;
-f.style.background=color;
-var k=logoInk(color);
-f.style.setProperty('--ink',k.ink);
-f.style.setProperty('--logo-shadow',k.shadow);
+/* Colour triangle (triadic harmony): the background hue's partners
+   sit 120° and 240° away on the wheel. The logo takes whichever
+   partner looks best on that background — every candidate is tried
+   as a soft pastel and as a deep shade, scored on real WCAG
+   contrast plus a small beauty bias toward the families that read
+   premium as ink (cream-gold, teal-sky, lavender, blush). */
+function hslRgb(h,s,l){h=((h%360)+360)%360;s/=100;l/=100;
+var c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2,r,g,b;
+if(h<60){r=c;g=x;b=0}else if(h<120){r=x;g=c;b=0}else if(h<180){r=0;g=c;b=x}
+else if(h<240){r=0;g=x;b=c}else if(h<300){r=x;g=0;b=c}else{r=c;g=0;b=x}
+return[Math.round((r+m)*255),Math.round((g+m)*255),Math.round((b+m)*255)];}
+function rgbHsl(r,g,b){r/=255;g/=255;b/=255;
+var mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn,h=0;
+if(d){if(mx===r)h=60*(((g-b)/d)%6);else if(mx===g)h=60*((b-r)/d+2);else h=60*((r-g)/d+4)}
+if(h<0)h+=360;
+return[h,d?d/(1-Math.abs(2*l-1))*100:0,l*100];}
+function lum(rgb){function lin(c){c/=255;return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4)}
+return .2126*lin(rgb[0])+.7152*lin(rgb[1])+.0722*lin(rgb[2]);}
+function angDiff(a,b){var d=Math.abs(a-b)%360;return d>180?360-d:d;}
+function beautyBonus(h){var bumps=[[45,.55,26],[182,.38,24],[255,.42,26],[335,.32,22]],s=0;
+for(var i=0;i<bumps.length;i++){var d=angDiff(h,bumps[i][0]);s+=bumps[i][1]*Math.exp(-(d*d)/(2*bumps[i][2]*bumps[i][2]));}
+return s;}
+/* Background for a slider hue: lightness eased per hue so yellows go
+   golden instead of neon and blues stay rich, not washed. */
+function bgForHue(h){
+var l=47-9*Math.exp(-Math.pow(angDiff(h,58)/38,2))+4*Math.exp(-Math.pow(angDiff(h,240)/48,2));
+var s=76-8*Math.exp(-Math.pow(angDiff(h,58)/40,2));
+return{h:h,s:s,l:l,rgb:hslRgb(h,s,l)};}
+function triadInk(bgHue,bgRgb){
+var bgL=lum(bgRgb),best=null;
+[120,240].forEach(function(off){
+var h=(bgHue+off)%360;
+[[90,72,1.1],[83,62,.55],[75,55,-.2],[16,68,.05],[24,60,0],[32,55,-.3]].forEach(function(v){
+var rgb=hslRgb(h,v[1],v[0]),L=lum(rgb);
+var cr=(Math.max(L,bgL)+.05)/(Math.min(L,bgL)+.05);
+/* contrast counts up to legible, then beauty decides — otherwise
+   the highest-luminance partner (mint) wins on every background */
+var score=Math.min(cr,4.2)-(cr<3?(3-cr)*2.2:0)+v[2]+beautyBonus(h)*1.6;
+if(!best||score>best.score)best={score:score,hue:h,rgb:rgb,off:off};});});
+return best;}
+function applyLogoBg(f,bgCss,bgHue,bgRgb){
+f.style.background=bgCss;
+var k=triadInk(bgHue,bgRgb),c=k.rgb;
+f.style.setProperty('--ink','rgb('+c[0]+','+c[1]+','+c[2]+')');
+f.style.setProperty('--logo-shadow','rgba('+c[0]+','+c[1]+','+c[2]+',.38)');
 f.classList.add('recolored');
-}
+var dots=f.querySelectorAll('.lp-triad i');
+if(dots.length===3){
+dots[0].style.background='hsl('+Math.round(bgHue)+' 76% 50%)';
+dots[1].style.background='hsl('+Math.round((bgHue+120)%360)+' 72% 62%)';
+dots[2].style.background='hsl('+Math.round((bgHue+240)%360)+' 72% 62%)';
+dots[1].classList.toggle('on',k.off===120);
+dots[2].classList.toggle('on',k.off===240);}}
+function rgbHex(rgb){return '#'+rgb.map(function(c){return ('0'+c.toString(16)).slice(-2)}).join('');}
+function setLogoHue(el){
+var f=el.closest('figure');if(!f)return;
+var bg=bgForHue(+el.value);
+f.classList.add('sliding');
+el.style.setProperty('--thumb','hsl('+el.value+' 76% 50%)');
+applyLogoBg(f,'hsl('+bg.h+' '+bg.s.toFixed(1)+'% '+bg.l.toFixed(1)+'%)',bg.h,bg.rgb);
+var custom=f.querySelector('.lp-custom input');if(custom)custom.value=rgbHex(bg.rgb);}
+function endLogoSlide(el){var f=el.closest('figure');if(f)f.classList.remove('sliding');}
+function setLogoBg(el,color){ /* custom picker: any exact colour */
+var f=el.closest('figure');if(!f)return;
+var n=parseInt(color.slice(1),16),rgb=[(n>>16)&255,(n>>8)&255,n&255];
+var hsl=rgbHsl(rgb[0],rgb[1],rgb[2]);
+var slider=f.querySelector('.lp-slider');
+/* near-grey backgrounds have no hue of their own — keep the
+   slider's hue as the triangle's anchor */
+var anchor=hsl[1]<8&&slider?+slider.value:hsl[0];
+if(slider&&hsl[1]>=8){slider.value=Math.round(hsl[0]);
+slider.style.setProperty('--thumb','hsl('+Math.round(hsl[0])+' 76% 50%)');}
+applyLogoBg(f,color,anchor,rgb);}
 function resetLogoBg(el){
 var f=el.closest('figure');if(!f)return;
 f.style.background='';
 f.classList.remove('recolored'); /* --ink stays set so the tint fades out in its own colour */
-}
+var slider=f.querySelector('.lp-slider');
+if(slider){slider.value=270;slider.style.setProperty('--thumb','#6C00C8');}
+var custom=f.querySelector('.lp-custom input');if(custom)custom.value='#6C00C8';
+var dots=f.querySelectorAll('.lp-triad i');
+if(dots.length===3){dots[0].style.background='hsl(270 76% 50%)';
+dots[1].style.background='hsl(30 72% 62%)';dots[2].style.background='hsl(150 72% 62%)';
+dots[1].classList.add('on');dots[2].classList.remove('on');}}
 function viewLogos(){
-var sw=LOGO_SWATCHES.map(function(c){return '<button type="button" class="sw" style="background:'+c+'" aria-label="Background '+c+'" onclick="setLogoBg(this,\''+c+'\')"></button>'}).join('');
 var wall='<div class="logo-wall">'+LOGO_IMGS.map(function(src,i){
 return '<figure class="rv" tabindex="0" style="--logo:url('+src+')" onclick="this.classList.toggle(\'open\')">'
 +'<img src="'+src+'" alt="Logo design by Mohamed Hassan" loading="lazy">'
-+'<div class="logo-picker" onclick="event.stopPropagation()"><span class="lp-label">Background</span>'+sw
++'<div class="logo-picker" onclick="event.stopPropagation()"><span class="lp-label">Background</span>'
++'<input type="range" class="lp-slider" min="0" max="360" step="1" value="270" aria-label="Background colour" '
++'oninput="setLogoHue(this)" onchange="endLogoSlide(this)">'
++'<span class="lp-triad" title="Colour triangle — the logo takes the best partner"><b>△</b>'
++'<i style="background:hsl(270 76% 50%)"></i><i class="on" style="background:hsl(30 72% 62%)"></i><i style="background:hsl(150 72% 62%)"></i></span>'
 +'<label class="lp-custom" title="Any colour"><input type="color" value="#6C00C8" oninput="setLogoBg(this,this.value)" aria-label="Custom background colour"></label>'
 +'<button type="button" class="lp-btn" onclick="resetLogoBg(this)">RESET</button>'
 +'<button type="button" class="lp-btn" aria-label="View larger" onclick="openLBList(\'logos\','+i+')">VIEW</button>'
