@@ -162,16 +162,17 @@ text-shadow:0 0 22px rgba(168,85,247,.8),0 2px 14px #000}
 -webkit-tap-highlight-color:transparent;will-change:transform}
 .planet::before{content:'';position:absolute;left:50%;top:calc(var(--d,80px)/2);
 width:calc(var(--d,80px) + 26px);height:calc(var(--d,80px) + 26px);border-radius:50%;
-border:1px dashed color-mix(in srgb,var(--pc) 85%,#fff 15%);
-box-shadow:0 0 24px color-mix(in srgb,var(--pc) 45%,transparent),inset 0 0 24px color-mix(in srgb,var(--pc) 22%,transparent);
+border:2px dashed color-mix(in srgb,var(--pc) 78%,#fff 22%);
+box-shadow:0 0 34px color-mix(in srgb,var(--pc) 72%,transparent),0 0 10px color-mix(in srgb,var(--pc) 65%,transparent),inset 0 0 30px color-mix(in srgb,var(--pc) 30%,transparent);
 opacity:0;transform:translate(-50%,-50%);transition:opacity .35s ease;pointer-events:none}
 .planet::after{content:'';position:absolute;left:50%;top:calc(var(--d,80px)/2);
 width:calc(var(--d,80px) + 42px);height:calc(var(--d,80px) + 42px);border-radius:50%;
-border:1px solid transparent;border-top-color:color-mix(in srgb,var(--pc) 90%,#fff 10%);
-border-bottom-color:color-mix(in srgb,var(--pc) 55%,transparent);
+border:2px solid transparent;border-top-color:color-mix(in srgb,var(--pc) 82%,#fff 18%);
+border-bottom-color:color-mix(in srgb,var(--pc) 75%,transparent);
+filter:drop-shadow(0 0 7px var(--pc));
 opacity:0;transform:translate(-50%,-50%) rotate(-24deg);transition:opacity .35s ease;pointer-events:none}
-.planet.active::before,.planet:focus-visible::before{opacity:1;animation:reticleSpin 14s linear infinite}
-.planet.active::after,.planet:focus-visible::after{opacity:1;animation:reticleSpinR 9s linear infinite}
+.planet.active::before,.planet:hover::before,.planet:focus-visible::before{opacity:1;animation:reticleSpin 14s linear infinite}
+.planet.active::after,.planet:hover::after,.planet:focus-visible::after{opacity:1;animation:reticleSpinR 9s linear infinite}
 @keyframes reticleSpin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes reticleSpinR{from{transform:translate(-50%,-50%) rotate(-24deg)}to{transform:translate(-50%,-50%) rotate(-384deg)}}
 .planet:focus{outline:none}
@@ -756,9 +757,7 @@ return '<nav class="sec-foot" aria-label="Section navigation">'+prevHtml
    Neptune, Uranus, Mars and ringed Saturn — their photographic
    surfaces wrapped onto rotating spheres in deep space (nebula,
    parallax stars,
-   asteroids), all connected as one spiral galaxy — arms of stars
-   and dust, streams of light planet to planet and into the core —
-   orbiting About: a clean glowing circle in the centre
+   asteroids) orbiting About: a clean glowing circle in the centre
    holding only the logo icon, not a planet. Hover / tap / focus a
    planet or the circle: a space HUD menu opens beside it saying what
    is inside. Scroll travels planet to planet, camera easing toward
@@ -1082,16 +1081,17 @@ ctx.save();ctx.translate(x,y);ctx.rotate(t*.07);
 for(var i=0;i<72;i++){
 var a=i/72*6.283,long=i%6===0;
 var r1=r*(long?1.075:1.055),r2=r*(long?1.145:1.10);
-ctx.strokeStyle=rgba(hi,long?(active?.85:.6):(active?.42:.28));
-ctx.lineWidth=long?1.8:1;
+ctx.strokeStyle=rgba(hi,long?(active?1:.6):(active?.68:.28));
+ctx.lineWidth=long?(active?2.6:1.8):(active?1.6:1);
 ctx.beginPath();
 ctx.moveTo(Math.cos(a)*r1,Math.sin(a)*r1);
 ctx.lineTo(Math.cos(a)*r2,Math.sin(a)*r2);ctx.stroke();}
 ctx.restore();
 /* dashed orbit ring counter-rotating, with two travelling nodes */
 ctx.save();ctx.translate(x,y);ctx.rotate(-t*.045);
-ctx.strokeStyle=rgba(base,active?.28:.16);ctx.lineWidth=1;
-ctx.beginPath();ctx.arc(0,0,r*1.225,0,6.283);ctx.stroke();
+ctx.strokeStyle=rgba(base,active?.62:.16);ctx.lineWidth=active?2.2:1;
+ctx.shadowColor=rgba(base,.9);ctx.shadowBlur=active?12:0;
+ctx.beginPath();ctx.arc(0,0,r*1.225,0,6.283);ctx.stroke();ctx.shadowBlur=0;
 for(var n=0;n<2;n++){
 var na=n*Math.PI+.7,nx=Math.cos(na)*r*1.225,ny=Math.sin(na)*r*1.225;
 var ng=ctx.createRadialGradient(nx,ny,0,nx,ny,r*.11);
@@ -1247,7 +1247,6 @@ else if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)){suppressClickUntil=Date.now(
 ty=tx=null},{passive:true});
 var cv=document.getElementById('space'),ctx=cv.getContext('2d');
 var stars=[],bgCanvas=null,nebs=[],dust=[],clusters=[];
-var galaxy=[],streamSeeds=[],glowSprites={};
 function sizeCanvas(){
 var dpr=Math.min(1.3,window.devicePixelRatio||1),g=sysGeom;
 cv.width=g.W*dpr;cv.height=g.H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -1285,191 +1284,10 @@ for(var ci=0;ci<7;ci++){var ccx=rnd(),ccy=rnd(),cpts=[];
 for(var cj=0;cj<26;cj++){var cang=rnd()*6.283,crd=Math.pow(rnd(),1.6)*.045;
 cpts.push({dx:Math.cos(cang)*crd,dy:Math.sin(cang)*crd*.62,r:.5+rnd()*1.1,a:.25+rnd()*.6,ph:rnd()*6.283})}
 clusters.push({x:ccx,y:ccy,pts:cpts,depth:.25+rnd()*.5,hue:rnd()})}
-/* the galaxy: three spiral arms of stars and dust that every
-   planet sits inside. Particles live in polar coordinates in the
-   tilted disc plane; the whole field turns slowly as one body. */
-var grnd=seeded(1234);
-galaxy=[];
-var gCount=g.mobile?620:1150;
-for(var gi=0;gi<gCount;gi++){
-var gt=Math.pow(grnd(),.78),garm=gi%3;
-var gsc=(grnd()+grnd()+grnd()-1.5)*.34*(1-gt*.5);
-galaxy.push({arm:garm,t:gt,sc:gsc,rs:(grnd()-.5)*.07,
-puff:grnd()<.20,r:.6+grnd()*1.7,pr:16+grnd()*44,
-a:.25+grnd()*.65,ph:grnd()*6.283,warm:grnd()});}
-streamSeeds=[];
-for(var si2=0;si2<12*30;si2++)streamSeeds.push({
-t:grnd(),off:(grnd()+grnd()-1)*15,r:.7+grnd()*1.9,
-sp:.018+grnd()*.03,ph:grnd()*6.283});
-/* soft radial sprites, tinted once, reused for every glow */
-glowSprites={};
-[[168,85,247],[34,211,238],[244,114,182],[255,244,255]].forEach(function(rgb){
-var gc=document.createElement('canvas');gc.width=gc.height=128;
-var gx=gc.getContext('2d');
-var gg=gx.createRadialGradient(64,64,0,64,64,64);
-gg.addColorStop(0,rgba(rgb,1));gg.addColorStop(.35,rgba(rgb,.42));
-gg.addColorStop(1,rgba(rgb,0));
-gx.fillStyle=gg;gx.fillRect(0,0,128,128);
-glowSprites[rgb.join(',')]=gc;});
 }
 stage._sizeCanvas=sizeCanvas;
 sizeCanvas();
 
-/* ---------- the galaxy that connects them ----------
-   One spiral galaxy: three arms of stars and dust turning slowly
-   in the same tilted plane as the orbits, a bright core behind
-   the About circle, and soft streams of light sweeping from the
-   centre out to every planet and from each planet to its
-   neighbour — curved like spiral arms, never straight lines.
-   Each planet rests in a glow of its own colour where its arm
-   passes. Particles flow along the streams so the whole system
-   visibly rotates and breathes as one body. */
-var ARM_RGB=[[168,85,247],[34,211,238],[244,114,182]];
-function glowSprite(rgb){
-var best=null,bd=1e18;
-for(var k in glowSprites){var parts=k.split(',');
-var d=Math.abs(parts[0]-rgb[0])+Math.abs(parts[1]-rgb[1])+Math.abs(parts[2]-rgb[2]);
-if(d<bd){bd=d;best=glowSprites[k]}}
-return best;
-}
-function galaxyCenter(){
-var c=planetPos[CENTER_IDX];
-/* the far arms parallax less than the planets: depth */
-return {x:c.x-mousePar.x*.38,y:c.y-mousePar.y*.38,r:c.r};
-}
-function armPoint(gc,pt,rot,maxR){
-var ang=pt.arm*2.094+pt.t*2.55+pt.sc+rot;
-var rad=(pt.t+pt.rs)*maxR;
-var u=Math.cos(ang)*rad,v=Math.sin(ang)*rad*.62;
-var cp=Math.cos(ORBIT_PHI),sp=Math.sin(ORBIT_PHI);
-return {x:gc.x+u*cp-v*sp,y:gc.y+u*sp+v*cp};
-}
-function streamControl(a,b,sweep,bulge){
-var c=planetPos[CENTER_IDX];
-var mx=(a.x+b.x)/2-c.x,my=(a.y+b.y)/2-c.y;
-var cs=Math.cos(sweep),sn=Math.sin(sweep);
-return {x:c.x+(mx*cs-my*sn)*bulge,y:c.y+(mx*sn+my*cs)*bulge};
-}
-function streamPoint(a,cp,b,t){
-var u=1-t;
-return {x:u*u*a.x+2*u*t*cp.x+t*t*b.x,
-y:u*u*a.y+2*u*t*cp.y+t*t*b.y,
-dx:2*u*(cp.x-a.x)+2*t*(b.x-cp.x),
-dy:2*u*(cp.y-a.y)+2*t*(b.y-cp.y)};
-}
-function galaxyLinks(){
-var c=planetPos[CENTER_IDX],links=[],others=[];
-for(var i=0;i<PLANETS.length;i++){
-if(PLANETS[i].center)continue;
-others.push(i);
-links.push({a:CENTER_IDX,b:i,sweep:.42,bulge:.94});}
-others.sort(function(p,q){
-return Math.atan2(planetPos[p].y-c.y,planetPos[p].x-c.x)
--Math.atan2(planetPos[q].y-c.y,planetPos[q].x-c.x)});
-for(var j=0;j<others.length;j++)
-links.push({a:others[j],b:others[(j+1)%others.length],sweep:.24,bulge:1.10});
-return links;
-}
-function drawGalaxyBack(){
-var g=sysGeom,gc=galaxyCenter();
-var maxR=Math.hypot(g.W,g.H)*.56*cam.z;
-var rot=reduced?0:sysTime*.011;
-ctx.save();ctx.globalCompositeOperation='screen';
-/* galactic core: a wide elliptical bulge behind the About circle */
-var coreSpr=glowSprite([168,85,247]);
-ctx.save();ctx.translate(gc.x,gc.y);ctx.rotate(ORBIT_PHI);ctx.scale(1,.62);
-ctx.globalAlpha=.34;
-var cw=gc.r*8.4;ctx.drawImage(coreSpr,-cw/2,-cw/2,cw,cw);
-ctx.globalAlpha=.30;
-var cw2=gc.r*4.6;ctx.drawImage(glowSprite([255,244,255]),-cw2/2,-cw2/2,cw2,cw2);
-ctx.restore();
-/* spiral arms: dust puffs first, then the stars inside them */
-var i,pt,pos,rgb;
-for(i=0;i<galaxy.length;i++){pt=galaxy[i];if(!pt.puff)continue;
-pos=armPoint(gc,pt,rot,maxR);
-var fade=1-pt.t*.72;
-ctx.globalAlpha=.055*fade*pt.a;
-var pw=pt.pr*g.unit/60*cam.z*(1.6-pt.t*.7);
-ctx.drawImage(glowSprite(ARM_RGB[pt.arm]),pos.x-pw/2,pos.y-pw/2,pw,pw);}
-for(i=0;i<galaxy.length;i++){pt=galaxy[i];if(pt.puff)continue;
-pos=armPoint(gc,pt,rot,maxR);
-rgb=pt.warm>.88?[255,228,196]:mixRGB(ARM_RGB[pt.arm],[255,255,255],.55*(1-pt.t)+.18);
-var tw=reduced?1:.62+.38*Math.sin(sysTime*1.5+pt.ph);
-ctx.globalAlpha=Math.min(1,pt.a*(1-pt.t*.68)*tw);
-ctx.fillStyle=rgba(rgb,1);
-var sr=pt.r*(1.25-pt.t*.55)*Math.min(1.15,cam.z);
-if(sr>1.35){ctx.beginPath();ctx.arc(pos.x,pos.y,sr,0,6.283);ctx.fill()}
-else ctx.fillRect(pos.x-sr/2,pos.y-sr/2,sr,sr);}
-/* streams of light: centre to each planet, planet to neighbour.
-   Layered tapered strokes with a colour gradient between the two
-   worlds, so the light itself blends one planet into the next. */
-var links=galaxyLinks();
-for(var li=0;li<links.length;li++){
-var lk=links[li],pa=planetPos[lk.a],pb=planetPos[lk.b];
-var cp2=streamControl(pa,pb,lk.sweep,lk.bulge);
-var ca=hexRGB(PLANETS[lk.a].c),cb=hexRGB(PLANETS[lk.b].c);
-var boost=(lk.a===activeIdx||lk.b===activeIdx)?1.85:1;
-var grad=ctx.createLinearGradient(pa.x,pa.y,pb.x,pb.y);
-grad.addColorStop(0,rgba(ca,1));
-grad.addColorStop(.5,rgba(mixRGB(ca,cb,.5),1));
-grad.addColorStop(1,rgba(cb,1));
-ctx.strokeStyle=grad;ctx.lineCap='round';
-var segs=16;
-for(var pass=0;pass<2;pass++){
-ctx.globalAlpha=(pass?.115:.05)*boost;
-var baseW=(pass?g.unit*.075:g.unit*.36)*cam.z;
-for(var sg2=0;sg2<segs;sg2++){
-var t0=sg2/segs,t1=(sg2+1)/segs,tm=(t0+t1)/2;
-var taper=Math.pow(Math.sin(Math.PI*Math.min(.98,Math.max(.02,tm))),.55);
-var p0=streamPoint(pa,cp2,pb,t0),p1=streamPoint(pa,cp2,pb,t1);
-ctx.lineWidth=Math.max(.6,baseW*taper);
-ctx.beginPath();ctx.moveTo(p0.x,p0.y);ctx.lineTo(p1.x,p1.y);ctx.stroke();}}}
-/* stars flowing along the streams, centre outward and around */
-for(var li2=0;li2<links.length;li2++){
-var lk2=links[li2],qa=planetPos[lk2.a],qb=planetPos[lk2.b];
-var qc=streamControl(qa,qb,lk2.sweep,lk2.bulge);
-var qca=hexRGB(PLANETS[lk2.a].c),qcb=hexRGB(PLANETS[lk2.b].c);
-var qboost=(lk2.a===activeIdx||lk2.b===activeIdx)?1.6:1;
-for(var qi=0;qi<30;qi++){
-var seed=streamSeeds[li2*30+qi];
-var qt=reduced?seed.t:(seed.t+sysTime*seed.sp)%1;
-var qp=streamPoint(qa,qc,qb,qt);
-var ql=Math.max(1,Math.hypot(qp.dx,qp.dy));
-var qoff=seed.off*Math.sin(Math.PI*qt)*cam.z;
-var qx=qp.x-qp.dy/ql*qoff,qy=qp.y+qp.dx/ql*qoff;
-var qfade=Math.sin(Math.PI*qt);
-ctx.globalAlpha=qfade*.75*qboost;
-ctx.fillStyle=rgba(mixRGB(mixRGB(qca,qcb,qt),[255,255,255],.45),1);
-ctx.beginPath();ctx.arc(qx,qy,seed.r*cam.z,0,6.283);ctx.fill();}}
-/* each planet rests in its own arm glow, stretched along the
-   direction the galaxy turns */
-var cen=planetPos[CENTER_IDX];
-for(i=0;i<PLANETS.length;i++){
-if(PLANETS[i].center)continue;
-var pp2=planetPos[i];
-var tang=Math.atan2(pp2.y-cen.y,pp2.x-cen.x)+Math.PI/2;
-ctx.save();ctx.translate(pp2.x,pp2.y);ctx.rotate(tang);ctx.scale(1,.42);
-ctx.globalAlpha=i===activeIdx?.34:.22;
-var hw=pp2.r*5.6;
-ctx.drawImage(glowSprite(hexRGB(PLANETS[i].c)),-hw/2,-hw/2,hw,hw);
-ctx.restore();}
-ctx.restore();ctx.globalAlpha=1;
-}
-function drawGalaxyFront(){
-/* a sparse foreground veil of dust drifting in front of the
-   planets, so the galaxy has real depth */
-var g=sysGeom,gc=galaxyCenter();
-var maxR=Math.hypot(g.W,g.H)*.56*cam.z;
-var rot=reduced?0:sysTime*.011;
-ctx.save();ctx.globalCompositeOperation='screen';
-for(var i=0;i<galaxy.length;i+=11){
-var pt=galaxy[i];if(pt.t<.18)continue;
-var pos=armPoint(gc,pt,rot+.05,maxR);
-ctx.globalAlpha=.05*(1-pt.t*.6)*pt.a;
-var pw=pt.pr*2.1*g.unit/60*cam.z;
-ctx.drawImage(glowSprite(ARM_RGB[pt.arm]),pos.x-pw/2,pos.y-pw/2,pw,pw);}
-ctx.restore();ctx.globalAlpha=1;
-}
 function drawAsteroid(a,dt){
 if(!reduced){
 a.x+=a.vx*dt;a.y+=a.vy*dt;a.rot+=a.vr*dt;
@@ -1508,6 +1326,47 @@ ctx.lineTo(Math.cos(ang2)*rr2,Math.sin(ang2)*rr2);ctx.stroke();}
 ctx.fillStyle='rgba(2,1,8,.32)';
 ctx.beginPath();ctx.ellipse(-r*.22,-r*.1,r*.24,r*.17,.5,0,6.283);ctx.fill();
 ctx.beginPath();ctx.ellipse(r*.3,r*.34,r*.17,r*.12,-.4,0,6.283);ctx.fill();
+ctx.restore();
+}
+/* a connection line that only exists for the hovered / focused
+   planet: a soft glow under a bright core whose dashes flow
+   toward the planet, lit nodes at both ends and a pulse of
+   light travelling the line — clearly visible, never permanent */
+function drawGlowLink(x1,y1,x2,y2,c1,c2){
+var pulse=reduced?1:.88+.12*Math.sin(sysTime*3.2);
+var grad=ctx.createLinearGradient(x1,y1,x2,y2);
+grad.addColorStop(0,rgba(c1,.95*pulse));
+grad.addColorStop(.5,rgba(mixRGB(mixRGB(c1,c2,.5),[255,255,255],.38),pulse));
+grad.addColorStop(1,rgba(c2,.98*pulse));
+ctx.save();ctx.globalCompositeOperation='screen';ctx.lineCap='round';
+ctx.strokeStyle=grad;
+var layers=[[10,.15,[]],[5,.34,[]],[2.4,.98,[11,8]]];
+for(var li=0;li<layers.length;li++){
+ctx.globalAlpha=layers[li][1]*pulse;ctx.lineWidth=layers[li][0];
+ctx.setLineDash(layers[li][2]);
+ctx.lineDashOffset=reduced?0:-sysTime*38;
+ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
+ctx.setLineDash([]);ctx.globalAlpha=1;
+/* lit nodes at both ends */
+var ends=[[x1,y1,c1],[x2,y2,c2]];
+for(var ei=0;ei<2;ei++){
+var ex=ends[ei][0],ey=ends[ei][1],ec=ends[ei][2];
+var eg=ctx.createRadialGradient(ex,ey,0,ex,ey,13);
+eg.addColorStop(0,rgba(mixRGB(ec,[255,255,255],.55),.95*pulse));
+eg.addColorStop(.4,rgba(ec,.55*pulse));eg.addColorStop(1,rgba(ec,0));
+ctx.fillStyle=eg;ctx.beginPath();ctx.arc(ex,ey,13,0,6.283);ctx.fill();
+ctx.strokeStyle=rgba(mixRGB(ec,[255,255,255],.45),.95);ctx.lineWidth=1.8;
+ctx.beginPath();ctx.arc(ex,ey,5.2,0,6.283);ctx.stroke();
+ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ex,ey,2.6,0,6.283);ctx.fill();}
+/* a pulse of light travelling toward the planet */
+var pt=reduced?.5:(sysTime*.22)%1;
+var px=x1+(x2-x1)*pt,py=y1+(y2-y1)*pt;
+var pf=Math.sin(Math.PI*pt);
+var pg=ctx.createRadialGradient(px,py,0,px,py,12);
+pg.addColorStop(0,rgba([255,255,255],.95*pf));
+pg.addColorStop(.4,rgba(mixRGB(c1,c2,pt),.6*pf));
+pg.addColorStop(1,rgba(c2,0));
+ctx.fillStyle=pg;ctx.beginPath();ctx.arc(px,py,12,0,6.283);ctx.fill();
 ctx.restore();
 }
 function drawSpace(dt){
@@ -1573,8 +1432,7 @@ var dug=ctx.createRadialGradient(dux,duy,0,dux,duy,du.r*3.2);
 dug.addColorStop(0,rgba(mixRGB(sysRGB,[255,255,255],.55),dua));
 dug.addColorStop(1,rgba(sysRGB,0));
 ctx.fillStyle=dug;ctx.fillRect(dux-du.r*3.2,duy-du.r*3.2,du.r*6.4,du.r*6.4);}
-drawGalaxyBack();
-/* orbit paths, whispered under the galaxy */
+/* orbit paths: whispered for all, lit for the active planet */
 var cp=Math.cos(ORBIT_PHI),sp=Math.sin(ORBIT_PHI);
 for(var oi=0;oi<PLANETS.length;oi++){
 var o=orbits[oi],act=oi===activeIdx;
@@ -1582,33 +1440,54 @@ if(o.rx<1)continue; /* About sits in the centre — no orbit path */
 ctx.save();
 ctx.translate(g.cx+cam.x+mousePar.x,g.cy+cam.y+mousePar.y);
 ctx.rotate(ORBIT_PHI);ctx.scale(cam.z,cam.z);
-ctx.strokeStyle=rgba(hexRGB(PLANETS[oi].c),act?.13:.022);
+if(act){
+/* the hovered planet's orbit lights up: glow, bright flowing
+   dashes and a white-hot thread, all in its own colour */
+var oc=hexRGB(PLANETS[oi].c);
+var opulse=reduced?1:.88+.12*Math.sin(sysTime*3.2);
+ctx.globalCompositeOperation='screen';ctx.lineCap='round';
+var olayers=[[7,.16,[]],[3.2,.42,[]],[1.7,.95,[12,9]]];
+for(var ol=0;ol<olayers.length;ol++){
+ctx.strokeStyle=rgba(ol===2?mixRGB(oc,[255,255,255],.35):oc,olayers[ol][1]*opulse);
+ctx.lineWidth=olayers[ol][0]/cam.z;
+ctx.setLineDash(olayers[ol][2].map(function(v){return v/cam.z}));
+ctx.lineDashOffset=reduced?0:-sysTime*40/cam.z;
+ctx.beginPath();ctx.ellipse(0,0,o.rx,o.ry,0,0,6.283);ctx.stroke();}
+ctx.setLineDash([]);
+}else{
+ctx.strokeStyle=rgba(hexRGB(PLANETS[oi].c),.022);
 ctx.lineWidth=1/cam.z;
 ctx.beginPath();ctx.ellipse(0,0,o.rx,o.ry,0,0,6.283);ctx.stroke();
+}
 ctx.restore();
 }
 /* asteroids drifting through */
 for(var ai=0;ai<ASTEROIDS.length;ai++)drawAsteroid(ASTEROIDS[ai],dt);
+/* the one connection that appears on hover / focus: centre
+   circle to the active planet, in that planet's colour */
+if(activeIdx!==CENTER_IDX){
+var cenP=planetPos[CENTER_IDX],actP=planetPos[activeIdx];
+var cdx=actP.x-cenP.x,cdy=actP.y-cenP.y,cdl=Math.max(1,Math.hypot(cdx,cdy));
+var cux=cdx/cdl,cuy=cdy/cdl;
+drawGlowLink(cenP.x+cux*(cenP.r*1.27),cenP.y+cuy*(cenP.r*1.27),
+actP.x-cux*(actP.r+25),actP.y-cuy*(actP.r+25),
+hexRGB(PLANETS[CENTER_IDX].c),hexRGB(PLANETS[activeIdx].c));
+}
 /* planets, far side of the disc first */
 var order=PLANETS.map(function(p,i){return i}).sort(function(a,b){
 return planetPos[a].y-planetPos[b].y});
 for(var k=0;k<order.length;k++){var idx=order[k],pp=planetPos[idx];
 if(PLANETS[idx].center)drawCenterDisc(ctx,PLANETS[idx],pp.x,pp.y,pp.r,idx===activeIdx,sysTime);
 else drawPlanetBody(ctx,PLANETS[idx],pp.x,pp.y,pp.r,sysTime,idx===activeIdx);}
-drawGalaxyFront();
 /* leader line from the active planet to its HUD */
 if(!g.mobile){
 var ap=planetPos[activeIdx];
 var hx=Math.max(hudPos.x,Math.min(hudPos.x+hudSize.w,ap.x));
 var hy=Math.max(hudPos.y,Math.min(hudPos.y+hudSize.h,ap.y));
 var dx=hx-ap.x,dy=hy-ap.y,dl=Math.max(1,Math.hypot(dx,dy));
-var ex=ap.x+dx/dl*(ap.r+16),ey=ap.y+dy/dl*(ap.r+16);
-ctx.save();
-ctx.strokeStyle=rgba(sysRGB,.28);ctx.lineWidth=1;
-ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(hx,hy);ctx.stroke();
-ctx.fillStyle=rgba(mixRGB(sysRGB,[255,255,255],.5),.95);
-ctx.beginPath();ctx.arc(ex,ey,2.6,0,6.283);ctx.fill();
-ctx.restore();
+var ex=ap.x+dx/dl*(ap.r+25),ey=ap.y+dy/dl*(ap.r+25);
+drawGlowLink(ex,ey,hx,hy,hexRGB(PLANETS[activeIdx].c),
+mixRGB(hexRGB(PLANETS[activeIdx].c),[255,255,255],.45));
 }
 /* an occasional shooting star */
 if(!reduced){
