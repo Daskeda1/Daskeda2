@@ -375,20 +375,29 @@ background:linear-gradient(90deg,transparent,var(--page),transparent)}
 .next-proj:hover .np-t{text-shadow:0 0 38px color-mix(in srgb,var(--page) 75%,transparent)}
 .next-proj .np-img{width:190px;height:118px;object-fit:cover;border-radius:16px;border:1px solid color-mix(in srgb,var(--page) 45%,transparent)}
 
-/* logo wall: every logo in its ORIGINAL colours, untouched.
-   Click a card and only the background swipes — a colour wipe
-   travels across the card behind the logo to the next of six
-   curated backgrounds (LOGO_BGS, chosen per logo tone so the
-   original mark always stays visible). */
+/* logo wall: two colours only, swapping. Every logo starts in
+   its ORIGINAL colours on the portfolio cream (#F9F2FD). Click
+   and a swipe carries the logo's own main colour (LOGO_MAIN,
+   measured from each cutout) into the background while the mark
+   itself turns that same portfolio cream — nothing else. Click
+   again and the swipe swaps both back. */
 .logo-wall{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .logo-wall figure{border-radius:20px;overflow:hidden;cursor:pointer;position:relative;aspect-ratio:4/3;
-display:flex;align-items:center;justify-content:center;isolation:isolate;
+display:flex;align-items:center;justify-content:center;isolation:isolate;container-type:inline-size;
 border:1px solid rgba(205,154,239,.22);transition:border-color .25s,transform .35s var(--ease),box-shadow .35s}
 .logo-wall figure:hover,.logo-wall figure:focus-visible{border-color:color-mix(in srgb,var(--page) 75%,transparent);transform:translateY(-4px);
 box-shadow:0 22px 52px rgba(0,0,0,.58),0 0 36px color-mix(in srgb,var(--page) 30%,transparent);outline:none}
 /* the swipe layer: sits behind the logo, wipes across on click */
 .bg-wipe{position:absolute;inset:0;z-index:0;pointer-events:none;transform:scaleX(0)}
-.logo-wall img{position:relative;z-index:1;max-width:72%;max-height:68%;object-fit:contain}
+/* the mark box: original logo, with an exact cream copy of the
+   same silhouette (mask) clipped in step with the swipe edge */
+.logo-mark{position:relative;z-index:1;width:72cqw;height:51cqw}
+.logo-wall img{width:100%;height:100%;object-fit:contain}
+.logo-cream{position:absolute;inset:0;background:#F9F2FD;pointer-events:none;
+-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+-webkit-mask-position:center;mask-position:center;
+-webkit-mask-size:contain;mask-size:contain;
+clip-path:inset(0 100% 0 0)}
 .swap-hint{position:absolute;left:50%;bottom:14px;transform:translate(-50%,8px);z-index:3;pointer-events:none;
 padding:7px 16px;border-radius:999px;background:rgba(8,4,20,.78);color:#fff;border:1px solid rgba(255,255,255,.35);
 backdrop-filter:blur(6px);
@@ -400,11 +409,6 @@ opacity:0;transition:opacity .25s,transform .3s var(--ease)}
 border:1px solid rgba(255,255,255,.35);cursor:pointer;background:rgba(8,4,20,.78);color:#fff;backdrop-filter:blur(6px);
 font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;transition:transform .2s,background .2s}
 .logo-view:hover{transform:scale(1.07);background:rgba(8,4,20,.92)}
-/* the six background colours, as dots — active one ringed */
-.bg-dots{position:absolute;top:16px;inset-inline-start:14px;z-index:3;display:flex;gap:6px;pointer-events:none}
-.bg-dots i{width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.28);
-box-shadow:0 0 0 1px rgba(255,255,255,.35);transition:transform .25s var(--ease),box-shadow .25s}
-.bg-dots i.on{transform:scale(1.35);box-shadow:0 0 0 2px rgba(8,4,20,.75),0 0 0 3.5px rgba(255,255,255,.9)}
 /* Refresh slider below a set: press it, the knob slides across
    and another random set swaps in */
 .refresh-bar{max-width:620px;margin:38px auto 6px;text-align:center}
@@ -845,7 +849,7 @@ home:'Home',all:'All',realEstate:'Real Estate',hospitality:'Hospitality',food:'F
 brandH:'A name, <em>before it’s spoken.</em>',brandLede:'Three at a time — switch the images below each one, refresh for three more.',
 sector:'Sector',location:'Location',year:'Year',deliverables:'Deliverables',identitySystem:'Identity system',files:'Files',
 viewProject:'View project',backToBrand:'All brand projects',theWork:'The work',nextProject:'Next project',caseFile:'CASE FILE',
-logosH:'One mark. <em>A thousand echoes.</em>',logosLede:'Every logo in its original colours — click one and only the background swipes to the next colour. Refresh for ten more.',
+logosH:'One mark. <em>A thousand echoes.</em>',logosLede:'Every logo in its original colours on cream — click one and its own colour takes the background while the mark turns cream. Click again to swap back. Refresh for ten more.',
 socialH:'Stories that <em>stop thumbs.</em>',socialLede:'Twelve at a time — refresh below for another set.',
 layoutH:'Paper that <em>carries weight.</em>',layoutLede:'Three profiles at a time — switch the pages below each one, refresh for three more.',
 postersH:'Films that <em>never existed.</em>',postersLede:'Three at a time, each with its data beside it — refresh below for three more.',
@@ -1857,66 +1861,79 @@ return '<div class="page"><div class="wrap">'
 +'</div></div>';
 }
 
-/* ---------- logos: original colours, background swipe ---------- */
-/* The logo itself is never recoloured. Each mark gets six curated
-   backgrounds matched to its own tone (measured from the cutouts),
-   so the original colours stay visible on every swipe:
-   D = dark logo  -> light backgrounds
-   L = light/gold logo -> deep dark backgrounds
-   M = mid-tone logo -> light/dark extremes, alternating
-   X = mixed dark+light logo -> deeper pastels both sides read on */
-var LOGO_BGS={
-D:['#F9F2FD','#FFD166','#BAE6FD','#BBF7D0','#FBCFE8','#E0E7FF'],
-L:['#100A1F','#2E1065','#042F2E','#450A0A','#172554','#1C1917'],
-M:['#FFFFFF','#14101F','#E0F2FE','#1E293B','#F9F2FD','#111827'],
-X:['#EDE9FE','#FDE68A','#A5F3FC','#A7F3D0','#FBCFE8','#BFDBFE']};
-/* tone per logo-01 .. logo-51 */
-var LOGO_TONE='DLXLLLMDLD'+'DLMXMDLXLX'+'MDDDDMLXMM'+'DDDDDDDDXD'+'DMXDDDMDDDL';
-function logoPalette(src){
+/* ---------- logos: main colour <-> portfolio cream swap ---------- */
+/* Two colours only. A logo starts in its original colours on the
+   portfolio cream. Click: a swipe carries the logo's own main
+   colour into the background and the mark turns portfolio cream
+   in step with the swipe edge. Click again: both swap back. */
+var LOGO_CREAM='#F9F2FD';
+/* each logo's main colour, measured from its cutout (logo-01..51):
+   the dominant opaque colour, brand colour where text is neutral */
+var LOGO_MAIN=[
+'#414D38','#E4A739','#03203C','#B78D60','#C0A184','#D3A862','#AE219F','#1F5577','#BB7B7B','#182D3E',
+'#2E0643','#AF7A36','#895D3A','#28617E','#387478','#023874','#5A6B55','#A18308','#BEA07B','#0B2339',
+'#047A8E','#28617E','#08213D','#000000','#1D4D2A','#11B98A','#A7A574','#2E346B','#7A55CC','#E9661B',
+'#000000','#000000','#3C567B','#AA1329','#920F1C','#1C3E31','#11433B','#123D41','#425138','#4F222F',
+'#1C895F','#F08667','#B8312A','#2C205C','#4B2E25','#44232B','#F80D13','#606C5F','#392BEA','#000000',
+'#A17C4F'];
+function logoMain(src){
 var n=parseInt(src.replace(/\D/g,''),10);
-return LOGO_BGS[LOGO_TONE[n-1]||'D']}
-/* Click: the next background colour wipes across the card,
-   behind the untouched logo. Direction alternates each press. */
-function swipeBg(fig){
-var bgs=fig.getAttribute('data-bgs').split(',');
-var next=(+fig.getAttribute('data-bg-idx')+1)%bgs.length;
-fig.setAttribute('data-bg-idx',next);
-var dots=fig.querySelectorAll('.bg-dots i');
-dots.forEach(function(d,k){d.classList.toggle('on',k===next)});
+return LOGO_MAIN[n-1]||'#2E0643'}
+function setLogoState(fig,swapped){
+fig.setAttribute('data-swapped',swapped?'1':'0');
+fig.setAttribute('aria-pressed',swapped?'true':'false');
+fig.style.background=swapped?fig.getAttribute('data-main'):LOGO_CREAM;
 var wipe=fig.querySelector('.bg-wipe');
-if(fig._wipeT){clearTimeout(fig._wipeT);fig._wipeT=null;
-fig.style.background=bgs[+fig.getAttribute('data-bg-shown')]}
-fig.setAttribute('data-bg-shown',next);
-if(reduced){fig.style.background=bgs[next];return}
+wipe.style.transform='scaleX(0)';
+fig.querySelector('.logo-cream').style.clipPath=
+swapped?'inset(0 0 0 0)':'inset(0 100% 0 0)'}
+/* Click: swipe the other colour across the card; the cream mark
+   is revealed (or covered back) exactly as the edge passes it.
+   Direction alternates each press. */
+function swipeLogo(fig){
+var swapped=fig.getAttribute('data-swapped')!=='1';
+if(fig._anim){cancelAnimationFrame(fig._anim);fig._anim=null;
+setLogoState(fig,fig._animTo);swapped=!fig._animTo}
+if(reduced){setLogoState(fig,swapped);return}
 var fromLeft=fig.getAttribute('data-dir')!=='r';
 fig.setAttribute('data-dir',fromLeft?'r':'l');
-wipe.style.transition='none';
+fig._animTo=swapped;
+var wipe=fig.querySelector('.bg-wipe');
+var cream=fig.querySelector('.logo-cream');
+var mark=fig.querySelector('.logo-mark');
+wipe.style.background=swapped?fig.getAttribute('data-main'):LOGO_CREAM;
 wipe.style.transformOrigin=fromLeft?'left center':'right center';
-wipe.style.transform='scaleX(0)';
-wipe.style.background=bgs[next];
-void wipe.offsetWidth;
-wipe.style.transition='transform .48s cubic-bezier(.22,1,.36,1)';
-wipe.style.transform='scaleX(1)';
-fig._wipeT=setTimeout(function(){
-fig.style.background=bgs[next];
-wipe.style.transition='none';wipe.style.transform='scaleX(0)';
-fig._wipeT=null},500)}
+var fr=fig.getBoundingClientRect(),mr=mark.getBoundingClientRect();
+var markL=(mr.left-fr.left)/fr.width,markW=mr.width/fr.width;
+var t0=null,DUR=520;
+function frame(ts){
+if(!t0)t0=ts;
+var p=Math.min(1,(ts-t0)/DUR);
+var e=1-Math.pow(1-p,3);
+wipe.style.transform='scaleX('+e+')';
+/* how much of the mark the swipe edge has crossed, 0..1 */
+var edge=fromLeft?e:1-e;
+var crossed=Math.max(0,Math.min(1,fromLeft?(edge-markL)/markW:(markL+markW-edge)/markW));
+var hide=((swapped?1-crossed:crossed)*100).toFixed(2)+'%';
+cream.style.clipPath=fromLeft===swapped?
+'inset(0 '+hide+' 0 0)':'inset(0 0 0 '+hide+')';
+if(p<1){fig._anim=requestAnimationFrame(frame)}
+else{fig._anim=null;setLogoState(fig,swapped)}}
+fig._anim=requestAnimationFrame(frame)}
 function logoCards(swap){
 return LOGO_CURRENT.map(function(src,i){
-var bgs=logoPalette(src);
-var start=Math.floor(Math.random()*bgs.length);
-var dots=bgs.map(function(c,k){
-return '<i class="'+(k===start?'on':'')+'" style="background:'+c+'"></i>'}).join('');
-return '<figure class="'+(swap?'swap-in':'rv')+'" tabindex="0" role="button" '
-+'aria-label="Logo design in its original colours — click to swipe the background colour" '
-+'style="background:'+bgs[start]+';--d:'+i+'" '
-+'data-bgs="'+bgs.join(',')+'" data-bg-idx="'+start+'" data-bg-shown="'+start+'" '
-+'onclick="swipeBg(this)" '
-+'onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();swipeBg(this)}">'
+var main=logoMain(src);
+return '<figure class="'+(swap?'swap-in':'rv')+'" tabindex="0" role="button" aria-pressed="false" '
++'aria-label="Logo design in its original colours on cream — click to swap its main colour into the background and turn the logo cream" '
++'style="background:'+LOGO_CREAM+';--d:'+i+'" '
++'data-main="'+main+'" data-swapped="0" '
++'onclick="swipeLogo(this)" '
++'onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();swipeLogo(this)}">'
 +'<span class="bg-wipe" aria-hidden="true"></span>'
-+'<img src="'+src+'" alt="Logo design by Mohamed Hassan, original colours" loading="lazy">'
-+'<span class="bg-dots" aria-hidden="true">'+dots+'</span>'
-+'<span class="swap-hint">&#8646; Swipe background</span>'
++'<span class="logo-mark"><img src="'+src+'" alt="Logo design by Mohamed Hassan, original colours" loading="lazy">'
++'<span class="logo-cream" aria-hidden="true" '
++'style="-webkit-mask-image:url('+src+');mask-image:url('+src+')"></span></span>'
++'<span class="swap-hint">&#8646; Swap colours</span>'
 +'<button type="button" class="logo-view" aria-label="View larger" onclick="event.stopPropagation();openLBList(\'logos\','+i+')">VIEW</button>'
 +'</figure>'}).join('')}
 function viewLogos(){
@@ -2084,8 +2101,8 @@ lbIdx=i;showLB()}
 function showLB(){
 var lbImg=document.getElementById('lb-img');
 lbImg.src=lbList[lbIdx];
-/* logos keep their original colours: backdrop matched to the mark */
-lbImg.style.background=lbImg.classList.contains('lb-logo')?logoPalette(lbList[lbIdx])[0]:'';
+/* logos keep their original colours on the portfolio cream */
+lbImg.style.background=lbImg.classList.contains('lb-logo')?LOGO_CREAM:'';
 document.getElementById('lb-count').textContent='';
 document.getElementById('lb-cap').textContent=lbCaps[lbIdx]||'';
 document.getElementById('lb').classList.add('open');
